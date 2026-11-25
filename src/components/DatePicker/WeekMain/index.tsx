@@ -1,12 +1,7 @@
 import React, { forwardRef, useRef, useImperativeHandle } from 'react'
 import type { DatePickerWeekMainProps } from './../types'
 
-import type {
-  CalendarProps,
-  CalendarRef,
-  CalendarValue,
-  CalendarWeekStart
-} from './../../Calendar/types'
+import type { CalendarProps, CalendarRef, CalendarValue, CalendarWeekStart } from './../../Calendar'
 
 // 内库使用-start
 import DateUtil from './../../../utils/DateUtil'

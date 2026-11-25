@@ -13,7 +13,7 @@ import type {
   ListAsyncRef,
   ListAsyncViewItem,
   ListLoadResult
-} from './../../../../ListAsync/types'
+} from './../../../../ListAsync'
 // 内库使用-end
 
 /* 测试使用-start

@@ -3,8 +3,8 @@ import type { ComponentType, CSSProperties, ReactNode, SVGProps } from 'react'
 // 仅分组头需显式设为 'group'；缺省即为普通项，业务不必写 type: 'item'
 export type ListItemType = 'group'
 
-/** 选中交互来源：点击整行 / 点击 Checkbox */
-export type ListChangeAction = 'item' | 'checkbox'
+/** 选中交互来源：点击整行 / Checkbox / 图标 / 图片 / 头像 */
+export type ListChangeAction = 'item' | 'checkbox' | 'icon' | 'image' | 'avatar'
 
 /**
  * 列表项数据（扁平；分组只写 type: 'group'，勿再传 children）。
@@ -54,15 +54,21 @@ export type ListViewItem = {
   checkable?: boolean
   style?: CSSProperties
   className?: string
+  /** meta 区交叉轴对齐；`start` 时图标/图片/头像与标题顶对齐 */
+  align?: 'start' | 'center' | 'end'
   iconUrl?: string
   iconSvg?: ComponentType<SVGProps<SVGSVGElement>>
   iconRender?: (item: ListItem & { checked?: boolean }) => ReactNode
   imageUrl?: string
   imageSvg?: ComponentType<SVGProps<SVGSVGElement>>
   imageRender?: (item: ListItem & { checked?: boolean }) => ReactNode
+  /** 为 `cover` 时图片使用 `object-fit: cover`（`lyrixi-image-cover`） */
+  imageFit?: string
   avatarUrl?: string
   avatarSvg?: ComponentType<SVGProps<SVGSVGElement>>
   avatarRender?: (item: ListItem & { checked?: boolean }) => ReactNode
+  /** 为 `cover` 时头像使用 `object-fit: cover`（`lyrixi-image-cover`） */
+  avatarFit?: string
   title?: ReactNode
   name?: ReactNode
   description?: ReactNode
@@ -89,6 +95,8 @@ export interface ListProps {
   list?: ListItem[]
   formatViewItem?: (item: ListItem, options: { index: number }) => ListViewItem
   itemLayout?: string
+  /** 列表项 meta 区对齐，透传为 List.Item 的 `align`；行级 `formatViewItem` 返回的 `align` 优先 */
+  itemAlign?: ListViewItem['align']
   // Status
   allowClear?: boolean
   /** true 展示 Checkbox 且行与 Checkbox 均可切换；false 不展示 Checkbox，仅点击行切换 */
@@ -100,8 +108,12 @@ export interface ListProps {
   className?: string
   itemStyle?: CSSProperties
   itemClassName?: string
+  imageFit?: ListViewItem['imageFit']
+  avatarFit?: ListViewItem['avatarFit']
   // Elements
   arrowVisible?: boolean
+  /** 项间分隔，透传 `List.Item`；使用 `itemRender` 时由自定义渲染自行实现 */
+  divider?: ReactNode | null
   itemRender?: (
     item: ListItem,
     options: {

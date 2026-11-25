@@ -5,7 +5,7 @@ import type { ButtonIconProps } from './../types'
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
 import Icon from './../../Icon'
-import type { IconRef } from './../../Icon/types'
+import type { IconRef } from './../../Icon'
 // 内库使用-end
 
 /* 测试使用-start

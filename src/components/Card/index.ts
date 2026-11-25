@@ -10,3 +10,5 @@ Card.Header = Header
 Card.Main = Main
 
 export default Card
+
+export * from './types'

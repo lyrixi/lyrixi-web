@@ -1,7 +1,7 @@
 import type { ToolBarDropdownProps } from './ToolBar.Dropdown.types'
 
 // 内库使用-start
-import type { DatePickerRangesMap } from '../../DatePicker/types'
+import type { DatePickerRangesMap } from '../../DatePicker'
 // 内库使用-end
 
 export interface ToolBarDateRangeBarProps extends ToolBarDropdownProps {

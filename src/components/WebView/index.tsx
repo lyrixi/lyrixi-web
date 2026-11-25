@@ -96,3 +96,5 @@ const WebView = forwardRef<WebViewRef, WebViewProps>(
 )
 
 export default WebView
+
+export * from './types'

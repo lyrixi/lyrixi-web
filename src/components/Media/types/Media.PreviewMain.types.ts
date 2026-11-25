@@ -10,7 +10,7 @@ import type {
 } from './Media.types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge/types'
+import type { FileItem } from './../../../utils/Bridge'
 // 内库使用-end
 
 export interface MediaPreviewMainProps {

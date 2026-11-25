@@ -23,8 +23,12 @@ export interface MapContainerLoadResult {
   data?: { map: MapContainerAPI }
 }
 
+export type MapLayerType = 'roadmap' | 'satellite'
+
 export interface MapContainerAPI {
   element: HTMLDivElement | null
+  mapLayerType: MapLayerType
+  setMapLayerType: (mapLayerType: MapLayerType) => void
   panTo: (points: MapPoint | MapPoint[]) => void
   // 获取中心点，统一返回 WGS84
   getCenter: () => MapPoint | null
@@ -47,6 +51,7 @@ export interface MapContainerProps {
   zoom?: number
   minZoom?: number
   maxZoom?: number
+  mapLayerType?: MapLayerType
   // Style
   style?: CSSProperties
   className?: string

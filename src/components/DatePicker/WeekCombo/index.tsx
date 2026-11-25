@@ -9,8 +9,8 @@ import type {
 } from './../types'
 
 // 内库使用-start
-import type { ComboRef as BasicComboWrapperRef } from './../../Combo/types'
-import type { InputSelectRef as InputComboSelectRef, InputSelectProps } from './../../Input/types'
+import type { ComboRef as BasicComboWrapperRef } from './../../Combo'
+import type { InputSelectRef as InputComboSelectRef, InputSelectProps } from './../../Input'
 import DateUtil from './../../../utils/DateUtil'
 import Combo from './../../Combo'
 import Input from './../../Input'

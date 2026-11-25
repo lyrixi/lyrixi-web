@@ -3,7 +3,7 @@ import React from 'react'
 import type { ListPaginationQueryDataParams } from './ListPagination.Main.queryData.types'
 
 // 内库使用-start
-import type { ListLoadResult } from '../../../ListAsync/types'
+import type { ListLoadResult } from '../../../ListAsync'
 import LocaleUtil from './../../../../utils/LocaleUtil'
 import Request from './../../../../utils/Request'
 // 内库使用-end

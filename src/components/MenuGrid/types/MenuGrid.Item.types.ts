@@ -1,6 +1,6 @@
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 
-import type { RowColProps } from '../../Row/types'
+import type { RowColProps } from '../../Row'
 
 export interface MenuGridItemProps {
   // Value & Display Value

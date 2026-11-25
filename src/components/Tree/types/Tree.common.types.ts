@@ -1,5 +1,5 @@
-import type { ListLoadResult } from '../../ListAsync/types'
-import type { ListItem } from '../../List/types'
+import type { ListLoadResult } from '../../ListAsync'
+import type { ListItem } from '../../List'
 
 /** `true` / `false` 控制整表；`'leaf'` 仅末级节点展示 Checkbox（经 formatViewItem 写入行级 checkable） */
 export type TreeCheckable = boolean | 'leaf'

@@ -12,3 +12,5 @@ List.InfiniteScroll = InfiniteScroll
 List.Item = Item
 
 export default List
+
+export * from './types'

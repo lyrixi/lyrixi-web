@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 // 内库使用-start
-import type { ToolBarComboProps } from '../../ToolBar/types'
+import type { ToolBarComboProps } from '../../ToolBar'
 // 内库使用-end
 
 export interface DatePickerTypeListItem {

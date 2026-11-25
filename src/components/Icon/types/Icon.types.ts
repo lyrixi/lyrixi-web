@@ -9,7 +9,7 @@ import type {
 import type { IconVariant } from './Icon.Variant.types'
 
 // 内库使用-start
-import type { FontColor, IconSize, Radius } from './../../../utils/VariablesUtil/types'
+import type { FontColor, IconSize, Radius } from './../../../utils/VariablesUtil'
 // 内库使用-end
 
 /* 测试使用-start

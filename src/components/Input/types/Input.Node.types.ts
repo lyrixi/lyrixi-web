@@ -8,7 +8,7 @@ import type {
 } from 'react'
 
 import type { InputSize } from './Input.Size.types'
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 /**
  * 选择类控件受控值：对象、日期及其数组等。

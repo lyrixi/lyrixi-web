@@ -7,7 +7,7 @@ import type { ToolBarSearchActiveProps } from './../types'
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
 import LocaleUtil from './../../../utils/LocaleUtil'
-import type { InputTextRef } from './../../Input/types'
+import type { InputTextRef } from './../../Input'
 import Icons from '../../../icons'
 // 内库使用-end
 

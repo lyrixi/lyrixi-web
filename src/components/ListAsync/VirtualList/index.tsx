@@ -11,8 +11,8 @@ import type { ListAsyncVirtualListVirtualItem } from './ListAsync.VirtualList.ty
 // 内库使用-start
 import ValidatorUtil from './../../../utils/ValidatorUtil'
 import Page from './../../Page'
-import type { ListProps, ListRef, ListItem } from './../../List/types'
-import type { PageMainRef } from './../../Page/types'
+import type { ListProps, ListRef, ListItem } from './../../List'
+import type { PageMainRef } from './../../Page'
 // 内库使用-end
 
 /* 测试使用-start

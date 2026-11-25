@@ -6,8 +6,8 @@ import type { FooterBarButtonComponents } from '../types/FooterBar.Button.types'
 // 内库使用-start
 import ActionSheet from './../../ActionSheet'
 import Button from './../../Button'
-import type { ButtonRef } from './../../Button/types'
-import type { ModalRef } from './../../Modal/types'
+import type { ButtonRef } from './../../Button'
+import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start

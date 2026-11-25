@@ -7,9 +7,9 @@ import type {
   SVGProps
 } from 'react'
 
-import type { ComboRef } from '../../Combo/types'
-import type { ListItem } from '../../List/types'
-import type { ModalProps } from '../../Modal/types'
+import type { ComboRef } from '../../Combo'
+import type { ListItem } from '../../List'
+import type { ModalProps } from '../../Modal'
 
 export interface ActionSheetComboRef {
   close: () => void

@@ -37,3 +37,5 @@ const ArrayUtil = {
 }
 
 export default ArrayUtil
+
+export * from './types'

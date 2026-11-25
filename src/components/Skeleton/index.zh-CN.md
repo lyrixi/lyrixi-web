@@ -36,7 +36,7 @@ toc: content
 | animated   | 是否开启动画 | `boolean`              | -      |
 | safeArea   | 是否安全区   | `boolean`              | -      |
 | full       | 是否全屏     | `boolean`              | `true` |
-| divider    | 段落分割样式 | `string`               | -      |
+| dividerType | 段落分割样式 | `'card' \| 'line'`     | -      |
 | animation  | 页面动画     | `string`               | -      |
 | style      | 自定义样式   | `CSSProperties`        | -      |
 | className  | 自定义类名   | `string`               | -      |
@@ -58,7 +58,7 @@ toc: content
 | animated   | 是否开启动画   | `boolean`       | -      |
 | safeArea   | 是否安全区     | `boolean`       | -      |
 | full       | 是否全屏       | `boolean`       | `true` |
-| divider    | 段落分割样式   | `string`        | -      |
+| dividerType | 段落分割样式   | `'card' \| 'line'` | -      |
 | animation  | 页面动画       | `string`        | -      |
 | style      | 自定义样式     | `CSSProperties` | -      |
 | className  | 自定义类名     | `string`        | -      |
@@ -80,7 +80,7 @@ toc: content
 | animated   | 是否开启动画 | `boolean`       | -      |
 | safeArea   | 是否安全区   | `boolean`       | -      |
 | full       | 是否全屏     | `boolean`       | `true` |
-| divider    | 段落分割样式 | `string`        | -      |
+| dividerType | 段落分割样式 | `'card' \| 'line'` | -      |
 | animation  | 页面动画     | `string`        | -      |
 | style      | 自定义样式   | `CSSProperties` | -      |
 | className  | 自定义类名   | `string`        | -      |
@@ -163,7 +163,7 @@ toc: content
 | 属性            | 说明         | 类型            | 默认值   |
 | --------------- | ------------ | --------------- | -------- |
 | length          | 正文行数     | `number`        | `2`      |
-| divider         | 分割样式     | `string`        | `'card'` |
+| dividerType     | 分割样式     | `'card' \| 'line'` | `'card'` |
 | animated        | 是否开启动画 | `boolean`       | `true`   |
 | avatarVisible   | 是否显示头像 | `boolean`       | `true`   |
 | titleVisible    | 是否显示标题 | `boolean`       | `true`   |

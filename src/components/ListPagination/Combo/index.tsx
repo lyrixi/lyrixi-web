@@ -10,8 +10,8 @@ import type {
 
 // 内库使用-start
 import Input from './../../Input'
-import type { InputSelectProps, InputSelectRef } from './../../Input/types'
-import type { ListChangeAction } from './../../List/types'
+import type { InputSelectProps, InputSelectRef } from './../../Input'
+import type { ListChangeAction } from './../../List'
 // 内库使用-end
 
 /* 测试使用-start

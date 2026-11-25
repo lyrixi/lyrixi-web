@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import type { ListItemOnChange } from '../../List/types'
+import type { ListItemOnChange } from '../../List'
 
 import type { CascaderMainResultState } from '../types/Cascader.Main.types'
 import type { CascaderItem } from '../types/Cascader.common.types'

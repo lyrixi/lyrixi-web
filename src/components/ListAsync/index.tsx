@@ -10,7 +10,7 @@ import RetryButton from './components/RetryButton'
 import DOMUtil from './../../utils/DOMUtil'
 import Result from './../Result'
 import List from './../List'
-import type { ListItem } from './../List/types'
+import type { ListItem } from './../List'
 // 内库使用-end
 
 /* 测试使用-start
@@ -252,3 +252,5 @@ const ListAsync = forwardRef<ListAsyncRef, ListAsyncProps>(
 )
 
 export default ListAsync
+
+export * from './types'

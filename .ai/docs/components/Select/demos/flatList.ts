@@ -1,4 +1,4 @@
-import type { SelectItem } from '../types'
+import type { SelectItem } from 'lyrixi-web'
 
 const flatList = [
   {

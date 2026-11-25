@@ -1,7 +1,7 @@
 import type { ToolBarComboProps } from '../components/ToolBar.Combo.types'
 
 // 内库使用-start
-import type { ActionSheetComboProps } from '../../ActionSheet/types'
+import type { ActionSheetComboProps } from '../../ActionSheet'
 // 内库使用-end
 
 export interface ToolBarActionSheetProps

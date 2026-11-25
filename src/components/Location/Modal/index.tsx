@@ -7,7 +7,7 @@ import type { LocationMainRef, LocationModalProps, LocationModalRef, LocationVal
 import DOMUtil from './../../../utils/DOMUtil'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import NavBarModal from './../../Modal/NavBarModal'
-import type { ModalRef, ModalProps } from './../../Modal/types'
+import type { ModalRef, ModalProps } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start

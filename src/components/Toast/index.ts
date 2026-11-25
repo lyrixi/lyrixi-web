@@ -11,3 +11,5 @@ Toast.open = (props?: ToastProps) => open({ ...(Toast.defaultProps || {}), ...(p
 Toast.close = close
 
 export default Toast
+
+export * from './types'

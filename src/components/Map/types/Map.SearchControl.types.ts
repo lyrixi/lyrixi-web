@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 // 内库使用-start
-import type { InputTextRef } from '../../Input/types'
+import type { InputTextRef } from '../../Input'
 // 内库使用-end
 
 export type MapSearchControlRef = InputTextRef

@@ -19,3 +19,5 @@ Cascader.DistrictMain = DistrictMain
 Cascader.districtUtils = districtUtils
 
 export default Cascader
+
+export * from './types'

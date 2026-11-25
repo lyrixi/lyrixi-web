@@ -31,6 +31,7 @@ const Menus = forwardRef<TabBarMenusRef, TabBarMenusProps>(
       className,
       itemStyle,
       itemClassName,
+      checkedStyle,
       // Events
       onChange
     },
@@ -72,7 +73,7 @@ const Menus = forwardRef<TabBarMenusRef, TabBarMenusProps>(
                 checked ? 'lyrixi-active' : '',
                 itemClassName
               )}
-              style={itemStyle}
+              style={{ ...itemStyle, ...(checked ? checkedStyle : {}) }}
               id={typeof item?.id === 'string' ? item.id : undefined}
               data-index={index}
               onClick={(e) => {

@@ -12,7 +12,7 @@ import List from './../../List'
 import Button from './../../Button'
 import getTopVisibleItem from './../../ListAsync/utils/getTopVisibleItem'
 import scrollToLocation from './../../ListAsync/utils/scrollToLocation'
-import type { ListAsyncItem } from './../../ListAsync/types'
+import type { ListAsyncItem } from './../../ListAsync'
 // 内库使用-end
 
 /* 测试使用-start

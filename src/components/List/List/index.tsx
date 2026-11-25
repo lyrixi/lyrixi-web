@@ -33,7 +33,12 @@ const List = forwardRef<ListRef, ListProps>(
       itemStyle,
       itemClassName,
       itemLayout,
+      itemAlign,
+      imageFit,
+      avatarFit,
+
       // Elements
+      divider,
       arrowVisible = false,
       checkboxVariant,
       checkboxPlacement,
@@ -102,6 +107,8 @@ const List = forwardRef<ListRef, ListProps>(
           style={{ ...itemStyle, ...item.style }}
           className={itemClassName}
           layout={itemLayout}
+          align={item.align ?? itemAlign}
+          divider={divider}
           checkboxVariant={checkboxVariant}
           checkboxPlacement={checkboxPlacement}
           iconUrl={item.iconUrl}
@@ -110,9 +117,11 @@ const List = forwardRef<ListRef, ListProps>(
           imageUrl={item.imageUrl}
           imageSvg={item.imageSvg}
           imageRender={item.imageRender}
+          imageFit={item.imageFit || imageFit}
           avatarUrl={item.avatarUrl}
           avatarSvg={item.avatarSvg}
           avatarRender={item.avatarRender}
+          avatarFit={item.avatarFit || avatarFit}
           title={item.title ?? item.name}
           description={item.description}
           note={item.note}
@@ -147,7 +156,12 @@ const List = forwardRef<ListRef, ListProps>(
                 />
               )
             }
-            return renderItem(item, index)
+
+            return (
+              <React.Fragment key={String(item.id ?? item._raw?.id ?? index)}>
+                {renderItem(item, index)}
+              </React.Fragment>
+            )
           })}
       </div>
     )

@@ -8,3 +8,5 @@ const SafeArea = _SafeArea as SafeAreaComponents
 SafeArea.debug = safeAreaDebug
 
 export default SafeArea
+
+export * from './types'

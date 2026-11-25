@@ -13,11 +13,11 @@ import type {
   MapNearbyTabItem,
   MapPointType
 } from '../../../types'
-import type { CardRef } from '../../../../Card/types'
+import type { CardRef } from '../../../../Card'
 
 // 内库使用-start
 import Card from '../../../../Card'
-import type { ListAsyncRef } from './../../../../ListAsync/types'
+import type { ListAsyncRef } from './../../../../ListAsync'
 // 内库使用-end
 
 /* 测试使用-start

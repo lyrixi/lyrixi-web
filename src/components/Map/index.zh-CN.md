@@ -27,17 +27,18 @@ toc: content
 
 #### 属性
 
-| 属性        | 说明         | 类型                                                            | 默认值 |
-| ----------- | ------------ | --------------------------------------------------------------- | ------ |
-| center      | 地图中心点   | `MapPoint \| Array<MapPoint>`                                   | -      |
-| zoom        | 缩放级别     | `number`                                                        | -      |
-| minZoom     | 最小缩放级别 | `number`                                                        | -      |
-| maxZoom     | 最大缩放级别 | `number`                                                        | -      |
-| style       | 自定义样式   | `CSSProperties`                                                 | -      |
-| className   | 自定义类名   | `string`                                                        | -      |
-| children    | 地图内容     | `ReactNode`                                                     | -      |
-| onLoad      | 加载完成事件 | `(result: { status, code?, message?, data?: { map } }) => void` | -      |
-| onMapChange | 视图变化结束 | `(event: MapChangeEvent) => void`                               | -      |
+| 属性         | 说明         | 类型                                                            | 默认值      |
+| ------------ | ------------ | --------------------------------------------------------------- | ----------- |
+| center       | 地图中心点   | `MapPoint \| Array<MapPoint>`                                   | -           |
+| zoom         | 缩放级别     | `number`                                                        | -           |
+| minZoom      | 最小缩放级别 | `number`                                                        | -           |
+| maxZoom      | 最大缩放级别 | `number`                                                        | -           |
+| mapLayerType | 初始图层类型 | `MapLayerType`                                                  | `'roadmap'` |
+| style        | 自定义样式   | `CSSProperties`                                                 | -           |
+| className    | 自定义类名   | `string`                                                        | -           |
+| children     | 地图内容     | `ReactNode`                                                     | -           |
+| onLoad       | 加载完成事件 | `(result: { status, code?, message?, data?: { map } }) => void` | -           |
+| onMapChange  | 视图变化结束 | `(event: MapChangeEvent) => void`                               | -           |
 
 `MapChangeEvent` 中 `latitude`、`longitude` 统一为 **WGS84**，`type` 固定为 `'wgs84'`。
 
@@ -81,17 +82,19 @@ interface MapMarkerIcon {
 
 #### Ref
 
-| 属性      | 说明                   | 类型                                       |
-| --------- | ---------------------- | ------------------------------------------ |
-| element   | 根元素                 | `HTMLDivElement \| null`                   |
-| type      | 地图类型               | `string`                                   |
-| center    | 当前中心点             | `MapPoint`                                 |
-| panTo     | 平移至坐标             | `(points: MapPoint \| MapPoint[]) => void` |
-| getCenter | 获取中心点（WGS84）    | `() => MapPoint`                           |
-| zoomIn    | 放大，返回缩放后的级别 | `() => Promise<number \| null>`            |
-| zoomOut   | 缩小，返回缩放后的级别 | `() => Promise<number \| null>`            |
-| getZoom   | 获取缩放级别           | `() => number \| null`                     |
-| setZoom   | 设置缩放级别           | `(zoom: number) => unknown`                |
+| 属性            | 说明                   | 类型                                       |
+| --------------- | ---------------------- | ------------------------------------------ |
+| element         | 根元素                 | `HTMLDivElement \| null`                   |
+| mapLayerType    | 当前图层类型           | `MapLayerType`                             |
+| setMapLayerType | 切换图层类型           | `(mapLayerType: MapLayerType) => void`     |
+| type            | 地图类型               | `string`                                   |
+| center          | 当前中心点             | `MapPoint`                                 |
+| panTo           | 平移至坐标             | `(points: MapPoint \| MapPoint[]) => void` |
+| getCenter       | 获取中心点（WGS84）    | `() => MapPoint`                           |
+| zoomIn          | 放大，返回缩放后的级别 | `() => Promise<number \| null>`            |
+| zoomOut         | 缩小，返回缩放后的级别 | `() => Promise<number \| null>`            |
+| getZoom         | 获取缩放级别           | `() => number \| null`                     |
+| setZoom         | 设置缩放级别           | `(zoom: number) => unknown`                |
 
 ## Map.ZoomControl
 
@@ -116,6 +119,35 @@ interface MapMarkerIcon {
 | className | 自定义类名 | `string`                         | -      |
 | onZoomIn  | 放大事件   | `(zoom: number \| null) => void` | -      |
 | onZoomOut | 缩小事件   | `(zoom: number \| null) => void` | -      |
+
+#### Ref
+
+| 属性    | 说明   | 类型                     |
+| ------- | ------ | ------------------------ |
+| element | 根元素 | `HTMLDivElement \| null` |
+
+## Map.LayerControl
+
+地图图层切换控件，单击在普通地图与卫星地图之间切换；按钮图标表示切换后的图层类型。图层状态由 `Map.MapContainer` 维护，可通过 `mapLayerType` 属性设置初始图层。
+
+### 何时使用
+
+- 需要在地图上切换 roadmap / satellite 图层时
+
+### 代码演示
+
+<code src="./demos/MapLayerControl.tsx"></code>
+
+### API
+
+#### 属性
+
+| 属性      | 说明         | 类型                            | 默认值 |
+| --------- | ------------ | ------------------------------- | ------ |
+| id        | 元素 id      | `string`                        | -      |
+| style     | 自定义样式   | `CSSProperties`                 | -      |
+| className | 自定义类名   | `string`                        | -      |
+| onChange  | 图层切换事件 | `(value: MapLayerType) => void` | -      |
 
 #### Ref
 
@@ -356,17 +388,17 @@ interface MapMarkerIcon {
 
 #### 属性
 
-| 属性          | 说明         | 类型                                                                                               | 默认值 |
-| ------------- | ------------ | -------------------------------------------------------------------------------------------------- | ------ |
+| 属性          | 说明         | 类型                                                                                                                         | 默认值 |
+| ------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------ |
 | config        | 地图配置     | `{ bmapKeys?: MapKey; googleKeys?: MapKey; amapKeys?: MapKey; type?: 'google' \| 'bmap' \| 'amap'; [key: string]: unknown }` | -      |
-| getAddress    | 获取地址函数 | `((...args: unknown[]) => unknown) \| null`                                                        | -      |
-| getLocation   | 获取位置函数 | `((...args: unknown[]) => unknown) \| null`                                                        | -      |
-| openLocation  | 打开位置函数 | `((...args: unknown[]) => unknown) \| null`                                                        | -      |
-| queryNearby   | 查询附近函数 | `((...args: unknown[]) => unknown) \| null`                                                        | -      |
-| loadingRender | 加载中渲染   | `(() => ReactNode) \| null`                                                                        | -      |
-| children      | 子元素       | `ReactNode`                                                                                        | -      |
-| onError       | 错误事件     | `((result: MapLoadSourceResult & { reload?: () => void }) => ...) \| null`                         | -      |
-| onSuccess     | 成功事件     | `((result: MapProviderSuccessResult) => void) \| null`                                             | -      |
+| getAddress    | 获取地址函数 | `((...args: unknown[]) => unknown) \| null`                                                                                  | -      |
+| getLocation   | 获取位置函数 | `((...args: unknown[]) => unknown) \| null`                                                                                  | -      |
+| openLocation  | 打开位置函数 | `((...args: unknown[]) => unknown) \| null`                                                                                  | -      |
+| queryNearby   | 查询附近函数 | `((...args: unknown[]) => unknown) \| null`                                                                                  | -      |
+| loadingRender | 加载中渲染   | `(() => ReactNode) \| null`                                                                                                  | -      |
+| children      | 子元素       | `ReactNode`                                                                                                                  | -      |
+| onError       | 错误事件     | `((result: MapLoadSourceResult & { reload?: () => void }) => ...) \| null`                                                   | -      |
+| onSuccess     | 成功事件     | `((result: MapProviderSuccessResult) => void) \| null`                                                                       | -      |
 
 #### Ref
 
@@ -380,8 +412,8 @@ interface MapMarkerIcon {
 
 ### 参数
 
-| 参数  | 说明 | 类型     | 默认值 |
-| ----- | ---- | -------- | ------ |
+| 参数  | 说明   | 类型     | 默认值 |
+| ----- | ------ | -------- | ------ |
 | point | 坐标点 | `object` | -      |
 
 ### 返回值
@@ -396,8 +428,8 @@ interface MapMarkerIcon {
 
 ### 参数
 
-| 参数  | 说明 | 类型     | 默认值 |
-| ----- | ---- | -------- | ------ |
+| 参数  | 说明   | 类型     | 默认值 |
+| ----- | ------ | -------- | ------ |
 | point | 坐标点 | `object` | -      |
 
 ### 返回值

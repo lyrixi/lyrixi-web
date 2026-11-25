@@ -17,6 +17,12 @@ export default function ListItemDemo() {
               title="avatarUrl 头像"
               description="左侧头像"
             />
+            <List.Item
+              _raw={{ id: '2b' }}
+              align="start"
+              imageUrl="https://api.dicebear.com/7.x/miniavs/svg?seed=start"
+              title="align=start 顶对齐"
+            />
             <List.Item _raw={{ id: '3' }} title="note 右侧备注" description="描述" note="备注" />
             <List.Item
               _raw={{ id: '4' }}

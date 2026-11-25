@@ -4,7 +4,7 @@ import Header from './Header'
 import Cancel from './Cancel'
 
 import type { ActionSheetMainProps, ActionSheetMainRef } from './../types'
-import type { ListItem } from './../../List/types'
+import type { ListItem } from './../../List'
 
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'

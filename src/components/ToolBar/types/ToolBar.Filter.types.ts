@@ -1,8 +1,8 @@
 import type { CSSProperties, MouseEvent, ReactNode, RefObject } from 'react'
 
 // 内库使用-start
-import type { ButtonProps, ButtonRef } from '../../Button/types'
-import type { ModalProps } from '../../Modal/types'
+import type { ButtonProps, ButtonRef } from '../../Button'
+import type { ModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface ToolBarFilterRef {

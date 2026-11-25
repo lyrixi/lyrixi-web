@@ -8,3 +8,5 @@ const FooterBar = _FooterBar as FooterBarComponents
 FooterBar.Button = Button
 
 export default FooterBar
+
+export * from './types'

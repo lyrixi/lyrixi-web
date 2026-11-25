@@ -4,7 +4,7 @@ import type { TransferItem, TransferTitles } from './Transfer.common.types'
 import type { TransferMainRef } from './Transfer.Main.types'
 
 // 内库使用-start
-import type { ModalProps, ModalRef } from '../../Modal/types'
+import type { ModalProps, ModalRef } from '../../Modal'
 // 内库使用-end
 
 export interface TransferModalRef extends ModalRef, TransferMainRef {}

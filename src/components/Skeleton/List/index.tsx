@@ -21,7 +21,7 @@ const List = ({
   // Style
   className,
   style,
-  divider,
+  dividerType,
   animation
 }: SkeletonListProps) => {
   return (
@@ -36,7 +36,12 @@ const List = ({
     >
       <Page.Main className="lyrixi-overflow-hidden">
         {Array.from({ length: listLength }).map((_, index) => (
-          <Paragraph divider={divider} key={index} length={itemLength} animated={animated} />
+          <Paragraph
+            dividerType={dividerType}
+            key={index}
+            length={itemLength}
+            animated={animated}
+          />
         ))}
       </Page.Main>
     </Page>

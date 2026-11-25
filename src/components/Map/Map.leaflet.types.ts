@@ -36,9 +36,12 @@ export namespace L {
   export interface TileLayer {
     addTo(map: Map): this
     on(type: string, fn: () => void): this
+    setUrl(url: string): this
   }
 
   export interface Map {
+    /** 运行时挂载的底图 TileLayer（createLeafletMap） */
+    mapLayer?: TileLayer
     setView(center: LatLngExpression, zoom?: number, options?: unknown): this
     fitBounds(bounds: LatLngBoundsExpression, options?: { padding?: [number, number] }): this
     panTo(center: LatLngExpression, options?: unknown): this
@@ -74,12 +77,18 @@ export namespace L {
   }
 }
 
+/** loadBaiduTileLayer / loadGoogleTileLayer 挂载的底图工厂 */
+export type LeafletCreateMapLayer = (() => L.TileLayer) & {
+  config?: Record<string, unknown>
+  layers?: Record<string, string>
+}
+
 // `window.L`：与运行时 CDN 脚本暴露对象一致的最小形状（供 global-augmentations 使用）
 export type LeafletWithPlugins = {
   map: (el: HTMLElement | null, options?: L.MapOptions) => L.Map
   marker: (latlng: L.LatLngExpression, options?: L.MarkerOptions) => L.Marker
   tileLayer: ((...args: unknown[]) => L.TileLayer) & {
-    currentTileLayer?: (() => L.TileLayer) & { config?: Record<string, unknown> }
+    createMapLayer?: LeafletCreateMapLayer
   }
   Icon: new (options?: L.IconOptions) => L.Icon
   DivIcon: new (options?: L.DivIconOptions) => L.DivIcon

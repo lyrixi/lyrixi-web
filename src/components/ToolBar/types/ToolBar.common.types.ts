@@ -1,5 +1,5 @@
 // 内库使用-start
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 // 内库使用-end
 
 // ToolBar.List 对外列表项（扁平；与 List 一致，无 children）

@@ -2,12 +2,12 @@ import React, { forwardRef } from 'react'
 import Main from './../Main'
 
 import type { ActionSheetModalProps } from './../types'
-import type { ListItem } from './../../List/types'
+import type { ListItem } from './../../List'
 
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
 import Modal from './../../Modal/Modal'
-import type { ModalRef } from './../../Modal/types'
+import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start

@@ -2,7 +2,7 @@ import type { ListPaginationItem } from './ListPagination.common.types'
 import type { ListPaginationModalProps, ListPaginationModalRef } from './ListPagination.Modal.types'
 
 // 内库使用-start
-import type { InputSelectRef, InputSelectProps, InputTextProps } from '../../Input/types'
+import type { InputSelectRef, InputSelectProps, InputTextProps } from '../../Input'
 // 内库使用-end
 
 export type ListPaginationComboProps = Omit<InputSelectProps, 'value' | 'onChange' | 'formatter'> &

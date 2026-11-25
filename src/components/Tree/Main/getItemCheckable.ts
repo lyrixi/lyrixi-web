@@ -1,7 +1,7 @@
 import type { TreeCheckable } from '../types'
 
 // 内库使用-start
-import type { ListItem, ListViewItem } from '../../List/types'
+import type { ListItem, ListViewItem } from '../../List'
 // 内库使用-end
 
 export default function getItemCheckable(

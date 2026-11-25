@@ -23,6 +23,8 @@ export interface MapChoosePageProps {
   markersClassName?: string
   zoomControlStyle?: CSSProperties
   zoomControlClassName?: string
+  layerControlStyle?: CSSProperties
+  layerControlClassName?: string
   locationControlStyle?: CSSProperties
   locationControlClassName?: string
   nearbyControlStyle?: CSSProperties

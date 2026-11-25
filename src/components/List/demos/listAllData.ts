@@ -6,7 +6,8 @@ const listAllData = [
     name: 'name',
     description: 'description',
     note: 'note',
-    content: 'content'
+    content: 'content',
+    arrowVisible: true
   }
 ]
 

@@ -277,8 +277,9 @@ toc: content
 | ----------- | -------- | ------------------------------------------------------- | ------ |
 | value       | 选中值   | `ToolBarItem \| ToolBarItem[] \| null`                  | -      |
 | placeholder | 占位符   | `string`                                                | -      |
-| list        | 列表数据 | `ToolBarItem[]`                                         | -      |
-| onChange    | 变化事件 | `(value: ToolBarItem \| ToolBarItem[] \| null) => void` | -      |
+| list           | 列表数据 | `ToolBarItem[]`                                                                         | -      |
+| formatViewItem | 格式化项 | `(item: ToolBarItem, options: { index: number }) => ListViewItem`（同 [List](/components/list)） | -      |
+| onChange       | 变化事件 | `(value: ToolBarItem \| ToolBarItem[] \| null) => void`                                 | -      |
 
 ## ToolBar.ActionSheet
 

@@ -11,3 +11,5 @@ const AttachUploader = _AttachUploader as AttachUploaderComponents
 AttachUploader.uploadList = MediaUploader.uploadList
 
 export default AttachUploader
+
+export * from './types'

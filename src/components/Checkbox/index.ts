@@ -7,3 +7,5 @@ const Checkbox = _Checkbox as CheckboxComponents
 Checkbox.Group = Group
 
 export default Checkbox
+
+export * from './types'

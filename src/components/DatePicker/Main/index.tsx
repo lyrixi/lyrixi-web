@@ -4,8 +4,8 @@ import DateMain from './DateMain'
 import type { DatePickerMainProps, DatePickerMainRef } from './../types'
 
 // 内库使用-start
-import type { CalendarRef } from '../../Calendar/types'
-import type { PickerMainRef } from './../../Picker/types'
+import type { CalendarRef } from '../../Calendar'
+import type { PickerMainRef } from './../../Picker'
 // 内库使用-end
 
 // 日期选择

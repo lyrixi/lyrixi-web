@@ -4,7 +4,7 @@ import type { DatePickerPickerType } from './DatePicker.common.types'
 import type { DatePickerComboProps } from './DatePicker.Combo.types'
 
 // 内库使用-start
-import type { ModalRef } from '../../Modal/types'
+import type { ModalRef } from '../../Modal'
 // 内库使用-end
 
 // 单日期弹层（NavBarModal + Main）

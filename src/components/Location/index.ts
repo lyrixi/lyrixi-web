@@ -11,3 +11,5 @@ Location.Modal = Modal
 Location.Main = Main
 
 export default Location
+
+export * from './types'

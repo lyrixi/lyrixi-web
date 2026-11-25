@@ -17,3 +17,5 @@ Loading.close = close
 Loading.exists = exists
 
 export default Loading
+
+export * from './types'

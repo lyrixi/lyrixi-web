@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import type { ListItemOnChange, ListViewItem } from './List.types'
 
 export interface ListItemProps {
@@ -13,6 +15,10 @@ export interface ListItemProps {
   style?: ListViewItem['style']
   className?: ListViewItem['className']
   layout?: string
+  /** meta 区交叉轴对齐；`start` 时图标/图片/头像与标题顶对齐 */
+  align?: ListViewItem['align']
+  /** 项后分隔；传入（含 `null`）时关闭默认底边线，为真值时在项后渲染该节点 */
+  divider?: ReactNode | null
   // Elements
   iconUrl?: ListViewItem['iconUrl']
   iconSvg?: ListViewItem['iconSvg']
@@ -20,9 +26,11 @@ export interface ListItemProps {
   imageUrl?: ListViewItem['imageUrl']
   imageSvg?: ListViewItem['imageSvg']
   imageRender?: ListViewItem['imageRender']
+  imageFit?: ListViewItem['imageFit']
   avatarUrl?: ListViewItem['avatarUrl']
   avatarSvg?: ListViewItem['avatarSvg']
   avatarRender?: ListViewItem['avatarRender']
+  avatarFit?: ListViewItem['avatarFit']
   title?: ListViewItem['title']
   description?: ListViewItem['description']
   note?: ListViewItem['note']

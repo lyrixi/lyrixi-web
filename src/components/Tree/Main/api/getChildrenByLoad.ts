@@ -5,7 +5,7 @@ import type { MutableRefObject } from 'react'
 import getChildrenByList from './getChildrenByList'
 
 import type { TreeItem, TreeLoadDataFn } from '../../types'
-import type { ListLoadResult } from '../../../ListAsync/types'
+import type { ListLoadResult } from '../../../ListAsync'
 
 // 内库使用-start
 import ArrayUtil from './../../../../utils/ArrayUtil'

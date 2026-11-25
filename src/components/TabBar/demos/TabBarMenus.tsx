@@ -38,6 +38,17 @@ export default function TabBarMenusDemo() {
           }}
         />
 
+        <Divider>CheckedStyle</Divider>
+        <TabBar.Menus
+          list={list}
+          value={value}
+          checkedStyle={{ color: 'var(--lyrixi-color-primary)', fontWeight: 600 }}
+          onChange={(newValue) => {
+            console.log(newValue)
+            handleChange(newValue)
+          }}
+        />
+
         <Divider>Separator</Divider>
         <TabBar.Menus
           separator="|"

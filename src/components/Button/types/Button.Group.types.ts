@@ -4,7 +4,7 @@ import type { ButtonItem } from './Button.common.types'
 import type { ButtonProps } from './Button.types'
 
 // 内库使用-start
-import type { Radius } from './../../../utils/VariablesUtil/types'
+import type { Radius } from './../../../utils/VariablesUtil'
 // 内库使用-end
 
 /* 测试使用-start

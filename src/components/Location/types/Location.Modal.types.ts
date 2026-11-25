@@ -4,8 +4,8 @@ import type { LocationMainRef } from './Location.Main.types'
 import type { LocationValue } from './Location.common.types'
 
 // 内库使用-start
-import type { GetAddressFn, GetLocationFn } from '../../Map/types'
-import type { ModalRef } from '../../Modal/types'
+import type { GetAddressFn, GetLocationFn } from '../../Map'
+import type { ModalRef } from '../../Modal'
 // 内库使用-end
 
 export interface LocationModalRef extends ModalRef, LocationMainRef {}

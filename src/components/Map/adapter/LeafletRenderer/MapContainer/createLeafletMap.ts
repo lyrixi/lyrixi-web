@@ -12,12 +12,12 @@ function createLeafletMap(
   params: CreateLeafletMapParams
 ): L.Map | Promise<L.Map> | null {
   const { center, minZoom, maxZoom, zoom } = params
-  if (!window.L || !window.L?.tileLayer?.currentTileLayer) {
+  if (!window.L || !window.L?.tileLayer?.createMapLayer) {
     return null
   }
 
   const tileLayerEx = window.L.tileLayer as typeof window.L.tileLayer & {
-    currentTileLayer?: (() => L.TileLayer) & { config?: Record<string, unknown> }
+    createMapLayer?: (() => L.TileLayer) & { config?: Record<string, unknown> }
   }
 
   let centerPoint: [number, number] | [] = []
@@ -32,21 +32,22 @@ function createLeafletMap(
     attributionControl: false,
     zoomControl: false,
     center: centerPoint,
-    ...(tileLayerEx.currentTileLayer?.config || {}),
-    maxZoom: maxZoom || (tileLayerEx.currentTileLayer?.config?.maxZoom as number | undefined) || 18,
-    minZoom: minZoom || (tileLayerEx.currentTileLayer?.config?.minZoom as number | undefined) || 3,
-    zoom: zoom || (tileLayerEx.currentTileLayer?.config?.zoom as number | undefined) || 13
+    ...(tileLayerEx.createMapLayer?.config || {}),
+    maxZoom: maxZoom || (tileLayerEx.createMapLayer?.config?.maxZoom as number | undefined) || 18,
+    minZoom: minZoom || (tileLayerEx.createMapLayer?.config?.minZoom as number | undefined) || 3,
+    zoom: zoom || (tileLayerEx.createMapLayer?.config?.zoom as number | undefined) || 13
   }
 
   const map = window.L.map(container as HTMLElement, config as L.MapOptions)
 
-  if (!tileLayerEx.currentTileLayer) {
+  if (!tileLayerEx.createMapLayer) {
     return map
   }
 
-  const tileLayer = tileLayerEx.currentTileLayer()
+  const tileLayer = tileLayerEx.createMapLayer()
   tileLayer.addTo(map)
 
+  map.mapLayer = tileLayer
   return new Promise<L.Map>((resolve) => {
     tileLayer.on('load', function () {
       resolve(map)

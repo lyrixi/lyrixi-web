@@ -9,8 +9,8 @@ import type {
 } from './Media.types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge/types'
-import type { ModalProps } from '../../Modal/types'
+import type { FileItem } from './../../../utils/Bridge'
+import type { ModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface MediaPreviewModalProps {

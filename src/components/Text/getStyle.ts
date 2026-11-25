@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 // 内库使用-start
 import VariablesUtil from './../../utils/VariablesUtil'
 import DOMUtil from './../../utils/DOMUtil'
-import type { FontColor, FontSize, FontWeight } from './../../utils/VariablesUtil/types'
+import type { FontColor, FontSize, FontWeight } from './../../utils/VariablesUtil'
 // 内库使用-end
 
 /* 测试使用-start

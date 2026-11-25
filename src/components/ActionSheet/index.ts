@@ -16,3 +16,5 @@ ActionSheet.open = open
 ActionSheet.close = close
 
 export default ActionSheet
+
+export * from './types'

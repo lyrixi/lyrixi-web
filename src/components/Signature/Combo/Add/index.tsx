@@ -8,7 +8,7 @@ import type { SignatureComboAddProps, SignatureComboAddRef } from './Signature.C
 import LocaleUtil from './../../../../utils/LocaleUtil'
 import DOMUtil from './../../../../utils/DOMUtil'
 import Button from '../../../Button'
-import type { ButtonRef } from '../../../Button/types'
+import type { ButtonRef } from '../../../Button'
 import Icons from '../../../../icons'
 // 内库使用-end
 

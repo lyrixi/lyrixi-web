@@ -10,7 +10,7 @@ import type {
 
 // 内库使用-start
 import Input from './../../Input'
-import type { InputSelectRef, InputSelectValue } from './../../Input/types'
+import type { InputSelectRef, InputSelectValue } from './../../Input'
 // 内库使用-end
 
 /* 测试使用-start

@@ -8,3 +8,5 @@ const MenuList = _MenuList as MenuListComponents
 MenuList.Item = Item
 
 export default MenuList
+
+export * from './types'

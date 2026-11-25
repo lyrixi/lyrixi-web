@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-import type { RowProps } from '../../Row/types'
+import type { RowProps } from '../../Row'
 
 export interface MenuGridProps {
   // Value & Display Value

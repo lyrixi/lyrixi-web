@@ -1,4 +1,4 @@
-import type { MapPointType } from '../../Map/types'
+import type { MapPointType } from '../../Map'
 
 export interface LocationValue {
   latitude?: number | string

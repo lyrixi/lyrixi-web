@@ -1,4 +1,4 @@
-import type { LanguageCode } from '../LocaleUtil/types'
+import type { LanguageCode } from '../LocaleUtil'
 
 import type { IsMobilePhoneOptions } from './types'
 

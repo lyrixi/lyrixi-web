@@ -4,7 +4,7 @@ import type { PickerItem } from './Picker.common.types'
 import type { PickerMainRef } from './Picker.Main.types'
 
 // 内库使用-start
-import type { ModalProps, ModalRef } from '../../Modal/types'
+import type { ModalProps, ModalRef } from '../../Modal'
 // 内库使用-end
 
 export interface PickerModalRef extends ModalRef, PickerMainRef {}

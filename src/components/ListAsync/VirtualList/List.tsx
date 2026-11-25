@@ -4,7 +4,7 @@ import type { ListAsyncProps } from './../types'
 
 // 内库使用-start
 import List from './../../List/List'
-import type { ListRef, ListItem } from './../../List/types'
+import type { ListRef, ListItem } from './../../List'
 // 内库使用-end
 
 /* 测试使用-start

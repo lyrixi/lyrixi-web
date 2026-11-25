@@ -1,4 +1,4 @@
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 // 内库使用-start
 import ValidatorUtil from './../../../utils/ValidatorUtil'

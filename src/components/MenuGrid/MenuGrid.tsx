@@ -1,7 +1,7 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 
 import type { MenuGridProps, MenuGridRef } from './types'
-import type { RowRef } from './../Row/types'
+import type { RowRef } from './../Row'
 
 // 内库使用-start
 import DOMUtil from './../../utils/DOMUtil'

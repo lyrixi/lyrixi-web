@@ -6,7 +6,7 @@ import type { IconVariant } from './types/Icon.Variant.types'
 // 内库使用-start
 import VariablesUtil from './../../utils/VariablesUtil'
 import DOMUtil from './../../utils/DOMUtil'
-import type { ButtonColor } from './../Button/types'
+import type { ButtonColor } from './../Button'
 import getVariantClassName from './../Button/Button/getStyle/getVariantClassName'
 // 内库使用-end
 

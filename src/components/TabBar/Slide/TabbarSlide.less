@@ -8,7 +8,7 @@
   color: var(--lyrixi-color-secondary);
   background-color: var(--lyrixi-bg-default);
   padding: 2px;
-  border-radius: 6px;
+  border-radius: var(--lyrixi-tabbar-slide-radius, 6px);
   gap: 2px;
 
   &.lyrixi-disabled {
@@ -53,7 +53,7 @@
   &.lyrixi-active {
     background-color: white;
     font-weight: 500;
-    border-radius: 6px;
+    border-radius: var(--lyrixi-tabbar-slide-radius, 6px);
   }
 }
 
@@ -64,7 +64,7 @@
 
 // 尺寸
 .lyrixi-tabbar-slide.lyrixi-size-s {
-  border-radius: var(--lyrixi-radius-xs);
+  border-radius: var(--lyrixi-tabbar-slide-radius, var(--lyrixi-radius-xs));
   padding: 1px;
   gap: 1px;
 
@@ -75,7 +75,7 @@
   }
 
   .lyrixi-tabbar-slide-tab.lyrixi-active {
-    border-radius: var(--lyrixi-radius-xs);
+    border-radius: var(--lyrixi-tabbar-slide-radius, var(--lyrixi-radius-xs));
   }
 
   .lyrixi-tabbar-slide-tab-name {
@@ -90,7 +90,7 @@
 }
 
 .lyrixi-tabbar-slide.lyrixi-size-l {
-  border-radius: var(--lyrixi-radius-l);
+  border-radius: var(--lyrixi-tabbar-slide-radius, var(--lyrixi-radius-l));
   padding: 3px;
   gap: 3px;
 
@@ -101,7 +101,7 @@
   }
 
   .lyrixi-tabbar-slide-tab.lyrixi-active {
-    border-radius: var(--lyrixi-radius-m);
+    border-radius: var(--lyrixi-tabbar-slide-radius, var(--lyrixi-radius-m));
   }
 
   .lyrixi-tabbar-slide-tab-name {

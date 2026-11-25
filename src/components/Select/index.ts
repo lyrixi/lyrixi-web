@@ -11,3 +11,5 @@ Select.Modal = Modal
 Select.Main = Main
 
 export default Select
+
+export * from './types'

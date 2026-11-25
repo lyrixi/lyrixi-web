@@ -1,9 +1,4 @@
-import type {
-  GetAddressFn,
-  GetLocationFn,
-  MapProviderConfig,
-  MapProviderProps
-} from '../../../Map/types'
+import type { GetAddressFn, GetLocationFn, MapProviderConfig, MapProviderProps } from '../../../Map'
 import type { LocationValue } from '../../types/Location.common.types'
 
 export interface LocationMainChooseProps {

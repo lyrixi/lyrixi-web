@@ -5,7 +5,7 @@ import type { TreeComboProps, TreeComboRef, TreeItem } from '../types'
 
 // 内库使用-start
 import Input from '../../Input'
-import type { InputSelectRef, InputSelectProps } from '../../Input/types'
+import type { InputSelectRef, InputSelectProps } from '../../Input'
 // 内库使用-end
 
 const TreeCombo = forwardRef<TreeComboRef, TreeComboProps>(

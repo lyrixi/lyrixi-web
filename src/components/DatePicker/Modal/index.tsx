@@ -7,7 +7,7 @@ import type { DatePickerMainRef, DatePickerModalProps, DatePickerModalRef } from
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
 import NavBarModal from './../../Modal/NavBarModal'
-import type { ModalRef } from './../../Modal/types'
+import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start

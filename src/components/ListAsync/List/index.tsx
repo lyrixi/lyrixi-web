@@ -7,7 +7,7 @@ import type { ListAsyncRef, ListAsyncProps, ListAsyncScrollToLocationParams } fr
 
 // 内库使用-start
 import Page from './../../Page'
-import type { PageMainRef } from './../../Page/types'
+import type { PageMainRef } from './../../Page'
 // 内库使用-end
 
 /* 测试使用-start

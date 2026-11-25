@@ -402,3 +402,5 @@ let Bridge = {
 }
 
 export default Bridge
+
+export * from './types'

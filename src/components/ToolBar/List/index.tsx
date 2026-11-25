@@ -32,6 +32,7 @@ function ToolBarList({
   left,
   right,
   list,
+  formatViewItem,
 
   // Elements
   children,
@@ -39,6 +40,7 @@ function ToolBarList({
   arrowRender,
   arrowSvg,
   portal,
+  divider,
 
   // Events
   onChange
@@ -82,8 +84,10 @@ function ToolBarList({
           <List
             // Value & Display Value
             value={value}
+            formatViewItem={formatViewItem}
             // Elements
             list={list}
+            divider={divider}
             // Events
             onChange={handleChange}
           />

@@ -1,4 +1,4 @@
-import type { SelectItem } from '../types'
+import type { SelectItem } from 'lyrixi-web'
 
 // 扁平分组：仅 type: 'group' 为分组头，普通项不必写 type（与 List 一致）
 const groupList = [

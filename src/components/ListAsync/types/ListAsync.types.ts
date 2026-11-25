@@ -3,8 +3,8 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { ListAsyncItem, ListAsyncViewItem } from './ListAsync.common.types'
 
 // 内库使用-start
-import type { ListProps } from '../../List/types'
-import type { PageMainProps, PageMainRef } from '../../Page/types'
+import type { ListProps } from '../../List'
+import type { PageMainProps, PageMainRef } from '../../Page'
 // 内库使用-end
 
 export interface ListAsyncVirtualProp {

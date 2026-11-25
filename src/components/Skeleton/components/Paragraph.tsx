@@ -18,7 +18,7 @@ const Paragraph = ({
   // Value & Display Value
   id,
   length,
-  divider = 'card',
+  dividerType = 'card',
 
   // Status
   animated = true,
@@ -44,7 +44,11 @@ const Paragraph = ({
       id={id}
       // Style
       style={style}
-      className={DOMUtil.classNames('lyrixi-skeleton-paragraph', divider, className)}
+      className={DOMUtil.classNames(
+        'lyrixi-skeleton-paragraph',
+        dividerType ? `lyrixi-${dividerType}` : '',
+        className
+      )}
     >
       {/* Elements: Avatar */}
       {(avatarVisible || avatarClassName || avatarStyle) && (

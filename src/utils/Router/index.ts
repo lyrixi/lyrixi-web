@@ -65,3 +65,5 @@ const Router = {
 }
 
 export default Router
+
+export * from './types'

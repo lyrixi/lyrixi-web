@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode, RefObject } from 'react'
 
 // 内库使用-start
-import type { ComboRef } from '../../Combo/types'
-import type { ModalProps } from '../../Modal/types'
+import type { ComboRef } from '../../Combo'
+import type { ModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface TooltipProps {

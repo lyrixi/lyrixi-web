@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react'
 
 // 内库使用-start
 import DatePicker from './../../DatePicker'
-import type { DatePickerRangeSelectorProps } from './../../DatePicker/types'
+import type { DatePickerRangeSelectorProps } from './../../DatePicker'
 // 内库使用-end
 
 /* 测试使用-start

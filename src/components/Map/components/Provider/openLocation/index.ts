@@ -1,7 +1,7 @@
 import Bridge from '../../../../../utils/Bridge'
 
 import type { ErrorResult, SuccessResult } from '../../../../../types'
-import type { BridgeOpenLocationParams } from '../../../../../utils/Bridge/types'
+import type { BridgeOpenLocationParams } from '../../../../../utils/Bridge'
 
 function openLocation(params?: BridgeOpenLocationParams): Promise<SuccessResult | ErrorResult> {
   return new Promise((resolve) => {

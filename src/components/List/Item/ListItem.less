@@ -71,6 +71,22 @@
   align-items: center;
 }
 
+.lyrixi-list-item-meta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lyrixi-list-item-meta-icon + .lyrixi-list-item-meta-image,
+.lyrixi-list-item-meta-icon + .lyrixi-list-item-meta-avatar {
+  margin-left: var(--lyrixi-space-s);
+}
+
+.lyrixi-list-item-meta-icon + .lyrixi-list-item-meta-content {
+  margin-left: 10px;
+}
+
 // 元数据-Image,Avatar
 .lyrixi-list-item-meta-image,
 .lyrixi-list-item-meta-avatar {
@@ -95,6 +111,16 @@
 }
 
 // 元数据-Image
+.lyrixi-list-item-meta-image,
+.lyrixi-list-item-meta-avatar {
+  .lyrixi-image-cover {
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+}
+
 .lyrixi-list-item-meta-image {
   display: flex;
   align-items: center;

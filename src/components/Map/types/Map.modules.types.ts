@@ -6,6 +6,7 @@ import queryNearby from '../utils/queryNearby'
 import Provider from '../components/Provider'
 import MapContainer from '../components/MapContainer'
 import ZoomControl from '../components/ZoomControl'
+import LayerControl from '../components/LayerControl'
 import SearchControl from '../components/SearchControl'
 import Markers from '../components/Markers'
 import Circles from '../components/Circles'
@@ -24,6 +25,7 @@ export type MapComponents = {
   Provider: typeof Provider
   MapContainer: typeof MapContainer
   ZoomControl: typeof ZoomControl
+  LayerControl: typeof LayerControl
   SearchControl: typeof SearchControl
   Markers: typeof Markers
   Circles: typeof Circles

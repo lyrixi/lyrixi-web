@@ -24,3 +24,5 @@ ToolBar.Compact = Compact
 ToolBar.Filter = Filter
 
 export default ToolBar
+
+export * from './types'

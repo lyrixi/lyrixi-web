@@ -38,6 +38,17 @@ export default function TabBarGroupDemo() {
           }}
         />
 
+        <Divider>CheckedStyle</Divider>
+        <TabBar.Group
+          list={list}
+          value={value}
+          checkedStyle={{ backgroundColor: 'var(--lyrixi-color-primary)', color: 'white' }}
+          onChange={(newValue) => {
+            console.log(newValue)
+            handleChange(newValue)
+          }}
+        />
+
         <Divider>Disabled Item</Divider>
         <TabBar.Group
           list={[

@@ -13,3 +13,5 @@ const ValidatorUtil = {
 }
 
 export default ValidatorUtil
+
+export * from './types'

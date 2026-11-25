@@ -1,7 +1,7 @@
 import type { CSSProperties, MouseEventHandler, ReactNode, ComponentType, SVGProps } from 'react'
 
 // 内库使用-start
-import type { ButtonProps } from '../../Button/types'
+import type { ButtonProps } from '../../Button'
 // 内库使用-end
 
 export interface ToolBarComboProps {

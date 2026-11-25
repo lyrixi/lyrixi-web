@@ -3,7 +3,7 @@ import React, { useRef, forwardRef, useImperativeHandle } from 'react'
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
 import Button from './../../Button'
-import type { ButtonRef } from './../../Button/types'
+import type { ButtonRef } from './../../Button'
 import type { ToolBarButtonProps } from '../types/ToolBar.Button.types'
 // 内库使用-end
 

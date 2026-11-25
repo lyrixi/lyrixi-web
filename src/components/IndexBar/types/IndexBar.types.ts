@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 export interface IndexBarRef {
   element: HTMLDivElement | null

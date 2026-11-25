@@ -14,6 +14,7 @@ import markerIcons from './../../constants/markerIcons'
 
 import MapContainer from './../../components/MapContainer'
 import ZoomControl from './../../components/ZoomControl'
+import LayerControl from './../../components/LayerControl'
 import SearchControl from './../../components/SearchControl'
 import LocationControl from './../../components/LocationControl'
 import NearbyControl from './../../components/NearbyControl'
@@ -70,6 +71,8 @@ const MapChoosePage = forwardRef<MapChoosePageRef, MapChoosePageProps>(
       markersClassName,
       zoomControlStyle,
       zoomControlClassName,
+      layerControlStyle,
+      layerControlClassName,
       locationControlStyle,
       locationControlClassName,
       nearbyControlStyle,
@@ -253,6 +256,11 @@ const MapChoosePage = forwardRef<MapChoosePageRef, MapChoosePageProps>(
         ) : null}
 
         <CenterMarker markerIcon={centerMarkerIcon} />
+
+        <LayerControl
+          className={layerControlClassName}
+          style={{ bottom: readOnly ? '205px' : '235px', ...layerControlStyle }}
+        />
 
         <ZoomControl
           ref={zoomRef}

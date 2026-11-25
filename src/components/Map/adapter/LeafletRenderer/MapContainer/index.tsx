@@ -19,7 +19,8 @@ import type {
   MapPoint,
   MapContainerAPI,
   MapContainerContextValue,
-  MapContainerProps
+  MapContainerProps,
+  MapLayerType
 } from '../../../types'
 
 import MapChangeEvents from './MapChangeEvents'
@@ -45,6 +46,7 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
       zoom,
       minZoom,
       maxZoom,
+      mapLayerType = 'roadmap',
       // Style
       style,
       className,
@@ -72,6 +74,7 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
     }
 
     const rootRef = useRef<HTMLDivElement>(null)
+    const mapLayerTypeRef = useRef<MapLayerType>(mapLayerType)
     const mapChangeEventsRef = useRef(new MapChangeEvents())
 
     let [leafletMap, setLeafletMap] = useState<L.Map | string | null>(null)
@@ -80,9 +83,20 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
       get element() {
         return rootRef.current
       },
+      get mapLayerType() {
+        return mapLayerTypeRef.current
+      },
       // 当前地图实例，仅 Map 内部使用，业务侧请勿依赖: start
       _currentMap: null,
       _leafletMap: null,
+      setMapLayerType: (nextMapLayerType: MapLayerType) => {
+        mapLayerTypeRef.current = nextMapLayerType
+        if (!leafletMap || typeof leafletMap === 'string') return
+        const lmap = leafletMap as L.Map
+        const layerUrl = window.L?.tileLayer?.createMapLayer?.layers?.[nextMapLayerType]
+        if (!lmap.mapLayer || !layerUrl) return
+        lmap.mapLayer.setUrl(layerUrl)
+      },
       // 当前地图实例，仅 Map 内部使用，业务侧请勿依赖: end
       panTo: (points: MapPoint | MapPoint[]) => {
         if (!leafletMap || typeof leafletMap === 'string') return
@@ -201,7 +215,7 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
 
       const tileLayerEx = window.L?.tileLayer as
         | (NonNullable<typeof window.L>['tileLayer'] & {
-            currentTileLayer?: (() => L.TileLayer) & { config?: Record<string, unknown> }
+            createMapLayer?: (() => L.TileLayer) & { config?: Record<string, unknown> }
           })
         | undefined
 
@@ -231,7 +245,7 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
       const currentMap = await createCurrentMap(currentMapContainer, { center })
       APIRef.current._currentMap = currentMap
 
-      if (!window.L || !tileLayerEx?.currentTileLayer) {
+      if (!window.L || !tileLayerEx?.createMapLayer) {
         const errorMessage = !window.L
           ? LocaleUtil.locale(
               '请使用 Map.Provider 包裹地图组件',
@@ -255,6 +269,10 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
       })
 
       setLeafletMap(leafletMap)
+
+      if (mapLayerTypeRef.current !== 'roadmap') {
+        APIRef.current.setMapLayerType(mapLayerTypeRef.current)
+      }
 
       onLoad?.({
         status: 'success',

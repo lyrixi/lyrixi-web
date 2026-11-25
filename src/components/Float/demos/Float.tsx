@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import vconsole from 'vconsole'
 import { ButtonRef, Button, Float, Page, Divider, Storage, ActionSheet, Icons } from 'lyrixi-web'
 
-import type { SnapPosition } from '../types'
+import type { SnapPosition } from 'lyrixi-web'
 
 new vconsole()
 

@@ -10,3 +10,5 @@ NavBar.Title = Title
 NavBar.Button = Button
 
 export default NavBar
+
+export * from './types'

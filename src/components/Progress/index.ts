@@ -9,3 +9,5 @@ Progress.Circle = Circle
 Progress.Bar = Bar
 
 export default Progress
+
+export * from './types'

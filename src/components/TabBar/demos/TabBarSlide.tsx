@@ -329,6 +329,48 @@ export default function TabBarSlideDemo() {
           size="l"
         />
 
+        <Divider>Radius</Divider>
+        <TabBar.Slide
+          radius="m"
+          list={list}
+          value={value}
+          onChange={(newValue) => {
+            console.log(newValue)
+            handleChange(newValue)
+          }}
+        />
+        <br />
+        <TabBar.Slide
+          radius="xl"
+          list={list}
+          value={value}
+          onChange={(newValue) => {
+            console.log(newValue)
+            handleChange(newValue)
+          }}
+        />
+        <br />
+        <TabBar.Slide
+          radius="20px"
+          list={list}
+          value={value}
+          onChange={(newValue) => {
+            console.log(newValue)
+            handleChange(newValue)
+          }}
+        />
+
+        <Divider>CheckedStyle</Divider>
+        <TabBar.Slide
+          list={list}
+          value={value}
+          checkedStyle={{ backgroundColor: 'var(--lyrixi-color-primary)', color: 'white' }}
+          onChange={(newValue) => {
+            console.log(newValue)
+            handleChange(newValue)
+          }}
+        />
+
         <Divider>Placeholder</Divider>
         <TabBar.Slide
           list={[

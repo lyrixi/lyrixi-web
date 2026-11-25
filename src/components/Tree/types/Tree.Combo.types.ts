@@ -10,9 +10,9 @@ import type {
 import type { TreeModalProps } from './Tree.Modal.types'
 
 // 内库使用-start
-import type { ListViewItem } from '../../List/types'
-import type { ModalProps } from '../../Modal/types'
-import type { InputSelectProps, InputSelectRef } from '../../Input/types'
+import type { ListViewItem } from '../../List'
+import type { ModalProps } from '../../Modal'
+import type { InputSelectProps, InputSelectRef } from '../../Input'
 import type { DefaultAvatar } from '../Main/formatViewItem'
 // 内库使用-end
 

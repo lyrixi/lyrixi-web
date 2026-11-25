@@ -6,6 +6,7 @@ import {
   Debugger,
   type GetLocationResult,
   type MapContainerAPI,
+  type MapLayerType,
   type MapPoint
 } from 'lyrixi-web'
 
@@ -20,6 +21,7 @@ export default function MapMapContainerDemo() {
   const mapRef = useRef<MapContainerAPI | null>(null)
 
   const [center, setCenter] = useState<MapPoint | null>(beijingPoint)
+  const [mapLayerType, setMapLayerType] = useState<MapLayerType>('roadmap')
 
   useEffect(() => {
     void Debugger.open()
@@ -38,7 +40,7 @@ export default function MapMapContainerDemo() {
             googleKeys: {
               android: '',
               ios: '',
-              web: ''
+              web: 'AIzaSyCpl3yp1f43HzwS1WBUCjBVdjb7IxXCXns'
             },
             amapKeys: {
               android: '',
@@ -113,6 +115,19 @@ export default function MapMapContainerDemo() {
             }}
           >
             缩小
+          </Button>
+          <Button
+            onClick={() => {
+              if (!mapRef.current) {
+                return
+              }
+              const nextLayer: MapLayerType = mapLayerType === 'roadmap' ? 'satellite' : 'roadmap'
+              mapRef.current.setMapLayerType(nextLayer)
+              setMapLayerType(nextLayer)
+              console.log('切换地图图层:', nextLayer)
+            }}
+          >
+            卫星地图|普通地图
           </Button>
           <Button
             onClick={async () => {

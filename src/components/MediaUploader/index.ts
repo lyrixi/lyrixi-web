@@ -10,3 +10,5 @@ MediaUploader.uploadList = uploadList
 MediaUploader.uploadItem = uploadItem
 
 export default MediaUploader
+
+export * from './types'

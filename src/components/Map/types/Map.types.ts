@@ -1,6 +1,7 @@
 // Map 对外类型聚合（仅入口挂载的组件 / 工具相关类型）
 export * from './Map.common.types'
 export * from './Map.Circles.types'
+export * from './Map.LayerControl.types'
 export * from './Map.LocationControl.types'
 export * from './Map.MapChoosePage.types'
 export * from './Map.MapContainer.types'

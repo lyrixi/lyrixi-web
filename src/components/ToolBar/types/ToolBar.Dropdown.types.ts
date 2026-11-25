@@ -3,7 +3,7 @@ import type { ToolBarComboRef } from './ToolBar.common.types'
 import type { ToolBarComboProps } from '../components/ToolBar.Combo.types'
 
 // 内库使用-start
-import type { ModalDropdownModalProps } from '../../Modal/types'
+import type { ModalDropdownModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface ToolBarDropdownRef {

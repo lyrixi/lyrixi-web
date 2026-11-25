@@ -9,7 +9,7 @@ import type {
 } from './../types'
 
 // 内库使用-start
-import type { InputSelectProps, InputSelectRef as InputComboSelectRef } from './../../Input/types'
+import type { InputSelectProps, InputSelectRef as InputComboSelectRef } from './../../Input'
 import Input from './../../Input'
 // 内库使用-end
 

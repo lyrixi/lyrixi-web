@@ -9,3 +9,5 @@ Accordion.Group = AccordionGroup
 Accordion.Transition = AccordionTransition
 
 export default Accordion
+
+export * from './types'

@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react'
 
 // 内库使用-start
-import type { AttachRef } from './../Attach/types'
+import type { AttachRef } from './../Attach'
 // 内库使用-end
 
 // 内部组件

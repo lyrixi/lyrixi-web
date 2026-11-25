@@ -11,3 +11,5 @@ Signature.Modal = Modal
 Signature.Main = Main
 
 export default Signature
+
+export * from './types'

@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 
 // 内库使用-start
-import type { ListProps } from '../../List/types'
+import type { ListProps } from '../../List'
 import type {
   ListAsyncItem,
   ListAsyncViewItem,
   ListAsyncListProps,
   ListLoadResult
-} from '../../ListAsync/types'
+} from '../../ListAsync'
 // 内库使用-end
 
 // ListPagination 对外列表项（扁平；仅 type: 'group' 为分组头）

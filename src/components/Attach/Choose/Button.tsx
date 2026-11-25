@@ -8,7 +8,7 @@ import DOMUtil from './../../../utils/DOMUtil'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import Icons from '../../../icons'
 import Button from './../../Button'
-import type { ButtonRef } from './../../Button/types'
+import type { ButtonRef } from './../../Button'
 // 内库使用-end
 
 /* 测试使用-start

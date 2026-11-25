@@ -2,8 +2,8 @@ import React, { useRef, useState } from 'react'
 
 import type { TreeMainSearchPageProps } from './Tree.Main.SearchControl.SearchPage.types'
 import type { TreeItem } from '../../types'
-import type { ListAsyncRef, ListLoadResult } from '../../../ListAsync/types'
-import type { ListItem } from '../../../List/types'
+import type { ListAsyncRef, ListLoadResult } from '../../../ListAsync'
+import type { ListItem } from '../../../List'
 
 // 内库使用-start
 import ArrayUtil from '../../../../utils/ArrayUtil'

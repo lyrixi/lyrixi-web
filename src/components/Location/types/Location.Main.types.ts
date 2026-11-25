@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import type { LocationValue } from './Location.common.types'
 
 // 内库使用-start
-import type { GetAddressFn, GetLocationFn } from '../../Map/types'
+import type { GetAddressFn, GetLocationFn } from '../../Map'
 // 内库使用-end
 
 export interface LocationMainRef {

@@ -1,8 +1,8 @@
 import type { SelectModalProps } from './Select.Modal.types'
 
 // 内库使用-start
-import type { InputSelectRef, InputSelectProps } from '../../Input/types'
-import type { ModalRef } from '../../Modal/types'
+import type { InputSelectRef, InputSelectProps } from '../../Input'
+import type { ModalRef } from '../../Modal'
 // 内库使用-end
 
 export type SelectComboProps = Omit<InputSelectProps, 'value' | 'onChange'> &

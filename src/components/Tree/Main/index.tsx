@@ -9,11 +9,11 @@ import Footer from './Footer'
 import SearchControl from './SearchControl'
 
 import type { TreeMainProps, TreeMainRef, TreeItem } from '../types'
-import type { BreadcrumbItem } from '../../Breadcrumb/types'
-import type { ListAsyncRef, ListLoadResult } from '../../ListAsync/types'
+import type { BreadcrumbItem } from '../../Breadcrumb'
+import type { ListAsyncRef, ListLoadResult } from '../../ListAsync'
 
 // 内库使用-start
-import type { ListItem, ListViewItem } from '../../List/types'
+import type { ListItem, ListViewItem } from '../../List'
 import DOMUtil from '../../../utils/DOMUtil'
 import LocaleUtil from '../../../utils/LocaleUtil'
 import ListAsync from '../../ListAsync'
@@ -208,8 +208,12 @@ const TreeMain = forwardRef<TreeMainRef, TreeMainProps>(
           virtual={virtual}
           value={value}
           onChange={(newValue, options) => {
-            if (options?.action === 'item' && options.currentItem && !options.currentItem?.isLeaf) {
-              handleDrill(options.currentItem as TreeItem)
+            if (
+              options?.action !== 'checkbox' &&
+              options?.currentItem &&
+              !options?.currentItem?.isLeaf
+            ) {
+              handleDrill(options?.currentItem as TreeItem)
               return
             }
             onChange?.(newValue as TreeItem | TreeItem[] | null)

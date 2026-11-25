@@ -17,7 +17,7 @@ import copyFileUrl from './copyFileUrl'
 import type { AttachProps, AttachRef } from '../types'
 
 // 内库使用-start
-import type { FileItem } from '../../../utils/Bridge/types'
+import type { FileItem } from '../../../utils/Bridge'
 import Bridge from './../../../utils/Bridge'
 import DOMUtil from './../../../utils/DOMUtil'
 import LocaleUtil from './../../../utils/LocaleUtil'

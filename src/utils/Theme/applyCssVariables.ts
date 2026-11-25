@@ -1,4 +1,4 @@
-import type { Variables } from './../VariablesUtil/types'
+import type { Variables } from './../VariablesUtil'
 
 // Web：将主题 token 同步到 documentElement CSS 变量；RN / 无 DOM 跳过
 function applyCssVariables(partial: Partial<Variables>): void {

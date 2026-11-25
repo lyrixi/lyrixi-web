@@ -41,3 +41,5 @@ const VariablesUtil = {
 }
 
 export default VariablesUtil
+
+export * from './types'

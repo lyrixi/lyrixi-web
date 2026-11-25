@@ -1,5 +1,5 @@
 // 内库使用-start
-import type { ListItem, ListViewItem } from '../../List/types'
+import type { ListItem, ListViewItem } from '../../List'
 // 内库使用-end
 
 // ListAsync 对外列表项（扁平；仅 type: 'group' 为分组头）

@@ -18,3 +18,5 @@ Attach.Button = Button
 Attach.Uploading = Uploading
 
 export default Attach
+
+export * from './types'

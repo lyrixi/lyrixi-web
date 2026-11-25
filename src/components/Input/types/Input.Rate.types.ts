@@ -1,8 +1,8 @@
 import type { ComponentType, CSSProperties, ReactNode, SVGProps } from 'react'
 
 // 内库使用-start
-import type { IconProps } from '../../Icon/types'
-import type { FontColor } from './../../../utils/VariablesUtil/types'
+import type { IconProps } from '../../Icon'
+import type { FontColor } from './../../../utils/VariablesUtil'
 // 内库使用-end
 
 /* 测试使用-start

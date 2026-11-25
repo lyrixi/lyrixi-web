@@ -3,8 +3,8 @@ import type { CSSProperties, ReactNode, RefObject } from 'react'
 import type { DatePickerPickerType } from './DatePicker.common.types'
 
 // 内库使用-start
-import type { InputSelectRef, InputSelectProps } from '../../Input/types'
-import type { ModalProps, ModalRef } from '../../Modal/types'
+import type { InputSelectRef, InputSelectProps } from '../../Input'
+import type { ModalProps, ModalRef } from '../../Modal'
 // 内库使用-end
 
 // 单日期 DatePicker 的 Combo + Modal 组合 props

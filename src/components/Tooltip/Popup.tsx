@@ -6,7 +6,7 @@ import type { TooltipPopupProps, TooltipPopupRef } from './Tooltip.Popup.types'
 import DOMUtil from './../../utils/DOMUtil'
 import Modal from './../Modal'
 import getClassNameByAnimation from './../Modal/api/getClassNameByAnimation'
-import type { ModalAnimation, ModalRef } from './../Modal/types'
+import type { ModalAnimation, ModalRef } from './../Modal'
 // 内库使用-end
 
 /* 测试使用-start

@@ -2,7 +2,7 @@ import type { ComponentType, CSSProperties, MouseEvent, ReactNode, SVGProps } fr
 
 import type { InputSelectProps } from '../../types/Input.Select.types'
 import type { InputSize } from '../../types/Input.Size.types'
-import type { ListItem } from '../../../List/types'
+import type { ListItem } from '../../../List'
 
 export interface InputSelectTagsProps {
   // Value & Display Value

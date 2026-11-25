@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react'
 
-import type { ListItem } from '../../../List/types'
+import type { ListItem } from '../../../List'
 import type { InputSelectTagsProps } from './Input.Select.Tags.types'
 import Tag from './Tag'
 import InputNode from './../../Node'

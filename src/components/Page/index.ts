@@ -14,3 +14,5 @@ Page.Main = Main
 Page.Footer = Footer
 
 export default Page
+
+export * from './types'

@@ -13,3 +13,5 @@ Tree.Main = Main
 Tree.MainFooter = MainFooter
 
 export default Tree
+
+export * from './types'

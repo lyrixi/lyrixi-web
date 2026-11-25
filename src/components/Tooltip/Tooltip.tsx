@@ -7,7 +7,7 @@ import type { TooltipProps } from './types'
 import type { TooltipPopupRef } from './Tooltip.Popup.types'
 // 内库使用-start
 import Combo from './../Combo'
-import type { ComboRef } from './../Combo/types'
+import type { ComboRef } from './../Combo'
 // 内库使用-end
 
 /* 测试使用-start

@@ -43,3 +43,5 @@ const LocaleUtil = {
 }
 
 export default LocaleUtil
+
+export * from './types'

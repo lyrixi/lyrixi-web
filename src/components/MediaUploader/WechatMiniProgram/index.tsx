@@ -16,14 +16,14 @@ import type { MediaHandle } from '../types'
 import type { MediaUploaderWechatMiniProgramProps } from './MediaUploader.WechatMiniProgram.types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge/types'
+import type { FileItem } from './../../../utils/Bridge'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import Toast from './../../Toast'
 import Media from './../../Media'
 import Loading from './../../Loading'
 import ActionSheet from './../../ActionSheet'
-import type { ListItem } from './../../List/types'
-import type { MediaProps, MediaSourceType } from './../../Media/types'
+import type { ListItem } from './../../List'
+import type { MediaProps, MediaSourceType } from './../../Media'
 // 内库使用-end
 
 /* 测试使用-start

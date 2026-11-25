@@ -5,7 +5,7 @@ import type { LocationValue } from '../../types/Location.common.types'
 
 // 内库使用-start
 import Map from './../../../Map'
-import type { MapContainerAPI, MapPoint } from './../../../Map/types'
+import type { MapContainerAPI, MapPoint } from './../../../Map'
 // 内库使用-end
 
 /* 测试使用-start

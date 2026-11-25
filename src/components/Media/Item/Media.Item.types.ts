@@ -4,7 +4,7 @@ import type { MediaEllipsisStyle, MediaItemStyle } from '../types/Media.types'
 import type { MediaUploadingProps } from '../Uploading/Media.Uploading.types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge/types'
+import type { FileItem } from './../../../utils/Bridge'
 // 内库使用-end
 
 export interface MediaItemProps {

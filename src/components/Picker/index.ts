@@ -11,3 +11,5 @@ Picker.Modal = Modal
 Picker.Main = Main
 
 export default Picker
+
+export * from './types'

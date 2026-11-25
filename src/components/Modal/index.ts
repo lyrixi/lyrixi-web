@@ -15,3 +15,5 @@ Modal.FilterModal = FilterModal
 Modal.getClassNameByAnimation = getClassNameByAnimation
 
 export default Modal
+
+export * from './types'

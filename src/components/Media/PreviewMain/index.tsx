@@ -28,7 +28,7 @@ import PreviewToolbar from './PreviewToolbar'
 import type { MediaProps, MediaPreviewMainProps, MediaPreviewMainRef } from './../types'
 import type { MediaFileChooseParams } from '../utils/fileChoose/Media.utils.fileChoose.types'
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge/types'
+import type { FileItem } from './../../../utils/Bridge'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import DOMUtil from './../../../utils/DOMUtil'
 import Device from './../../../utils/Device'

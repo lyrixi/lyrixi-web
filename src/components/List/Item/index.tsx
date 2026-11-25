@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { type MouseEvent } from 'react'
 
 import type { ListChangeAction, ListItemProps } from './../types'
 
@@ -27,6 +27,8 @@ const Item = ({
   style,
   className,
   layout,
+  align,
+  divider,
 
   // Elements
   iconUrl,
@@ -35,9 +37,11 @@ const Item = ({
   imageUrl,
   imageSvg,
   imageRender,
+  imageFit,
   avatarUrl,
   avatarSvg,
   avatarRender,
+  avatarFit,
   title,
   description,
   note,
@@ -50,9 +54,14 @@ const Item = ({
   // Events
   onChange
 }: ListItemProps) => {
-  function handleChange(newChecked: boolean, action: ListChangeAction) {
+  function handleClick(
+    e: MouseEvent<HTMLDivElement> | undefined,
+    options: { action: ListChangeAction }
+  ) {
+    e?.stopPropagation()
     if (disabled) return
-    const currentItem = { ...(_raw || {}), checked: newChecked }
+    const { action } = options
+    const currentItem = { ...(_raw || {}), checked: !checked }
     onChange?.(currentItem, { action, currentItem })
   }
 
@@ -64,8 +73,8 @@ const Item = ({
       <Checkbox
         variant={checkboxVariant}
         checked={checked}
-        onChange={(newChecked) => {
-          handleChange(newChecked, 'checkbox')
+        onChange={() => {
+          handleClick(undefined, { action: 'checkbox' })
         }}
       />
     )
@@ -78,18 +87,31 @@ const Item = ({
 
   function renderIcon() {
     if (typeof iconRender === 'function') {
-      return iconRender({ ...(_raw || {}), checked })
+      return (
+        <div
+          className="lyrixi-list-item-meta-icon"
+          onClick={(e) => handleClick(e, { action: 'icon' })}
+        >
+          {iconRender({ ...(_raw || {}), checked })}
+        </div>
+      )
     }
     if (iconSvg) {
       return (
-        <div className="lyrixi-list-item-meta-icon">
+        <div
+          className="lyrixi-list-item-meta-icon"
+          onClick={(e) => handleClick(e, { action: 'icon' })}
+        >
           <Icon svg={iconSvg} size="xs" />
         </div>
       )
     }
     if (iconUrl && typeof iconUrl === 'string') {
       return (
-        <div className="lyrixi-list-item-meta-icon">
+        <div
+          className="lyrixi-list-item-meta-icon"
+          onClick={(e) => handleClick(e, { action: 'icon' })}
+        >
           <img
             alt=""
             src={iconUrl}
@@ -112,11 +134,21 @@ const Item = ({
   // 渲染图片
   function renderImage() {
     if (typeof imageRender === 'function') {
-      return imageRender({ ...(_raw || {}), checked })
+      return (
+        <div
+          className="lyrixi-list-item-meta-image"
+          onClick={(e) => handleClick(e, { action: 'image' })}
+        >
+          {imageRender({ ...(_raw || {}), checked })}
+        </div>
+      )
     }
     if (imageSvg) {
       return (
-        <div className="lyrixi-list-item-meta-image">
+        <div
+          className="lyrixi-list-item-meta-image"
+          onClick={(e) => handleClick(e, { action: 'image' })}
+        >
           <Icon svg={imageSvg} color="quaternary" size="l" />
         </div>
       )
@@ -125,6 +157,7 @@ const Item = ({
       return (
         <div
           className={DOMUtil.classNames('lyrixi-list-item-meta-image', 'lyrixi-bg-image-default')}
+          onClick={(e) => handleClick(e, { action: 'image' })}
         >
           <img
             alt=""
@@ -137,7 +170,10 @@ const Item = ({
               const target = e.target as HTMLImageElement
               target.parentElement?.classList.add('lyrixi-success')
             }}
-            className="lyrixi-image"
+            className={DOMUtil.classNames(
+              'lyrixi-image',
+              imageFit === 'cover' ? 'lyrixi-image-cover' : ''
+            )}
           />
         </div>
       )
@@ -148,11 +184,21 @@ const Item = ({
   // 渲染头像
   function renderAvatar() {
     if (typeof avatarRender === 'function') {
-      return avatarRender({ ...(_raw || {}), checked })
+      return (
+        <div
+          className="lyrixi-list-item-meta-avatar"
+          onClick={(e) => handleClick(e, { action: 'avatar' })}
+        >
+          {avatarRender({ ...(_raw || {}), checked })}
+        </div>
+      )
     }
     if (avatarSvg) {
       return (
-        <div className="lyrixi-list-item-meta-avatar">
+        <div
+          className="lyrixi-list-item-meta-avatar"
+          onClick={(e) => handleClick(e, { action: 'avatar' })}
+        >
           <Icon svg={avatarSvg} color="quaternary" size="m" />
         </div>
       )
@@ -161,6 +207,7 @@ const Item = ({
       return (
         <div
           className={DOMUtil.classNames('lyrixi-list-item-meta-avatar', 'lyrixi-bg-avatar-default')}
+          onClick={(e) => handleClick(e, { action: 'avatar' })}
         >
           {avatarUrl !== 'default' && (
             <img
@@ -174,7 +221,10 @@ const Item = ({
                 const target = e.target as HTMLImageElement
                 target.parentElement?.classList.add('lyrixi-success')
               }}
-              className="lyrixi-avatar"
+              className={DOMUtil.classNames(
+                'lyrixi-avatar',
+                avatarFit === 'cover' ? 'lyrixi-image-cover' : ''
+              )}
             />
           )}
         </div>
@@ -201,13 +251,13 @@ const Item = ({
         className={DOMUtil.classNames(
           'lyrixi-list-item',
           className,
+          divider !== undefined ? 'lyrixi-border-none' : '',
           disabled ? 'lyrixi-disabled' : '',
           checked ? 'lyrixi-checked' : '',
           layout ? `lyrixi-${layout}` : ''
         )}
         onClick={(e) => {
-          e.stopPropagation()
-          handleChange(!checked, 'item')
+          handleClick(e, { action: 'item' })
         }}
       >
         {/* Left Checkbox */}
@@ -216,7 +266,12 @@ const Item = ({
         {/* Main */}
         <div className="lyrixi-list-item-main">
           {/* Meta */}
-          <div className="lyrixi-list-item-meta">
+          <div
+            className={DOMUtil.classNames(
+              'lyrixi-list-item-meta',
+              align ? `lyrixi-flex-align-flex-${align}` : ''
+            )}
+          >
             {renderIcon()}
 
             {renderImage()}
@@ -249,7 +304,12 @@ const Item = ({
     )
   }
 
-  return renderItem()
+  return (
+    <>
+      {renderItem()}
+      {divider ? divider : null}
+    </>
+  )
 }
 
 export default Item

@@ -1,9 +1,9 @@
 import type { CSSProperties, ForwardRefExoticComponent, RefAttributes } from 'react'
 
 // 内库使用-start
-import type { ButtonProps } from '../../Button/types'
-import type { ListItem } from '../../List/types'
-import type { ModalProps } from '../../Modal/types'
+import type { ButtonProps } from '../../Button'
+import type { ListItem } from '../../List'
+import type { ModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface FooterBarButtonRef {

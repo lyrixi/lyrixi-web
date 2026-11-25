@@ -3,7 +3,7 @@ import Choose from './../Choose'
 import type { LocationMainPreviewProps } from './Location.Main.Preview.types'
 
 // 内库使用-start
-import type { MapContainerAPI } from './../../../Map/types'
+import type { MapContainerAPI } from './../../../Map'
 // 内库使用-end
 
 // 查看

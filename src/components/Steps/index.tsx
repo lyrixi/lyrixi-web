@@ -127,3 +127,5 @@ const Steps = forwardRef<StepsRef, StepsProps>(
 )
 
 export default Steps
+
+export * from './types'

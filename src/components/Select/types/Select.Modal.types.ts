@@ -4,7 +4,7 @@ import type { SelectItem, SelectListProps } from './Select.common.types'
 import type { SelectMainRef } from './Select.Main.types'
 
 // 内库使用-start
-import type { ModalDropdownModalProps, ModalProps, ModalRef } from '../../Modal/types'
+import type { ModalDropdownModalProps, ModalProps, ModalRef } from '../../Modal'
 // 内库使用-end
 
 export interface SelectModalRef extends ModalRef, SelectMainRef {}

@@ -7,3 +7,5 @@ const Tooltip = _Tooltip as TooltipComponents
 Tooltip.updatePositionByReferenceElement = updatePositionByReferenceElement
 
 export default Tooltip
+
+export * from './types'

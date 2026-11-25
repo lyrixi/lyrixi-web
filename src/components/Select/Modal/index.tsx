@@ -8,8 +8,8 @@ import DOMUtil from './../../../utils/DOMUtil'
 import DropdownModal from './../../../components/Modal/DropdownModal'
 import NavBarOk from './../../../components/Modal/NavBarModal/NavBar/Ok'
 import NavBarCancel from './../../../components/Modal/NavBarModal/NavBar/Cancel'
-import type { ListProps, ListItem } from './../../List/types'
-import type { ModalRef } from './../../Modal/types'
+import type { ListProps, ListItem } from './../../List'
+import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start

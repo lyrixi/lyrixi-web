@@ -5,13 +5,8 @@ import type {
   BridgeChooseMediaParams,
   BridgeUploadFileParams,
   FileItem
-} from '../../../utils/Bridge/types'
-import type {
-  MediaCompressConfig,
-  MediaSizeType,
-  MediaSourceType,
-  MediaType
-} from '../../Media/types'
+} from '../../../utils/Bridge'
+import type { MediaCompressConfig, MediaSizeType, MediaSourceType, MediaType } from '../../Media'
 // 内库使用-end
 
 export interface MediaUploaderUploadResponse {

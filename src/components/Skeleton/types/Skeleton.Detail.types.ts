@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react'
 
+import type { SkeletonDividerType } from './Skeleton.Paragraph.types'
+
 export interface SkeletonDetailProps {
   // Value & Display Value
   id?: string
@@ -12,6 +14,6 @@ export interface SkeletonDetailProps {
   // Style
   className?: string
   style?: CSSProperties
-  divider?: string
+  dividerType?: SkeletonDividerType
   animation?: string
 }

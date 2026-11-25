@@ -5,7 +5,7 @@ import type { ButtonSize } from './Button.Size.types'
 import type { ButtonVariant } from './Button.Variant.types'
 
 // 内库使用-start
-import type { FontSize, Radius } from './../../../utils/VariablesUtil/types'
+import type { FontSize, Radius } from './../../../utils/VariablesUtil'
 // 内库使用-end
 
 /* 测试使用-start

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 // 内库使用-start
-import type { FontColor } from './../../../utils/VariablesUtil/types'
+import type { FontColor } from './../../../utils/VariablesUtil'
 // 内库使用-end
 
 /* 测试使用-start

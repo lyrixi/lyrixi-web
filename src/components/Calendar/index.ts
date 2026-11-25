@@ -9,3 +9,5 @@ Calendar.Header = Header
 Calendar.isDisabledDate = isDisabledDate
 
 export default Calendar
+
+export * from './types'

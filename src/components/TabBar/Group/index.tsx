@@ -30,6 +30,7 @@ const Group = forwardRef<TabBarGroupRef, TabBarGroupProps>(
       className,
       itemStyle,
       itemClassName,
+      checkedStyle,
       // Events
       onChange
     },
@@ -71,7 +72,7 @@ const Group = forwardRef<TabBarGroupRef, TabBarGroupProps>(
               checked ? 'lyrixi-active' : '',
               itemClassName
             )}
-            style={itemStyle}
+            style={{ ...itemStyle, ...(checked ? checkedStyle : {}) }}
             id={typeof item?.id === 'string' ? item.id : undefined}
             data-index={index}
             onClick={(e) => {

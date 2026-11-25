@@ -2,7 +2,7 @@ import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 
 import LeafletMapContainer from './../../adapter/LeafletRenderer/MapContainer'
 
-import type { MapContainerAPI, MapContainerProps, MapPoint } from '../../types'
+import type { MapContainerAPI, MapContainerProps, MapPoint, MapLayerType } from '../../types'
 
 // 地图容器: 仅定义标准化 API, 功能实现透传到 adapter/LeafletRenderer/MapContainer
 const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
@@ -13,6 +13,7 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
       zoom,
       minZoom,
       maxZoom,
+      mapLayerType,
       // Style
       style,
       className,
@@ -30,6 +31,12 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
     useImperativeHandle(ref, () => ({
       get element() {
         return rendererRef.current?.element ?? null
+      },
+      get mapLayerType() {
+        return rendererRef.current?.mapLayerType ?? 'roadmap'
+      },
+      setMapLayerType: (mapLayerType: MapLayerType) => {
+        rendererRef.current?.setMapLayerType(mapLayerType)
       },
       // 移动到指定坐标; 传数组时自动缩放到包含全部点
       panTo: (points: MapPoint | MapPoint[]) => {
@@ -62,6 +69,7 @@ const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
         zoom={zoom}
         minZoom={minZoom}
         maxZoom={maxZoom}
+        mapLayerType={mapLayerType}
         // Style
         style={style}
         className={className}

@@ -1,6 +1,6 @@
 import variablesDefault from './../VariablesUtil/variablesDefault'
 
-import type { Variables } from './../VariablesUtil/types'
+import type { Variables } from './../VariablesUtil'
 
 // 获取主题；不传 themeName 时返回当前已应用主题
 function getTheme(themeName?: string): Variables {

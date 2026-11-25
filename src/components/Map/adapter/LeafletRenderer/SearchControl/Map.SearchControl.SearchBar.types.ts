@@ -1,6 +1,6 @@
 import type { CSSProperties, ForwardRefExoticComponent, RefAttributes } from 'react'
 
-import type { InputTextRef } from '../../../../Input/types'
+import type { InputTextRef } from '../../../../Input'
 
 // ToolBar.Search 在地图搜索条上的窄化 props（与 forwardRef 断言一致）
 export type MapSearchBarForwardedProps = {

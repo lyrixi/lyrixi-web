@@ -10,7 +10,7 @@ import LocaleUtil from './../../../utils/LocaleUtil'
 import DatePicker from './../../DatePicker'
 import FooterBar from './../../FooterBar'
 import getDisplayValue from './../../DatePicker/RangeCombo/getDisplayValue'
-import type { DatePickerRangesMap, DatePickerRangeChangeMeta } from './../../DatePicker/types'
+import type { DatePickerRangesMap, DatePickerRangeChangeMeta } from './../../DatePicker'
 // 内库使用-end
 
 /* 测试使用-start

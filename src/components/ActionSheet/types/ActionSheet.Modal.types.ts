@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 // 内库使用-start
-import type { ModalProps } from '../../Modal/types'
+import type { ModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface ActionSheetModalProps {

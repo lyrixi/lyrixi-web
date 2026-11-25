@@ -1,4 +1,4 @@
-import type { ListItem, ListViewItem } from '../../List/types'
+import type { ListItem, ListViewItem } from '../../List'
 import type { TreeDefaultAvatar } from './DefaultAvatar'
 
 // 内库使用-start

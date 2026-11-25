@@ -1,6 +1,6 @@
 import variablesDefault from './../VariablesUtil/variablesDefault'
 
-import type { Variables } from './../VariablesUtil/types'
+import type { Variables } from './../VariablesUtil'
 import type { Themes } from './types'
 
 // 注册 / 覆盖主题，写入 window.lyrixiThemes

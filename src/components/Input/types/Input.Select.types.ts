@@ -1,7 +1,7 @@
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 
 import type { InputNodeProps, InputNodeValue } from './Input.Node.types'
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 // 与 `InputNodeValue` 对齐：选择类控件受控值。
 export type InputSelectValue = InputNodeValue

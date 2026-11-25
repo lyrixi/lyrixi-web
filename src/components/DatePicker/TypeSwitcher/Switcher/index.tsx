@@ -5,7 +5,7 @@ import type { DatePickerTypeSwitcherSwitcherProps } from './DatePicker.TypeSwitc
 // 内库使用-start
 import TabBar from './../../../TabBar'
 import ToolBar from './../../../ToolBar'
-import type { ToolBarItem } from './../../../ToolBar/types'
+import type { ToolBarItem } from './../../../ToolBar'
 // 内库使用-end
 
 /* 测试使用-start

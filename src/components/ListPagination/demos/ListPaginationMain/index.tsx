@@ -1,7 +1,7 @@
 // 第三方库导入
 import React, { forwardRef, type Ref } from 'react'
 import { ListPagination } from 'lyrixi-web'
-import type { ListPaginationMainRef } from '../../types'
+import type { ListPaginationMainRef } from 'lyrixi-web'
 
 // 项目内部模块导入
 import serverParams from './serverParams'

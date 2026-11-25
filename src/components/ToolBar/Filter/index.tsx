@@ -6,7 +6,7 @@ import Icons from '../../../icons'
 import DOMUtil from './../../../utils/DOMUtil'
 import FilterModal from './../../Modal/FilterModal'
 import Button from './../../Button'
-import type { ButtonRef } from './../../Button/types'
+import type { ButtonRef } from './../../Button'
 import Icon from './../../Icon'
 
 // 内库使用-end

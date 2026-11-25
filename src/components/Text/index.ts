@@ -7,3 +7,5 @@ const Text = _Text as TextComponents
 Text.getDisplayValue = getDisplayValue
 
 export default Text
+
+export * from './types'

@@ -44,3 +44,5 @@ Input.IconRightArrow = IconRightArrow
 Input.IconLeftArrow = IconLeftArrow
 
 export default Input
+
+export * from './types'

@@ -6,8 +6,8 @@ import type { SelectComboProps, SelectComboRef, SelectItem, SelectModalRef } fro
 // 内库使用-start
 import Input from './../../Input'
 import DOMUtil from './../../../utils/DOMUtil'
-import type { InputSelectRef, InputSelectProps } from './../../Input/types'
-import type { ListProps } from './../../List/types'
+import type { InputSelectRef, InputSelectProps } from './../../Input'
+import type { ListProps } from './../../List'
 // 内库使用-end
 
 /* 测试使用-start

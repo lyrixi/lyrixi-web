@@ -3,7 +3,7 @@ import getAnchorByPoint from './getAnchorByPoint'
 import activeAnchor from './activeAnchor'
 
 import type { IndexBarProps, IndexBarRef } from '../types'
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'

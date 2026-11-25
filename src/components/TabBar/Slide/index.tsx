@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle } from 'react'
+import type { CSSProperties } from 'react'
 
 import renderIcon from './../utils/renderIcon'
 
@@ -6,10 +7,11 @@ import type { TabBarItem, TabBarSlideProps, TabBarSlideRef } from '../types'
 
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
+import VariablesUtil from './../../../utils/VariablesUtil'
 // 内库使用-end
 
 /* 测试使用-start
-import { DOMUtil } from 'lyrixi-web'
+import { DOMUtil, VariablesUtil } from 'lyrixi-web'
 测试使用-end */
 
 const Slide = forwardRef<TabBarSlideRef, TabBarSlideProps>(
@@ -25,11 +27,13 @@ const Slide = forwardRef<TabBarSlideRef, TabBarSlideProps>(
       // Style
       gap,
       size = 'm',
+      radius,
       block,
       style,
       className,
       itemStyle,
       itemClassName,
+      checkedStyle,
       // Events
       onChange
     },
@@ -43,6 +47,8 @@ const Slide = forwardRef<TabBarSlideRef, TabBarSlideProps>(
         }
       }
     })
+
+    const radiusValue = VariablesUtil.getRadiusValue(radius)
 
     // 根据value判断此项是否为选中状态
     function getIsChecked(item: TabBarItem) {
@@ -71,7 +77,7 @@ const Slide = forwardRef<TabBarSlideRef, TabBarSlideProps>(
               checked ? 'lyrixi-active' : '',
               itemClassName
             )}
-            style={itemStyle}
+            style={{ ...itemStyle, ...(checked ? checkedStyle : {}) }}
             id={typeof item?.id === 'string' ? item.id : undefined}
             data-index={index}
             onClick={(e) => {
@@ -99,7 +105,13 @@ const Slide = forwardRef<TabBarSlideRef, TabBarSlideProps>(
     return (
       <div
         id={id}
-        style={{ gap, ...style }}
+        style={
+          {
+            gap,
+            ...(radiusValue !== undefined ? { '--lyrixi-tabbar-slide-radius': radiusValue } : {}),
+            ...style
+          } as CSSProperties
+        }
         className={DOMUtil.classNames(
           'lyrixi-tabbar-slide',
           `lyrixi-size-${size}`,

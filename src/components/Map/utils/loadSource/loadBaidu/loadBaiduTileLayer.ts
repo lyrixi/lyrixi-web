@@ -1,9 +1,5 @@
 import type { L } from '../../../Map.leaflet.types'
 
-// Leaflet Baidu layer: class extend & internal TileLayer APIs are not representable in strict types.
-const mapUrl =
-  'https://maponline{s}.bdimg.com/onlinelabel/?qt=tile&x={x}&y={y}&z={z}&styles=pl&scaler=2&udt='
-
 // 加载crs
 function getCrs(Leaf: NonNullable<typeof window.L>) {
   // CRS
@@ -34,8 +30,16 @@ function getCrs(Leaf: NonNullable<typeof window.L>) {
 }
 // 加载百度插件
 function loadBaiduTileLayer() {
+  // Leaflet Baidu layer: class extend & internal TileLayer APIs are not representable in strict types.
+  const layers = {
+    roadmap:
+      'https://maponline{s}.bdimg.com/onlinelabel/?qt=tile&x={x}&y={y}&z={z}&styles=pl&scaler=2&udt=',
+    satellite:
+      'https://maponline{s}.bdimg.com/starpic/?qt=satepc&u=x={x};y={y};z={z};v=009;type=sate&fm=46'
+  }
+
   const Leaf = window.L
-  if (!Leaf || Leaf.tileLayer?.currentTileLayer) {
+  if (!Leaf || Leaf.tileLayer?.createMapLayer) {
     return
   }
 
@@ -62,7 +66,8 @@ function loadBaiduTileLayer() {
         },
         options
       ) as Record<string, unknown>
-      TileLayerProto.prototype.initialize.call(this, mapUrl, options)
+
+      TileLayerProto.prototype.initialize.call(this, layers.roadmap, options)
     },
     getTileUrl: function (
       this: {
@@ -94,7 +99,7 @@ function loadBaiduTileLayer() {
   }) as new () => L.TileLayer
 
   // 出口样式
-  Leaf.tileLayer.currentTileLayer = function () {
+  Leaf.tileLayer.createMapLayer = function () {
     return new BaiduTileLayer()
   }
 
@@ -107,12 +112,14 @@ function loadBaiduTileLayer() {
   const maxBounds = Leaf.latLngBounds(southWest, northEast)
 
   // maxZoom, minZoom
-  Leaf.tileLayer.currentTileLayer.config = {
+  Leaf.tileLayer.createMapLayer.config = {
     crs,
     maxBounds,
     maxZoom: 19,
     minZoom: 3
   }
+
+  Leaf.tileLayer.createMapLayer.layers = layers
 }
 
 export default loadBaiduTileLayer

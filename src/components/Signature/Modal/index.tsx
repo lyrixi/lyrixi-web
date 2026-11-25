@@ -8,7 +8,7 @@ import type { SignatureModalProps, SignatureModalRef } from '../types'
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
 import Page from './../../Page'
-import type { PageRef } from './../../Page/types'
+import type { PageRef } from './../../Page'
 // 内库使用-end
 
 /* 测试使用-start

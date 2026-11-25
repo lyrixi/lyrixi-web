@@ -2,11 +2,11 @@ import React, { useEffect, forwardRef, useState, useRef, useImperativeHandle } f
 import Modal from './../Modal'
 
 import type { ActionSheetComboRef, ActionSheetComboProps } from './../types'
-import type { ListItem } from './../../List/types'
+import type { ListItem } from './../../List'
 
 // 内库使用-start
-import type { ComboRef } from './../../Combo/types'
-import type { InputSelectRef, InputSelectValue } from './../../Input/types'
+import type { ComboRef } from './../../Combo'
+import type { InputSelectRef, InputSelectValue } from './../../Input'
 import Input from './../../Input'
 import Combo from './../../Combo'
 // 内库使用-end

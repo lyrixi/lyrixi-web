@@ -8,7 +8,7 @@ import type { MessageButton } from '../types'
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
 import Modal from './../../Modal'
-import type { ModalRef } from './../../Modal/types'
+import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start

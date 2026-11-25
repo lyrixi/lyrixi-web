@@ -8,3 +8,5 @@ const MenuGrid = _MenuGrid as MenuGridComponents
 MenuGrid.Item = MenuGridItem
 
 export default MenuGrid
+
+export * from './types'

@@ -11,3 +11,5 @@ ListPagination.Modal = Modal
 ListPagination.Main = Main
 
 export default ListPagination
+
+export * from './types'

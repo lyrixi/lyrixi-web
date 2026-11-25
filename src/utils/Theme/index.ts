@@ -11,3 +11,5 @@ const Theme = {
 }
 
 export default Theme
+
+export * from './types'

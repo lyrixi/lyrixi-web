@@ -1,5 +1,5 @@
 // 内库使用-start
-import type { BridgeUploadFileParams, FileItem } from '../../../../utils/Bridge/types'
+import type { BridgeUploadFileParams, FileItem } from '../../../../utils/Bridge'
 import AssetUtil from './../../../../utils/AssetUtil'
 import Bridge from './../../../../utils/Bridge'
 import LocaleUtil from './../../../../utils/LocaleUtil'

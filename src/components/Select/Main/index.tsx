@@ -9,7 +9,7 @@ import List from './../../List'
 import Icon from './../../Icon'
 import Icons from './../../../icons'
 import DOMUtil from './../../../utils/DOMUtil'
-import type { ListProps, ListViewItem } from './../../List/types'
+import type { ListProps, ListViewItem } from './../../List'
 // 内库使用-end
 
 /* 测试使用-start

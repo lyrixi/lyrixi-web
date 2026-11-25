@@ -22,7 +22,7 @@ const Detail = ({
   // Style
   className,
   style,
-  divider,
+  dividerType,
   animation
 }: SkeletonDetailProps) => {
   return (
@@ -37,7 +37,7 @@ const Detail = ({
     >
       <Page.Main className="lyrixi-overflow-hidden">
         <Paragraph
-          divider={divider}
+          dividerType={dividerType}
           titleStyle={{
             width: '100px'
           }}
@@ -46,7 +46,7 @@ const Detail = ({
         <Tabs />
         {Array.from({ length: listLength }).map((_, index) => (
           <Paragraph
-            divider={divider}
+            dividerType={dividerType}
             key={index}
             length={itemLength}
             animated={animated}

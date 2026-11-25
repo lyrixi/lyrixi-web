@@ -2,7 +2,7 @@ import type { PickerItem } from './Picker.common.types'
 import type { PickerModalProps, PickerModalRef } from './Picker.Modal.types'
 
 // 内库使用-start
-import type { InputSelectProps, InputSelectRef } from '../../Input/types'
+import type { InputSelectProps, InputSelectRef } from '../../Input'
 // 内库使用-end
 
 export type PickerComboProps = Omit<InputSelectProps, 'value' | 'onChange' | 'formatter'> &

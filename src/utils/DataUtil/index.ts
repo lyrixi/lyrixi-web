@@ -9,3 +9,5 @@ const DataUtil = {
 }
 
 export default DataUtil
+
+export * from './types'

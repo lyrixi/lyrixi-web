@@ -7,7 +7,7 @@ import type { AttachPreviewModalProps } from './Attach.PreviewModal.types'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import Clipboard from './../../../utils/Clipboard'
 import NavBarModal from './../../Modal/NavBarModal'
-import type { ModalRef } from './../../Modal/types'
+import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start

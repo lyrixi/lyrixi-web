@@ -244,7 +244,9 @@ src/components/Input/
 
 ## 引用规则
 
-- 跨子组件 / 对外引用：从 `./types` 或 `../../types` 导入
+- 本组件公共类型：从 `./types` 或 `../types` 导入
+- 其它组件 / 工具：从该组件或工具入口导入，例如 `import type { ButtonProps } from '../../Button'`
+- 示例 / Demo：`import type { ButtonProps } from 'lyrixi-web'`
 - 子目录内部私有类型：直接同级 `./xxx.types` 引入，不要放到 `types/`
 
 ## 依赖其他组件时的 Props 字段（强约束）
@@ -258,7 +260,7 @@ variant?: ButtonVariant
 color?: ButtonColor
 
 // ✅ 正例
-import type { ButtonProps } from '../../Button/types'
+import type { ButtonProps } from '../../Button'
 variant?: ButtonProps['variant']
 color?: ButtonProps['color']
 size?: ButtonProps['size']

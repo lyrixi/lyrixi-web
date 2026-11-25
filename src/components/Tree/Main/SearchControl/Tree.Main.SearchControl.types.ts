@@ -1,6 +1,6 @@
 import type { TreeItem, TreeLoadSearchDataFn, TreeSearchAction } from '../../types'
-import type { ListProps } from '../../../List/types'
-import type { ListAsyncVirtualProp } from '../../../ListAsync/types'
+import type { ListProps } from '../../../List'
+import type { ListAsyncVirtualProp } from '../../../ListAsync'
 
 export interface TreeMainSearchControlProps {
   list?: TreeItem[]

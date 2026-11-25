@@ -20,6 +20,7 @@ export interface TabBarMenusProps {
   style?: CSSProperties
   itemStyle?: CSSProperties
   itemClassName?: string
+  checkedStyle?: CSSProperties
   // Events
   onChange?: (item: TabBarItem) => void
 }

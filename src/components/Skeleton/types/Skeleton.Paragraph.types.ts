@@ -1,10 +1,12 @@
 import type { CSSProperties } from 'react'
 
+export type SkeletonDividerType = 'card' | 'line'
+
 export interface SkeletonParagraphProps {
   // Value & Display Value
   id?: string
   length?: number
-  divider?: string
+  dividerType?: SkeletonDividerType
   animated?: boolean
   // Status
   avatarVisible?: boolean

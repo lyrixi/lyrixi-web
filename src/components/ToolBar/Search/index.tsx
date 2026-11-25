@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react'
 
-import type { InputTextRef } from './../../Input/types'
+import type { InputTextRef } from './../../Input'
 import type { ToolBarSearchProps } from '../types/ToolBar.Search.types'
 
 // 内库使用-start

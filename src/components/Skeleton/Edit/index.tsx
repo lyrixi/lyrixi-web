@@ -21,7 +21,7 @@ const Edit = ({
   // Style
   className,
   style,
-  divider,
+  dividerType,
   animation
 }: SkeletonEditProps) => {
   return (
@@ -38,7 +38,7 @@ const Edit = ({
         {Array.from({ length: listLength }).map((_, index) => (
           <Paragraph
             key={index}
-            divider={divider}
+            dividerType={dividerType}
             length={itemLength}
             animated={animated}
             titleStyle={{

@@ -14,6 +14,7 @@ import queryNearby from './utils/queryNearby'
 import Provider from './components/Provider'
 import MapContainer from './components/MapContainer'
 import ZoomControl from './components/ZoomControl'
+import LayerControl from './components/LayerControl'
 import SearchControl from './components/SearchControl'
 import Markers from './components/Markers'
 import Circles from './components/Circles'
@@ -37,6 +38,7 @@ Map.queryNearby = queryNearby
 Map.Provider = Provider
 Map.MapContainer = MapContainer
 Map.ZoomControl = ZoomControl
+Map.LayerControl = LayerControl
 Map.SearchControl = SearchControl
 Map.Markers = Markers
 Map.Circles = Circles
@@ -48,3 +50,5 @@ Map.MapChoosePage = MapChoosePage
 Map.MapMarkersPage = MapMarkersPage
 
 export default Map
+
+export * from './types'

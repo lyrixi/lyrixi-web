@@ -3,8 +3,8 @@ import type { CSSProperties } from 'react'
 import type { DatePickerPickerType } from './DatePicker.common.types'
 
 // 内库使用-start
-import type { CalendarRef } from '../../Calendar/types'
-import type { PickerMainRef } from '../../Picker/types'
+import type { CalendarRef } from '../../Calendar'
+import type { PickerMainRef } from '../../Picker'
 // 内库使用-end
 
 export type DatePickerMainRef = CalendarRef | PickerMainRef

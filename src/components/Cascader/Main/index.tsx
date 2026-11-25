@@ -13,7 +13,7 @@ import type {
   CascaderItem,
   CascaderTab
 } from '../types'
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 // 内库使用-start
 import DataUtil from './../../../utils/DataUtil'

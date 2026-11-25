@@ -4,7 +4,7 @@ import type { DatePickerRangeMainSelectorMainProps } from './DatePicker.RangeMai
 
 // 内库使用-start
 import Selector from './../../../Selector/Selector'
-import type { SelectorItem } from './../../../Selector/types'
+import type { SelectorItem } from './../../../Selector'
 import DOMUtil from './../../../../utils/DOMUtil'
 // 内库使用-end
 

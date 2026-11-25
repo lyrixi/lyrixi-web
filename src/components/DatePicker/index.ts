@@ -38,3 +38,5 @@ DatePicker.WeekMain = WeekMain
 DatePicker.TypeSwitcher = TypeSwitcher
 
 export default DatePicker
+
+export * from './types'

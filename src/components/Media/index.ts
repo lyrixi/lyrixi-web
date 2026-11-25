@@ -26,3 +26,5 @@ Media.PreviewMain = PreviewMain
 Media.List = List
 
 export default Media
+
+export * from './types'

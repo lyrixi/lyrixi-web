@@ -4,11 +4,11 @@ import _uploadItem from '../utils/uploadItem'
 import type { MediaHandle, MediaUploaderCommonProps } from '../types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge/types'
+import type { FileItem } from './../../../utils/Bridge'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import Toast from './../../Toast'
 import Media from './../../Media'
-import type { MediaProps } from './../../Media/types'
+import type { MediaProps } from './../../Media'
 // 内库使用-end
 
 /* 测试使用-start

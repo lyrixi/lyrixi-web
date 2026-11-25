@@ -5,7 +5,7 @@ import supportTypes from './../../utils/supportTypes'
 import type { AttachChooseParams } from './Attach.utils.choose.types'
 
 // 内库使用-start
-import type { FileItem } from '../../../../utils/Bridge/types'
+import type { FileItem } from '../../../../utils/Bridge'
 import ValidatorUtil from './../../../../utils/ValidatorUtil'
 import LocaleUtil from './../../../../utils/LocaleUtil'
 import Toast from './../../../Toast'

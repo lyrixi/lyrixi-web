@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { CascaderItem, LoadDataFn } from './Cascader.common.types'
 
 // 内库使用-start
-import type { ModalProps } from '../../Modal/types'
+import type { ModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface CascaderModalProps {

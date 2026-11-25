@@ -1,5 +1,5 @@
 // 内库使用-start
-import type { ListItem, ListProps, ListViewItem } from '../../List/types'
+import type { ListItem, ListProps, ListViewItem } from '../../List'
 // 内库使用-end
 
 // Main / Modal / Combo 共用的列表项（扁平；仅 type: 'group' 为分组头）

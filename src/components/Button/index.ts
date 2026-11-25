@@ -11,3 +11,5 @@ Button.Text = Text
 Button.Group = Group
 
 export default Button
+
+export * from './types'

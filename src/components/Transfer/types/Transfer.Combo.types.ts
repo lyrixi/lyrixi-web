@@ -2,7 +2,7 @@ import type { TransferItem } from './Transfer.common.types'
 import type { TransferModalProps, TransferModalRef } from './Transfer.Modal.types'
 
 // 内库使用-start
-import type { InputSelectProps, InputSelectRef } from '../../Input/types'
+import type { InputSelectProps, InputSelectRef } from '../../Input'
 // 内库使用-end
 
 type TransferComboField = Omit<InputSelectProps, 'onChange' | 'value'>

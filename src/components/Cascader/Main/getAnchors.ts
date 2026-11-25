@@ -1,4 +1,4 @@
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 import type { CascaderMainAnchorItem } from '../types'
 
 // 获取 IndexBar 的 list

@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
 
 // 内库使用-start
-import type { ListLoadResult } from '../../../ListAsync/types'
+import type { ListLoadResult } from '../../../ListAsync'
 // 内库使用-end
 
 export interface ListPaginationQueryDataParams {

@@ -8,3 +8,5 @@ const Row = _Row as RowComponents
 Row.Col = Col
 
 export default Row
+
+export * from './types'

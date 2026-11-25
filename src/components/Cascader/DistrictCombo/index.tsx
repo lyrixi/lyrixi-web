@@ -7,7 +7,7 @@ import type { CascaderDistrictComboProps, CascaderDistrictComboRef } from '../ty
 
 // 内库使用-start
 import Input from './../../Input'
-import type { InputSelectProps, InputSelectRef } from './../../Input/types'
+import type { InputSelectProps, InputSelectRef } from './../../Input'
 // 内库使用-end
 
 /* 测试使用-start

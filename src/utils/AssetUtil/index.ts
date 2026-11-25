@@ -13,3 +13,5 @@ const AssetUtil = {
 }
 
 export default AssetUtil
+
+export * from './types'

@@ -1,7 +1,7 @@
 // DatePicker 跨子模块共享类型
 import type { ReactElement, ReactNode } from 'react'
 
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 export type DatePickerPickerType =
   | 'year'

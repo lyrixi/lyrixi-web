@@ -9,3 +9,5 @@ Chat.List = List
 Chat.Item = Item
 
 export default Chat
+
+export * from './types'

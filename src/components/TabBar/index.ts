@@ -13,3 +13,5 @@ TabBar.Slide = Slide
 TabBar.Menus = Menus
 
 export default TabBar
+
+export * from './types'

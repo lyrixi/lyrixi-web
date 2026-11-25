@@ -21,3 +21,5 @@ Skeleton.Detail = Detail
 Skeleton.Edit = Edit
 
 export default Skeleton
+
+export * from './types'

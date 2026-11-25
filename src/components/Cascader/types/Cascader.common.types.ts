@@ -1,4 +1,4 @@
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 
 // formatValue 等工具使用的 tab 节点
 export interface CascaderTab {

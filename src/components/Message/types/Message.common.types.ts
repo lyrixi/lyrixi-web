@@ -1,8 +1,8 @@
 import type { ComponentType, CSSProperties, MouseEvent, ReactNode, SVGProps } from 'react'
 
 // 内库使用-start
-import type { IconProps } from './../../Icon/types'
-import type { ButtonProps } from './../../Button/types'
+import type { IconProps } from './../../Icon'
+import type { ButtonProps } from './../../Button'
 // 内库使用-end
 
 /* 测试使用-start

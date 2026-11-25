@@ -9,8 +9,8 @@ import type {
 } from './Tree.common.types'
 
 // 内库使用-start
-import type { ListViewItem } from '../../List/types'
-import type { ListAsyncVirtualProp } from '../../ListAsync/types'
+import type { ListViewItem } from '../../List'
+import type { ListAsyncVirtualProp } from '../../ListAsync'
 import type { DefaultAvatar } from '../Main/formatViewItem'
 // 内库使用-end
 

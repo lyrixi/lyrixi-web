@@ -6,8 +6,8 @@ import type { ListPaginationMainProps, ListPaginationMainRef } from './../types'
 // 内库使用-start
 import Storage from './../../../utils/Storage'
 import ListAsync from './../../ListAsync'
-import type { ListLoadResult, ListAsyncRef } from './../../ListAsync/types'
-import type { ListProps, ListItem } from './../../List/types'
+import type { ListLoadResult, ListAsyncRef } from './../../ListAsync'
+import type { ListProps, ListItem } from './../../List'
 // 内库使用-end
 
 /* 测试使用-start

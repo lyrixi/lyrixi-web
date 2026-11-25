@@ -10,11 +10,13 @@ import List from './../../List'
 import { List } from 'lyrixi-web'
 测试使用-end */
 
-function ListBar({ value, list, onChange }: ToolBarListBarProps) {
+function ListBar({ value, list, formatViewItem, divider, onChange }: ToolBarListBarProps) {
   return (
     <List
       value={value}
       list={list}
+      formatViewItem={formatViewItem}
+      divider={divider}
       checkable
       checkboxPlacement="right"
       checkboxVariant="text"

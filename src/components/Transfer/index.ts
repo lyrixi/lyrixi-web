@@ -11,3 +11,5 @@ Transfer.Modal = Modal
 Transfer.Main = Main
 
 export default Transfer
+
+export * from './types'

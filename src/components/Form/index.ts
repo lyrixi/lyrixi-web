@@ -12,3 +12,5 @@ Form.Label = Label
 Form.Field = Field
 
 export default Form
+
+export * from './types'

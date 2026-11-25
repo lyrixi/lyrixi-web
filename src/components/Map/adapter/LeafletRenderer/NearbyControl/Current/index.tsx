@@ -4,7 +4,7 @@ import Navigation from './Navigation'
 import MapContainerContext from '../../MapContainer/MapContainerContext'
 
 import type { MapNearbyControlCurrentProps } from './Map.NearbyControl.Current.types'
-import type { ListItem, ListRef, ListViewItem } from './../../../../../List/types'
+import type { ListItem, ListRef, ListViewItem } from './../../../../../List'
 
 // 内库使用-start
 import LocaleUtil from './../../../../../../utils/LocaleUtil'

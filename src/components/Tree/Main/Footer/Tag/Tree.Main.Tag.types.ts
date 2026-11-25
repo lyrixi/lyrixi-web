@@ -1,5 +1,5 @@
 import type { TreeItem } from '../../../types'
-import type { ListViewItem } from '../../../../List/types'
+import type { ListViewItem } from '../../../../List'
 
 export interface TreeMainTagProps {
   // Value & Display Value

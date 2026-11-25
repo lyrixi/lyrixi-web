@@ -1,7 +1,7 @@
 import applyCssVariables from './applyCssVariables'
 import variablesDefault from './../VariablesUtil/variablesDefault'
 
-import type { Variables } from './../VariablesUtil/types'
+import type { Variables } from './../VariablesUtil'
 
 // 按主题名应用 CSS 变量
 function setTheme(themeName: string): Variables {

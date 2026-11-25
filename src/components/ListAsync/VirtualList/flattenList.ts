@@ -1,5 +1,5 @@
 // 内库使用-start
-import type { ListItem } from '../../List/types'
+import type { ListItem } from '../../List'
 // 内库使用-end
 
 // 业务已拉平 list；为虚拟列表高度计算同步 virtualData.type

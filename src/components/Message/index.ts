@@ -16,3 +16,5 @@ Message.open = open
 Message.close = close
 
 export default Message
+
+export * from './types'

@@ -6,7 +6,7 @@ import type { ToolBarComboProps } from './ToolBar.Combo.types'
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
 import Button from './../../Button'
-import type { ButtonRef } from './../../Button/types'
+import type { ButtonRef } from './../../Button'
 import Icons from '../../../icons'
 // 内库使用-end
 

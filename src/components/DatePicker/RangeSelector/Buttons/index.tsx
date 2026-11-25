@@ -5,7 +5,7 @@ import type { DatePickerRangeSelectorButtonsProps } from './DatePicker.RangeSele
 // 内库使用-start
 import ValidatorUtil from './../../../../utils/ValidatorUtil'
 import Selector from './../../../Selector/Selector'
-import type { SelectorItem } from './../../../Selector/types'
+import type { SelectorItem } from './../../../Selector'
 // 内库使用-end
 
 /* 测试使用-start

@@ -31,6 +31,7 @@ const Tabs = forwardRef<TabBarTabsRef, TabBarTabsProps>(
       className,
       itemStyle,
       itemClassName,
+      checkedStyle,
       // Events
       onChange
     },
@@ -72,7 +73,7 @@ const Tabs = forwardRef<TabBarTabsRef, TabBarTabsProps>(
                 checked ? 'lyrixi-active' : '',
                 itemClassName
               )}
-              style={itemStyle}
+              style={{ ...itemStyle, ...(checked ? checkedStyle : {}) }}
               id={typeof item?.id === 'string' ? item.id : undefined}
               onClick={(e) => {
                 e.stopPropagation()

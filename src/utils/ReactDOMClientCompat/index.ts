@@ -4,8 +4,6 @@ import ReactDOM from 'react-dom'
 
 import type { Root } from './types'
 
-export type { Root } from './types'
-
 // 判断版本
 function isReactBelow18(): boolean {
   return parseInt(React.version.split('.')[0] ?? '0', 10) < 18
@@ -41,3 +39,5 @@ function createReact17Root(container: Element): Root {
 export function createRoot(container: Element): Root {
   return isReactBelow18() ? createReact17Root(container) : createReact18Root(container)
 }
+
+export * from './types'

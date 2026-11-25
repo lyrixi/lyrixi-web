@@ -1,7 +1,7 @@
 import type { ListPaginationListProps } from './ListPagination.common.types'
 
 // 内库使用-start
-import type { ListAsyncScrollToLocationParams, ListLoadResult } from '../../ListAsync/types'
+import type { ListAsyncScrollToLocationParams, ListLoadResult } from '../../ListAsync'
 // 内库使用-end
 
 export interface ListPaginationMainProps extends ListPaginationListProps {

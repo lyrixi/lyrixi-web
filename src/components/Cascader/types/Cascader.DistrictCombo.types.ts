@@ -2,7 +2,7 @@ import type { CascaderItem } from './Cascader.common.types'
 import type { CascaderDistrictModalProps } from './Cascader.DistrictModal.types'
 
 // 内库使用-start
-import type { InputSelectProps, InputSelectRef } from '../../Input/types'
+import type { InputSelectProps, InputSelectRef } from '../../Input'
 // 内库使用-end
 
 export type CascaderDistrictComboRef = InputSelectRef & {
