@@ -10,7 +10,7 @@ import List from './../../List'
 // 内库使用-end
 
 /* 测试使用-start
-import { DOMUtil, Icon, Icons, List } from 'lyrixi-mobile'
+import { DOMUtil, Icon, Icons, List } from 'lyrixi-web'
 测试使用-end */
 
 const MenuListItem = ({

@@ -7,7 +7,7 @@ import DOMUtil from './../../../utils/DOMUtil'
 // 内库使用-end
 
 /* 测试使用-start
-import { DOMUtil } from 'lyrixi-mobile'
+import { DOMUtil } from 'lyrixi-web'
 测试使用-end */
 
 // 获取分组标题

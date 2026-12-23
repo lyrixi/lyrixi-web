@@ -16,7 +16,7 @@ import Item from './Item'
 // 内库使用-end
 
 /* 测试使用-start
-import { DOMUtil, List } from 'lyrixi-mobile'
+import { DOMUtil, List } from 'lyrixi-web'
 测试使用-end */
 
 const MenuList = forwardRef<MenuListRef, MenuListProps>(

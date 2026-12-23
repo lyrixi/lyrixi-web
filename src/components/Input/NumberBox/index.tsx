@@ -12,7 +12,7 @@ import Icons from '../../../icons'
 // 内库使用-end
 
 /* 测试使用-start
-import { MathUtil } from 'lyrixi-mobile'
+import { MathUtil } from 'lyrixi-web'
 测试使用-end */
 
 // 数值框
