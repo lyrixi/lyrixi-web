@@ -32,7 +32,7 @@ const Accordion = forwardRef<AccordionRef, AccordionProps>(
       className,
 
       // Behavior
-      minHeight,
+      collapsedHeight,
 
       // Elements
       title,
@@ -178,7 +178,7 @@ const Accordion = forwardRef<AccordionRef, AccordionProps>(
         {renderHeader()}
 
         {/* Elements: Main */}
-        <AccordionTransition open={open} minHeight={minHeight} animated={animated}>
+        <AccordionTransition open={open} collapsedHeight={collapsedHeight} animated={animated}>
           <div className="lyrixi-accordion-main">{children}</div>
         </AccordionTransition>
 

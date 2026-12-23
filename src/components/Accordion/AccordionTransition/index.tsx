@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 import type { AccordionTransitionProps } from '../types'
 
@@ -15,22 +15,57 @@ const AccordionTransition = ({
   // Value & Display Value
   open,
   children,
-  minHeight = 0,
+  collapsedHeight = 0,
 
   // Status
   animated = true
 }: AccordionTransitionProps) => {
+  const innerRef = useRef<HTMLDivElement>(null)
+  const [contentHeight, setContentHeight] = useState(0)
+
+  // 计算内容高度, 否则折叠高度collapsedHeight大于内容高度时会出现空白
+  useEffect(() => {
+    const innerElement = innerRef.current
+    if (!innerElement || !collapsedHeight) {
+      setContentHeight(0)
+      return
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      setContentHeight(innerElement.clientHeight)
+    })
+    resizeObserver.observe(innerElement)
+
+    return () => {
+      resizeObserver.disconnect()
+    }
+  }, [children, collapsedHeight])
+
+  // 折叠时最小高度样式
+  let minHeightStyle: React.CSSProperties | undefined = undefined
+  if (collapsedHeight && contentHeight) {
+    if (contentHeight < collapsedHeight) {
+      minHeightStyle = {
+        minHeight: contentHeight
+      }
+    } else {
+      minHeightStyle = {
+        minHeight: collapsedHeight
+      }
+    }
+  }
+
   return (
     <div
       className={DOMUtil.classNames(
         animated ? 'lyrixi-accordion-transition' : 'lyrixi-accordion-transition-no-animated',
         open ? 'lyrixi-expanded' : 'lyrixi-collapsed'
       )}
-      style={{
-        minHeight: minHeight
-      }}
+      style={minHeightStyle}
     >
-      <div className="lyrixi-accordion-transition-inner">{children}</div>
+      <div className="lyrixi-accordion-transition-inner">
+        <div ref={innerRef}>{children}</div>
+      </div>
     </div>
   )
 }

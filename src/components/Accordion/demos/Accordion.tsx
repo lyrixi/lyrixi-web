@@ -1,22 +1,11 @@
 import React, { useRef } from 'react'
-import {
-  Divider,
-  Page,
-  Card,
-  Button,
-  Accordion,
-  Icon,
-  Icons,
-  type AccordionRef
-} from 'lyrixi-web'
+import { Divider, Page, Card, Button, Accordion, Icon, Icons, type AccordionRef } from 'lyrixi-web'
 
-const contentStyle = { height: 100 }
-
-function AccordionContent({ text }: { text: string }) {
+function AccordionContent({ text, height = 100 }: { text: string; height?: number }) {
   return (
     <div
       className="lyrixi-flex lyrixi-flex-justify-center lyrixi-flex-align-center lyrixi-border-b"
-      style={contentStyle}
+      style={{ height }}
     >
       {text}
     </div>
@@ -53,11 +42,11 @@ export default function AccordionDemo() {
         </Card>
 
         <Card>
-          <Card.Header>minHeight（折叠时保留高度）</Card.Header>
+          <Card.Header>collapsedHeight（折叠时保留高度）</Card.Header>
           <Card.Main>
             <Accordion
               defaultOpen={false}
-              minHeight={60}
+              collapsedHeight={60}
               ellipsis={{ expandText: 'Expand', collapseText: 'Collapse' }}
             >
               <AccordionContent text="Content keeps 60px visible when collapsed." />
@@ -66,11 +55,23 @@ export default function AccordionDemo() {
           <Card.Main>
             <Accordion
               defaultOpen={false}
-              minHeight={60}
+              collapsedHeight={60}
               animated={false}
               ellipsis={{ expandText: 'Expand', collapseText: 'Collapse' }}
             >
               <AccordionContent text="Content keeps 60px visible when collapsed. No Animated." />
+            </Accordion>
+          </Card.Main>
+          <Card.Main>
+            <Accordion
+              defaultOpen={false}
+              collapsedHeight={60}
+              ellipsis={{ expandText: 'Expand', collapseText: 'Collapse' }}
+            >
+              <AccordionContent
+                height={40}
+                text="Content is shorter than collapsedHeight, so collapsed height equals content height."
+              />
             </Accordion>
           </Card.Main>
         </Card>

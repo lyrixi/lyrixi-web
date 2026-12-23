@@ -27,25 +27,25 @@ toc: content
 
 #### 属性
 
-| 属性           | 说明                                 | 类型                                                   | 默认值    |
-| -------------- | ------------------------------------ | ------------------------------------------------------ | --------- |
-| open           | 是否展开（受控，传入后由外部控制）   | `boolean`                                              | -         |
-| defaultOpen    | 默认是否展开（非受控）               | `boolean`                                              | `false`   |
-| style          | 自定义样式                           | `CSSProperties`                                        | -         |
-| headerStyle    | 头部样式                             | `CSSProperties`                                        | -         |
-| titleStyle     | 标题样式                             | `CSSProperties`                                        | -         |
-| className      | 自定义类名                           | `string`                                               | -         |
-| minHeight      | 最小高度                             | `number`                                               | -         |
-| title          | 标题                                 | `ReactNode`                                            | -         |
-| headerRender   | 自定义头部渲染                       | `(props: { open, onClick }) => ReactNode`              | -         |
-| ellipsis       | 省略配置                             | `{ expandText?: ReactNode, collapseText?: ReactNode }` | -         |
-| ellipsisRender | 自定义省略渲染                       | `(props: { open, onClick }) => ReactNode`              | -         |
-| arrowClassName | 箭头容器类名（布局用，不用于选图标） | `string`                                               | -         |
-| arrowPlacement | 箭头位置                             | `'left' \| 'right'`                                    | `'right'` |
-| arrowRender    | 自定义箭头渲染                       | `(props: { open: boolean }) => ReactNode`              | -         |
-| children       | 内容                                 | `ReactNode`                                            | -         |
-| onOpen         | 展开事件                             | `() => void`                                           | -         |
-| onClose        | 收起事件                             | `() => void`                                           | -         |
+| 属性            | 说明                                 | 类型                                                   | 默认值    |
+| --------------- | ------------------------------------ | ------------------------------------------------------ | --------- |
+| open            | 是否展开（受控，传入后由外部控制）   | `boolean`                                              | -         |
+| defaultOpen     | 默认是否展开（非受控）               | `boolean`                                              | `false`   |
+| style           | 自定义样式                           | `CSSProperties`                                        | -         |
+| headerStyle     | 头部样式                             | `CSSProperties`                                        | -         |
+| titleStyle      | 标题样式                             | `CSSProperties`                                        | -         |
+| className       | 自定义类名                           | `string`                                               | -         |
+| collapsedHeight | 折叠时保留的高度                     | `number`                                               | -         |
+| title           | 标题                                 | `ReactNode`                                            | -         |
+| headerRender    | 自定义头部渲染                       | `(props: { open, onClick }) => ReactNode`              | -         |
+| ellipsis        | 省略配置                             | `{ expandText?: ReactNode, collapseText?: ReactNode }` | -         |
+| ellipsisRender  | 自定义省略渲染                       | `(props: { open, onClick }) => ReactNode`              | -         |
+| arrowClassName  | 箭头容器类名（布局用，不用于选图标） | `string`                                               | -         |
+| arrowPlacement  | 箭头位置                             | `'left' \| 'right'`                                    | `'right'` |
+| arrowRender     | 自定义箭头渲染                       | `(props: { open: boolean }) => ReactNode`              | -         |
+| children        | 内容                                 | `ReactNode`                                            | -         |
+| onOpen          | 展开事件                             | `() => void`                                           | -         |
+| onClose         | 收起事件                             | `() => void`                                           | -         |
 
 #### Ref
 

@@ -9,7 +9,7 @@ export interface AccordionRef {
 export interface AccordionProps {
   // Value & Display Value
   id?: string
-  minHeight?: number
+  collapsedHeight?: number
   ellipsis?: { expandText?: React.ReactNode; collapseText?: React.ReactNode }
   arrowPlacement?: 'left' | 'right'
   // Status
