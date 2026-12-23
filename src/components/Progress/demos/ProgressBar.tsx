@@ -22,21 +22,8 @@ const BasicBarDemo = () => {
 
         <Divider>Color</Divider>
         <Card style={{ padding: '10px 12px' }}>
-          <Progress.Bar
-            percent={80}
-            style={{
-              '--lyrixi-progress-fill-color': '#722ed1',
-              '--lyrixi-progress-bg-color': '#f9f0ff'
-            }}
-          />
-          <Progress.Bar
-            percent={45}
-            style={{
-              '--lyrixi-progress-fill-color': '#fa8c16',
-              '--lyrixi-progress-bg-color': '#fff7e6',
-              margin: '12px 0'
-            }}
-          />
+          <Progress.Bar percent={80} color="#722ed1" />
+          <Progress.Bar percent={45} color="#fa8c16" style={{ margin: '12px 0' }} />
           <Progress.Bar percent={100} className="lyrixi-success" style={{ margin: '12px 0' }} />
           <Progress.Bar percent={100} className="lyrixi-danger" />
         </Card>

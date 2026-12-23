@@ -14,7 +14,6 @@ import type {
 } from './Bridge.DingTalk.types'
 import type { ErrorResult, SuccessResult } from '../../../types'
 import type {
-  FileItem,
   BridgeChooseMediaParams,
   // BridgeChooseMediaResultData,
   BridgeConfigParams,
@@ -29,11 +28,11 @@ import type {
   BridgeScanCodeParams,
   BridgeSetTitleParams,
   BridgeShareParams,
-  BridgeUploadFileParams,
-  BridgeUploadLocalFile
+  BridgeUploadFileParams
 } from '../types'
 
 // 内库使用-start
+import type { FileItem, LocalFile } from '../../../types/File.types'
 import LocaleUtil from './../../LocaleUtil'
 import Clipboard from './../../Clipboard'
 import GeoUtil from './../../GeoUtil'
@@ -258,7 +257,7 @@ let Bridge = {
         let localFile: Record<string, unknown> = {
           fileThumbnail: file.path,
           fileUrl: file.path,
-          filePath: file.path,
+          file: file.path,
           fileType: 'image',
           fileExtension: file.fileType
         }
@@ -326,9 +325,9 @@ let Bridge = {
       onError,
       onCancel
     } = params || {}
-    const localFile = rawLocalFile as BridgeUploadLocalFile | undefined
+    const localFile = rawLocalFile as LocalFile | undefined
     const url = (await getUploadUrl?.({ platform: 'dingtalk' })) || ''
-    if (!localFile?.fileType || !localFile?.filePath) {
+    if (!localFile?.fileType || !localFile?.file) {
       onError?.({
         status: 'error',
         message: `localFile error`
@@ -344,7 +343,7 @@ let Bridge = {
     }
 
     let payload: Record<string, unknown> = {
-      filePath: localFile.filePath,
+      filePath: localFile.file,
       fileType: localFile.fileType
     }
     if (typeof formatPayload === 'function') {
@@ -395,7 +394,7 @@ let Bridge = {
       headers: headers,
       formData: payload,
       fileName: 'file', // 文件名必传，但其实没什么用, 因为在formData也可以传
-      filePath: localFile.filePath,
+      filePath: localFile.file,
       fileType: localFile.fileType
     })
     ;(window.top ?? window).dd?.uploadFile?.({
@@ -403,7 +402,7 @@ let Bridge = {
       header: headers,
       formData: payload,
       fileName: 'file', // 文件名必传，但其实没什么用, 因为在formData也可以传
-      filePath: localFile.filePath,
+      filePath: localFile.file as string,
       fileType: localFile.fileType,
       success: handleSuccess,
       fail: (error: BridgeSDKErrorResponse) => {
@@ -425,10 +424,10 @@ let Bridge = {
   previewMedia: function (params?: BridgePreviewMediaParams) {
     const { index, sources, onSuccess, onError, onCancel } = params || {}
     type DingTalkPreviewSource = BridgePreviewMediaSource & {
-      localFile?: { tempFileUrl?: string }
+      localFile?: { fileUrl?: string }
     }
     const srcList = (sources || []) as DingTalkPreviewSource[]
-    let urls = srcList.map((item) => item?.localFile?.tempFileUrl || item?.fileUrl)
+    let urls = srcList.map((item) => item?.localFile?.fileUrl || item?.fileUrl)
     let current = index !== undefined ? srcList[index] : undefined
 
     // 预览视频

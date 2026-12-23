@@ -1,8 +1,11 @@
 import type { L } from '../../../Map.leaflet.types'
 import pointsToMapPoints from './../../../utils/pointsToMapPoints'
-import type { MapPoint } from '../../../types'
+
 import createMarkerDivIcon from '../Markers/createMarkerDivIcon'
 import type { LineStyleParams } from './addPolyline.types'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // Polyline
 function addPolyline(

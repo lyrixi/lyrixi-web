@@ -6,12 +6,12 @@ import Button from './Choose/Button'
 import Uploading from './Uploading'
 
 // 内库使用-start
-import Media from './../Media'
+import validateListStatus from './../Media/utils/validateListStatus'
 // 内库使用-end
 
 const Attach = _Attach as AttachComponents
 
-Attach.validateListStatus = Media.validateListStatus
+Attach.validateListStatus = validateListStatus
 Attach.supportTypes = supportTypes
 Attach.List = List
 Attach.Button = Button

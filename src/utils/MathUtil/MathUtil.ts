@@ -1,3 +1,5 @@
+import randomUUID from './randomUUID'
+
 // 是否为合法数值
 function isNumber(str: unknown) {
   if (typeof str === 'number') return true
@@ -100,6 +102,17 @@ function antiThousands(number: number | string): string {
 }
 
 /**
+ * 数值限制在指定范围内
+ * @param {Number} number
+ * @param {Number} min
+ * @param {Number} max
+ * @returns
+ */
+function clamp(number: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, number))
+}
+
+/**
  * 计算惯性
  * @param {Number} cellSize 单项高度
  * @param {Number} distance 滚动的总距离, 负数为反向滑动
@@ -180,7 +193,9 @@ const MathUtil = {
   strip,
   thousands,
   antiThousands,
-  inertia
+  clamp,
+  inertia,
+  randomUUID
 }
 
 export default MathUtil

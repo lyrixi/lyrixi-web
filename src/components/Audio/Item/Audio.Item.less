@@ -1,0 +1,121 @@
+.lyrixi-audio-item.lyrixi-list-item {
+  gap: 10px;
+}
+
+.lyrixi-audio-item.lyrixi-list-item:last-child {
+  .lyrixi-border-none();
+}
+
+.lyrixi-audio-item .lyrixi-list-item-meta-description {
+  color: inherit;
+  margin-top: 4px;
+}
+
+.lyrixi-audio-item .lyrixi-list-item-action {
+  margin-left: 12px;
+}
+
+.lyrixi-audio-item-type-icon {
+  flex-shrink: 0;
+}
+
+.lyrixi-audio-item-title {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.lyrixi-audio-item-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.lyrixi-audio-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lyrixi-audio-item-status {
+  align-items: center;
+  gap: 4px;
+  font-size: var(--lyrixi-font-size-s);
+  line-height: 18px;
+}
+
+.lyrixi-audio-item-status-choose {
+  display: none;
+  color: var(--lyrixi-color-tertiary);
+}
+
+.lyrixi-audio-item-status-uploading {
+  display: none;
+  color: var(--lyrixi-color-warning);
+}
+
+.lyrixi-audio-item-status-uploading .lyrixi-audio-item-status-icon {
+  transform-origin: center;
+  animation: lyrixi-audio-item-status-uploading-spin 2s linear infinite;
+}
+
+@keyframes lyrixi-audio-item-status-uploading-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.lyrixi-audio-item-status-error {
+  display: none;
+  color: var(--lyrixi-color-danger);
+}
+
+.lyrixi-audio-item-status-success {
+  display: none;
+  color: var(--lyrixi-color-success);
+}
+
+.lyrixi-audio-item.lyrixi-choose .lyrixi-audio-item-status-choose {
+  display: inline-flex;
+}
+
+.lyrixi-audio-item.lyrixi-uploading .lyrixi-audio-item-status-uploading {
+  display: inline-flex;
+}
+
+.lyrixi-audio-item.lyrixi-error .lyrixi-audio-item-status-error {
+  display: inline-flex;
+}
+
+.lyrixi-audio-item.lyrixi-success .lyrixi-audio-item-status-success {
+  display: inline-flex;
+}
+
+.lyrixi-audio-item-status-icon {
+  flex-shrink: 0;
+}
+
+.lyrixi-audio-item-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--lyrixi-color-text-tertiary);
+  font-size: var(--lyrixi-font-size-s);
+  line-height: 18px;
+}
+
+.lyrixi-audio-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.lyrixi-audio-item-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}

@@ -17,7 +17,8 @@ import copyFileUrl from './copyFileUrl'
 import type { AttachProps, AttachRef } from '../types'
 
 // 内库使用-start
-import type { FileItem } from '../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
+import AssetUtil from './../../../utils/AssetUtil'
 import Bridge from './../../../utils/Bridge'
 import DOMUtil from './../../../utils/DOMUtil'
 import LocaleUtil from './../../../utils/LocaleUtil'
@@ -403,7 +404,7 @@ const Attach = forwardRef<AttachRef, AttachProps>(
           previewVisible !== undefined && (
             <PreviewModal
               // Value & Display Value
-              fileName={list[previewVisible]?.fileName as string | undefined}
+              fileName={AssetUtil.getFileDisplayName(list[previewVisible])}
               previewServerUrl={previewServerUrl}
               fileUrl={list[previewVisible]?.fileUrl}
               previewServerSourceType={previewSourceTypes}

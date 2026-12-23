@@ -2,9 +2,11 @@ import React, { useContext, useImperativeHandle, forwardRef, useRef } from 'reac
 import getAddress from '../../../utils/getAddress'
 import getLocation from '../../../utils/getLocation'
 import MapContainerContext from '../MapContainer/MapContainerContext'
-import type { GetAddressResult, GetLocationResult, MapPoint } from '../../../types'
-
+import type { GetAddressResult, GetLocationResult } from '../../../types'
 import type { MapLocationControlProps, MapLocationControlRef } from '../../../types'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import LocaleUtil from './../../../../../utils/LocaleUtil'

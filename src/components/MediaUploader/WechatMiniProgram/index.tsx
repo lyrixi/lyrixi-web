@@ -16,7 +16,7 @@ import type { MediaHandle } from '../types'
 import type { MediaUploaderWechatMiniProgramProps } from './MediaUploader.WechatMiniProgram.types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import Toast from './../../Toast'
 import Media from './../../Media'

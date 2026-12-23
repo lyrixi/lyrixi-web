@@ -51,10 +51,10 @@ const Item = ({
       }}
     >
       {/* 缩略图 */}
-      {item?.localFile?.tempFileThumbnail || item?.fileThumbnail ? (
+      {item?.localFile?.fileThumbnail || item?.fileThumbnail ? (
         <Img
           reloadKey={item?.reloadKey}
-          fileUrl={String(item?.localFile?.tempFileThumbnail || item?.fileThumbnail || '')}
+          fileUrl={String(item?.localFile?.fileThumbnail || item?.fileThumbnail || '')}
         />
       ) : null}
 

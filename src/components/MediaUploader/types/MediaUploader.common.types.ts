@@ -1,11 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 // 内库使用-start
-import type {
-  BridgeChooseMediaParams,
-  BridgeUploadFileParams,
-  FileItem
-} from '../../../utils/Bridge'
+import type { BridgeChooseMediaParams, BridgeUploadFileParams } from '../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import type { MediaCompressConfig, MediaSizeType, MediaSourceType, MediaType } from '../../Media'
 // 内库使用-end
 

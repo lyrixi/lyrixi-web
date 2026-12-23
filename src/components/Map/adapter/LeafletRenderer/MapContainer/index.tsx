@@ -16,17 +16,16 @@ import MapProviderContext from '../../../components/Provider/MapProviderContext'
 import MapContainerContext from './MapContainerContext'
 
 import type {
-  MapPoint,
   MapContainerAPI,
   MapContainerContextValue,
   MapContainerProps,
   MapLayerType
 } from '../../../types'
-
 import MapChangeEvents from './MapChangeEvents'
 import getCenter from './getCenter'
 
 // 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
 import GeoUtil from './../../../../../utils/GeoUtil'
 import LocaleUtil from './../../../../../utils/LocaleUtil'
 import DOMUtil from './../../../../../utils/DOMUtil'

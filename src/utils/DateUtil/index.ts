@@ -6,7 +6,9 @@ import add from './add'
 import compare from './compare'
 import diff from './diff'
 import format from './format'
+import formatDuration from './formatDuration'
 import compareRange from './compareRange'
+import convertDuration from './convertDuration'
 
 // 定制方法
 import getWeekDates from './getWeekDates'
@@ -47,6 +49,10 @@ const dateUtil = {
   diff: diff,
   // 通用方法: 格式化日期
   format: format,
+  // 时间长度格式化，例如: formatDuration(128400, 'HH:mm:ss') => '03:08:40'
+  formatDuration: formatDuration,
+  // 通用方法: 将毫秒转换为目标类型
+  convertDuration: convertDuration,
 
   // 定制方法
   // 定制方法: 获取指定周7天的日期

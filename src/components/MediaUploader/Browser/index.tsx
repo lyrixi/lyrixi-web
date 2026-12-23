@@ -4,7 +4,7 @@ import _uploadItem from '../utils/uploadItem'
 import type { MediaHandle, MediaUploaderCommonProps } from '../types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import Toast from './../../Toast'
 import Media from './../../Media'
@@ -138,10 +138,17 @@ const Browser = forwardRef(
         resolve([
           {
             status: 'choose',
-            localFile: localFile,
-            fileThumbnail: (localFile as Record<string, unknown>).fileUrl,
-            fileUrl: (localFile as Record<string, unknown>).fileUrl,
-            fileType: (localFile as Record<string, unknown>).fileType,
+            localFile: {
+              file: localFile.file,
+              fileUrl: localFile.fileUrl,
+              fileType: localFile.fileType,
+              fileThumbnail: localFile.fileThumbnail ?? localFile.fileUrl,
+              fileSize: localFile.fileSize
+            },
+            fileThumbnail: localFile.fileUrl,
+            fileUrl: localFile.fileUrl,
+            fileType: localFile.fileType,
+            filePath: localFile.file,
             ...itemExtra
           }
         ])

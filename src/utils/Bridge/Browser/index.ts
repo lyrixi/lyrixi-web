@@ -1,8 +1,8 @@
 import uploadFile from './uploadFile'
 import navigateBrowser from './../utils/navigateBrowser'
 import type { ErrorResult, SuccessResult } from '../../../types'
+
 import type {
-  FileItem,
   BridgeLoadParams,
   BridgeConfigParams,
   BridgeSetTitleParams,
@@ -15,13 +15,13 @@ import type {
   BridgeGetBrowserLocationParams,
   BridgeScanCodeParams,
   BridgeUploadFileParams,
-  BridgeUploadLocalFile,
   BridgePreviewMediaParams,
   BridgePreviewFileParams,
   BridgeShareParams
 } from '../types'
 
 // 内库使用-start
+import type { FileItem, LocalFile } from '../../../types/File.types'
 import LocaleUtil from './../../LocaleUtil'
 import Clipboard from './../../Clipboard'
 import GeoUtil from './../../GeoUtil'
@@ -330,7 +330,7 @@ let Browser = {
       onSuccess,
       onError
     } = params || {}
-    const localFile = rawLocalFile as BridgeUploadLocalFile | undefined
+    const localFile = rawLocalFile as LocalFile | undefined
     let url = (await getUploadUrl?.({ platform: 'browser' })) || ''
     if (!url || typeof url !== 'string') {
       onError?.({
@@ -339,12 +339,12 @@ let Browser = {
       })
       return
     }
-    if (!localFile?.filePath || !localFile?.fileType) {
+    if (!localFile?.file || !localFile?.fileType) {
       onError?.({ status: 'error', message: 'localFile error' })
       return
     }
     let payload: Record<string, unknown> = {
-      filePath: localFile.filePath,
+      filePath: localFile.file,
       fileType: localFile.fileType
     }
     if (typeof formatPayload === 'function') {

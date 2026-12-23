@@ -280,14 +280,14 @@ const Body = forwardRef<CalendarBodyRef, CalendarBodyProps>(
                           {row.map((date, dateIndex) => {
                             const isSelected = isSelectedDate(date, value, selectionMode)
                             const selectedClassNames: string[] = []
-                            if (isSelected?.includes('lyrixi-selected')) {
-                              selectedClassNames.push('lyrixi-selected')
+                            if (isSelected?.includes('lyrixi-active')) {
+                              selectedClassNames.push('lyrixi-active')
                             }
-                            if (isSelected?.includes('lyrixi-selected-start')) {
-                              selectedClassNames.push('lyrixi-selected-start')
+                            if (isSelected?.includes('lyrixi-active-start')) {
+                              selectedClassNames.push('lyrixi-active-start')
                             }
-                            if (isSelected?.includes('lyrixi-selected-end')) {
-                              selectedClassNames.push('lyrixi-selected-end')
+                            if (isSelected?.includes('lyrixi-active-end')) {
+                              selectedClassNames.push('lyrixi-active-end')
                             }
                             const selectedClassString = selectedClassNames.join(' ')
 
@@ -312,7 +312,7 @@ const Body = forwardRef<CalendarBodyRef, CalendarBodyProps>(
                                   ev.stopPropagation()
                                   if (
                                     allowClear &&
-                                    ev.currentTarget.classList.contains('lyrixi-selected')
+                                    ev.currentTarget.classList.contains('lyrixi-active')
                                   ) {
                                     onChange?.(date, { action: 'clear' })
                                     return

@@ -7,11 +7,10 @@ import type { MenuGridItemProps, MenuGridItemRef } from './types'
 // 内库使用-start
 import DOMUtil from './../../utils/DOMUtil'
 import Row from './../Row'
-import Text from './../Text'
 // 内库使用-end
 
 /* 测试使用-start
-import { DOMUtil, Row, Text } from 'lyrixi-mobile'
+import { DOMUtil, Row, Text } from 'lyrixi-web'
 测试使用-end */
 
 const MenuGridItem = forwardRef<MenuGridItemRef, MenuGridItemProps>(

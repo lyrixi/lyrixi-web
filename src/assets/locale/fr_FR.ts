@@ -1,4 +1,21 @@
 const lyrixiLocaleData: Record<string, string> = {
+  lyrixi_3de351436f098e8a84ecdb4c563bb5cf: 'Autorisation OSS manquante',
+  lyrixi_b003f80279644797396e198c4cc5472d: 'Les identifiants OSS sont incomplets, manquants : {0}',
+  lyrixi_3b4d7e94deb475f7660052410b9dd19b: 'Le répertoire de téléchargement ne peut pas être vide',
+  lyrixi_f5a9b8db0021aea4359f6a5314b5f4ac: 'Source de fichier téléchargeable manquante',
+  lyrixi_6e69656ffb626c2f108cb70f960e58c1: 'Le fichier ne peut pas être vide',
+  lyrixi_fee33f4fe02edd847a47f8bcba0d5bfe: 'Les identifiants OSS sont incomplets',
+  lyrixi_d243f22fa24643690b09577d8f756f53: 'Échec de la lecture du fichier local',
+  lyrixi_978c5adf7cfd0b576a1f4d05eb12d471:
+    'Téléchargement réussi. Si l’URL du fichier actuel n’est pas accessible, demandez à l’équipe de récupérer une adresse valide pour ce fichier',
+  lyrixi_edc7a9b7deb82bd583874a4e30fa9572:
+    'Échec de la transmission directe vers OSS par navigateur : Veuillez configurer CORS pour Bucket dans la console OSS (autorisant PUT/POST/GET/HEAD et les sites source)',
+  lyrixi_f637d50cd3ef60795c385be6cc8b5483: 'Échec du passage OSS',
+  lyrixi_665dd2396b25a96bd7a1a5e7c7f94ae3: 'Le répertoire de téléchargement est invalide',
+  lyrixi_bd18de71a672fd4b14b31267c9ed86b8:
+    'Source de fichier téléchargeable manquante (fichier ou fileUrl)',
+  lyrixi_f6831c5464a4ae73fa7ec68691d0e1de:
+    'Ce format de chemin de fichier n’est actuellement pas pris en charge',
   lyrixi_64737bc007cea801c7dd7af8fbefc98e: 'Rapport de journal terminé : {0} réussites {1} échecs',
   lyrixi_577dd0de7cc745dc0fcce18b2d9d909a: 'Échec à ouvrir le panneau de débogage',
   lyrixi_4fb42e6eb1ba1f834e82ddef4adf2115: '已复制到剪贴板',
@@ -7,9 +24,22 @@ const lyrixiLocaleData: Record<string, string> = {
   lyrixi_4972304451f2ae7687888100446cbb99: 'Copie réussie sur le presse-papiers',
   lyrixi_4a3bc2967c96d7a27a8d217a151b7734:
     'L’appareil actuel ne permet pas d’accéder au presse-papiers',
+  lyrixi_93056cb427bd593dda41364e6bbaa594: 'Actuellement pas enregistré',
+  lyrixi_fbbf2b1b4a7eb40671a91a0253781576: 'Pas de source audio',
+  lyrixi_1bc2dee05746ab00862970459150cee8:
+    'Veuillez détruire l’audio précédent avant de charger le nouveau audio',
+  lyrixi_121861c8e800d76b62b24c9a361a8d25: 'Audio non entièrement chargé',
+  lyrixi_0f84f33058e597444118b532eb53ed2f: 'Impossible de démarrer la lecture',
   lyrixi_9e6eedcd7097658099a215f77cada387:
     'Il a été détecté que votre modèle ne prend pas en charge la prise de photos dans le mini-programme, et il a été contraint de passer au navigateur pour prendre des photos pour vous',
   lyrixi_132c5cdcceb0f1f17c8c088a42959aa4: 'Réessayez',
+  lyrixi_aae18ebc25e3cf06ed87b9ab87619b7d:
+    'L’enregistrement n’est pas pris en charge dans l’environnement actuel',
+  lyrixi_a984b1d610ab7ffcc498da28829251b3:
+    'HTTP ne prend pas en charge l’enregistrement ; veuillez utiliser un domaine HTTPS',
+  lyrixi_bfd159abbfff5b966e7adb8d1570507c: 'Échec du chargement audio',
+  lyrixi_6429b354da1cb7a0bd8a1061b8f0454d:
+    'La lecture audio n’est pas prise en charge dans l’environnement actuel',
   lyrixi_f06ec979541f5f1283216579ac421380: 'Paramètres manquants',
   lyrixi_2a3ba5ab52970d065f994590dcb73c9b:
     'Authentification échouée, veuillez réessayer plus tard !',
@@ -38,12 +68,8 @@ const lyrixiLocaleData: Record<string, string> = {
   lyrixi_e8e25af006ef2ebbdb317e1d7c035a0f: 'Échec d’actions',
   lyrixi_9831baf6b76c1da7b69b463033b924cc: 'Échec du positionnement',
   lyrixi_8482a17aad47dfd3f333e7a79c369e8c: 'Échec de la configuration',
-  lyrixi_6dd527e00e48b7580176120795b07b46: 'Échec à fixer le titre',
-  lyrixi_18904cde640c2efd37bc6ed3e9dedc77: 'Le réseau est anormal et le téléchargement a échoué',
-  lyrixi_e944c7c9017a815650ce6b78f81685e7: 'Temps mort',
-  lyrixi_c0a3c7a55fe9e9647c0957dfa2beeeb6: 'Authentification échouée',
-  lyrixi_fca68477eea513705b6832eead2f87eb: 'Exception de téléversement',
   lyrixi_60a7978c99ee3bd2f538096ee46727ca: 'Cette plateforme n’est pas prise en charge',
+  lyrixi_fca68477eea513705b6832eead2f87eb: 'Exception de téléversement',
   lyrixi_219a4aae2d70f722737a324656fe4f13: 'Le numéro de téléphone est mal formé',
   lyrixi_f8cfa8427bee70b3f5759bcbce99b4b3:
     'Le ciblage échoue, et l’utilisateur refuse de demander la géolocalisation',
@@ -53,21 +79,24 @@ const lyrixiLocaleData: Record<string, string> = {
     'La localisation a échoué, et la demande pour obtenir la localisation de l’utilisateur a expiré',
   lyrixi_b7ad4da2f97870b26920561f33ab14ab:
     'Le positionnement échoue, et le système de positionnement échoue',
-  lyrixi_21efd88b67a39834582ad99aabb9dc60: 'Aucune donnée disponible',
+  lyrixi_6dd527e00e48b7580176120795b07b46: 'Échec à fixer le titre',
+  lyrixi_18904cde640c2efd37bc6ed3e9dedc77: 'Le réseau est anormal et le téléchargement a échoué',
+  lyrixi_e944c7c9017a815650ce6b78f81685e7: 'Temps mort',
+  lyrixi_c0a3c7a55fe9e9647c0957dfa2beeeb6: 'Authentification échouée',
   lyrixi_09997e55c1dc0eca78896d80f812cb24:
     'Merci de transmettre la liste ou loadData pour charger les données',
   lyrixi_a8b0c20416853bda54120bf19477ad11: 'Tous',
-  lyrixi_64ca9bab920a2983bcf270320d850d00: 'Rechargement',
-  lyrixi_38cf16f2204ffab8a6e0187070558721: 'Es-tu sûr',
-  lyrixi_b189550a0d1f8bf9c727d54b977a9628: 'Ajouté',
-  lyrixi_31060b9b7836e3da9aefb65c841e2e07: 'Non ajouté',
   lyrixi_e5f71fc31e7246dd6ccc5539570471b0: 'Rechercher',
   lyrixi_625fb26b4b3340f7872b411f401e754c: 'Annuler',
+  lyrixi_38cf16f2204ffab8a6e0187070558721: 'Es-tu sûr',
   lyrixi_def9e98b60e3bfc493bcd7693e702096: 'Effondrement',
   lyrixi_e2edde5adbdf33f6dce59a299cbf5fad: 'Étendre',
-  lyrixi_0ec9eaf9c3525eb110db58aae5912210: 'plus',
+  lyrixi_b189550a0d1f8bf9c727d54b977a9628: 'Ajouté',
+  lyrixi_31060b9b7836e3da9aefb65c841e2e07: 'Non ajouté',
   lyrixi_4403fca0c0117e8321811bb48222a926: 'Clair',
   lyrixi_e83a256e4f5bb4ff8b3d804b5473217a: 'Confirmez',
+  lyrixi_0ec9eaf9c3525eb110db58aae5912210: 'plus',
+  lyrixi_21efd88b67a39834582ad99aabb9dc60: 'Aucune donnée disponible',
   lyrixi_f4ae45effbbfb4b71e6690bd1ce12904: 'Échec à obtenir les données, réessayez plus tard !',
   lyrixi_bb045b7b0ce191f0568fb4d0a9858b8d: 'Release instant refresh',
   lyrixi_76985db7270fb8bc2add09291b637964: 'Tirez vers le bas pour rafraîchir',
@@ -120,15 +149,35 @@ const lyrixiLocaleData: Record<string, string> = {
   lyrixi_0537a64d8786690887268a38e2adcee7: 'Sélection rapide',
   lyrixi_592c59589144ddc68d05d528da17dcdc: 'Heure de début',
   lyrixi_f782779e8b5d709462c8e71e0d9019f2: 'Fin des temps',
+  lyrixi_64ca9bab920a2983bcf270320d850d00: 'Rechargement',
   lyrixi_708c9d6d2ad108ab2c560530810deae9: 'Veuillez sélectionner',
   lyrixi_933eceb19c1936ad8450a94e0b2500e6: 'Les données de la liste ne sont pas obtenues',
   lyrixi_8833e1f3f698d7f2671ddcabf345c56c: 'Mise en forme illégale des dates',
   lyrixi_d8a56c0f83b69e674b6108785f62bd52: 'Désactivez l’accès en moins de {0}',
   lyrixi_c7f361a999c8524ee2cb2aef7e1adba2: 'Accès interdit supérieur à {0}',
-  lyrixi_cce640e22bea3f02bd4a8c8c67500f57: 'Aperçu des pièces jointes',
-  lyrixi_879058ce06da016f3e2f79bdedc3e6b8: 'Lien copié',
+  lyrixi_491dc179fa689a4a1903b68a8412ee05: 'Paragraphe {0}',
+  lyrixi_b05f1542e7de8792c448bb660d1bb6fb: 'Erreur de contenu',
+  lyrixi_d8c2f367c7a46572998f26b718c8bedd: 'Échec de la reconnaissance vocale',
+  lyrixi_c1430fbc98a3b880449e57a4189dd552: 'Anomalie d’enregistrement de récupération',
+  lyrixi_5a3e14d83e8333044bb690f32356cf5a: 'L’enregistrement d’initialisation a échoué',
+  lyrixi_33ca1fff62bdbb05a02513afae7739e0: 'Échec de l’enregistrement',
+  lyrixi_e38a8bfa0ec542444b891bc8d6746c9e: 'Enregistrement anormal',
+  lyrixi_4ca074c18df313b883d9c94ad2be7750:
+    'Il existe des enregistrements sur la page actuelle qui n’ont pas encore été téléchargés avec succès. Veuillez attendre que le téléchargement soit réussi ou supprimé avant de soumettre',
+  lyrixi_b0a459861a7f3afaa251f43c00df3280:
+    'Ce contrôle ne dispose pas de fonction d’enregistrement',
+  lyrixi_6528a6dfe30395629a0faa583e99a595: 'Va enregistrer',
+  lyrixi_2d5162e5511eccd2b3d50796122c6e6e: 'Le nombre total ne peut pas dépasser {0}',
+  lyrixi_12af3665f5df422a0d1d2ec45fe7488a: 'Aucun audio disponible à jouer pour le moment',
+  lyrixi_7027296030d6697a53257712a23bfc50: 'À télécharger',
+  lyrixi_92cd554eff7896f979917f3ae449b460: 'Mise en ligne...',
+  lyrixi_54e5de428ca9d59119d4624706215a4d: 'Échec du téléchargement',
+  lyrixi_ba7f57c5e8c8c5ee90b04380eb85fb54: 'Mis en ligne',
   lyrixi_82a46f8d675c89e11eb7dc7797df91c3: 'Ce type n’est pas pris en charge à l’heure actuelle',
   lyrixi_52ad09ab6864e032eb8c416cb74dcb72: 'Cliquez sur Aperçu',
+  lyrixi_cce640e22bea3f02bd4a8c8c67500f57: 'Aperçu des pièces jointes',
+  lyrixi_879058ce06da016f3e2f79bdedc3e6b8: 'Lien copié',
+  lyrixi_c9a6ee90f5d43732e3f6cf4dcaa8493c: 'Annexe',
   lyrixi_c4b36524143372bf6821ce50ab843844:
     'Ce contrôle ne dispose pas de fonction de téléchargement, donc merci de ne pas appeler pour prendre une photo',
   lyrixi_9e65d8453742238201afa78f9f37ff8c:
@@ -136,10 +185,9 @@ const lyrixiLocaleData: Record<string, string> = {
   lyrixi_48ec308c5a5abf2b6dc08111a4aa08bb:
     'L’image n’est pas téléchargée et ne peut pas être prévisualisée',
   lyrixi_abbd8dd2fbc71bf8315e71e5e80d041a: 'L’adresse de prévisualisation n’est pas légitime',
-  lyrixi_c9a6ee90f5d43732e3f6cf4dcaa8493c: 'Annexe',
-  lyrixi_db91cb073ee4c9b76289e93ae2b4aa04: 'Veuillez entrer un mot-clé',
   lyrixi_3bf3c0a8d631d93aee55e4e47e2b2109: 'Nœud',
   lyrixi_829abe5a8dcd0579a340d20636b59276: 'Regroupement',
+  lyrixi_db91cb073ee4c9b76289e93ae2b4aa04: 'Veuillez entrer un mot-clé',
   lyrixi_be2525ebade48dee835e25c04f130725: 'Signature',
   lyrixi_245c7a0541c033776b61a33bda10bd99: 'Rafraîchissement échoué',
   lyrixi_efa2ebd79d14fa135072faa401a3154d: 'Rafraîchissement réussi',
@@ -153,6 +201,7 @@ const lyrixiLocaleData: Record<string, string> = {
   lyrixi_9f6cc6e6521fd4edd8d40704b83e4ef7:
     'Aucun fichier sélectionné, impossible d’être téléchargé !',
   lyrixi_8e14ef24f80db899d02760b9b54c1662: 'Le nombre total de photos ne peut pas dépasser {0}',
+  lyrixi_ac562906083401454f9b6ab34cd113b8: 'Effacez la marge',
   lyrixi_41c565a512977e89258bf18668cac24c:
     'Le chargement de la carte AMAP n’a pas encore été implémenté',
   lyrixi_100982304996ae84d314388fe357a218:
@@ -160,7 +209,6 @@ const lyrixiLocaleData: Record<string, string> = {
   lyrixi_727c51b4575192c9cc0ca17b67375392: 'Prends l’adresse...',
   lyrixi_b7129383ac7096e597c7f06db53ac352:
     'Les cartes ne peuvent pas être utilisées sans clé et type de carte',
-  lyrixi_ac562906083401454f9b6ab34cd113b8: 'Effacez la marge',
   lyrixi_a085fb7c5cb81143dcec0f299fff709a: 'Obtenez des anomalies de données !',
   lyrixi_49dc0093879a6d5222f2341270419a8b: 'Sélectionnez l’année',
   lyrixi_fe46739c9d298e63f1525b4f7eca5074: 'Sélectionnez la saison',
@@ -184,7 +232,6 @@ const lyrixiLocaleData: Record<string, string> = {
   lyrixi_21716cf311071e8d339b611c8bdce9e4: 'Quatre',
   lyrixi_1fcc29d077c043016d325c68d328187f: 'Cinq',
   lyrixi_61b453523d86ac98afd3c98bdf1b0f9d: 'Six',
-  lyrixi_2d5162e5511eccd2b3d50796122c6e6e: 'Le nombre total ne peut pas dépasser {0}',
   lyrixi_e547fe1eb4fcf8bef4514d7519ee6eb9: 'La taille du fichier ne peut pas dépasser {0}M',
   lyrixi_2d3425258de2a42e62df1e9c55201ea2:
     'Le nom du fichier ne peut pas être téléchargé s’il n’est pas obtenu',
@@ -207,6 +254,29 @@ const lyrixiLocaleData: Record<string, string> = {
     'Si les ressources cartographiques nécessaires manquent, veuillez vérifier si les paramètres Map.Provider sont corrects ou si la clé est expirée',
   lyrixi_9a2f6cb8fea853e91225b72d770768e6:
     'Si le paramètre de valeur est erroné, la valeur doit commencer par un pays',
+  lyrixi_726dd5df4319e9e158e2ca3c22177b6c: 'Audio',
+  lyrixi_97d07614380da93d257f9fbf81aa56fb: 'Texte',
+  lyrixi_d708fad8880eed454750c25c47abd68e: 'Identification...',
+  lyrixi_a2d930fd0381b8f032665123375a96e7: 'Pause',
+  lyrixi_829778546a26fce605e5526588d64e04: 'Arrêté',
+  lyrixi_005645197a5358326d70af283732b9f6: 'Cet enregistrement a atteint sa durée maximale',
+  lyrixi_cd8d1b4dbc0a34039f6652b9ab0de97d:
+    'L’enregistrement a été enregistré automatiquement et reviendra bientôt dans le champ d’enregistrement',
+  lyrixi_cde6a738dfbd136e5c221a592e04cc85: 'Temps d’enregistrement restant : {0} minutes',
+  lyrixi_1da357c8702f881876d9fc7e036cfce1: 'Enregistrement de fenêtre flottante',
+  lyrixi_5ac2011aeb75fda311b7c73dcf2f78d4: 'Abandonne',
+  lyrixi_2edcc6697afc7633dd337d464640fc6d: 'Confirmez la dérogation',
+  lyrixi_083c62fc884c0d3e2d47cf945460e83e: 'Réenregistrement',
+  lyrixi_43e0b7d9b410cc5bf6e50d4f6bffaef4: 'Abandonner cet enregistrement ?',
+  lyrixi_0db75c787ca115db75783d6435042486:
+    'Une fois abandonnée, la récupération devient impossible',
+  lyrixi_beacda022a81cb946ba95779137d7436: 'Enregistrement',
+  lyrixi_aa2a894dbfa77569f1fddc97f85b6ffa: 'Veuillez saisir le nom du fichier',
+  lyrixi_6cfbf05d3749fdcd56f8c44638d9e844: 'Renommer le fichier',
+  lyrixi_2f4aaddde33c9b93c36fd2503f3d122b: 'Supprimer',
+  lyrixi_d065156800916f0e25e9839d77d7d508: 'Supprimer cet enregistrement ?',
+  lyrixi_36728aef7b8567d4c5370047c7be2a8c: 'Impossible de le récupérer après suppression',
+  lyrixi_b85270cd3c06d8eb635eadcffbb10119: 'Jeu',
   lyrixi_32c3a89ac8027081464f7478c53072ba: 'Achats',
   lyrixi_44e3c960d410886dd9bd41366205f2f7: 'Mange et bois',
   lyrixi_9acf9c6f117a4c2d02de30294ec29da9: 'Divertissement',

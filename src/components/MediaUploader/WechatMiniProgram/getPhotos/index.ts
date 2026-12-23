@@ -2,7 +2,7 @@ import type { ErrorResult, SuccessResult } from '../../../../types'
 import type { WechatMiniProgramGetPhotosParams } from '../MediaUploader.WechatMiniProgram.getPhotos.types'
 
 // 内库使用-start
-import type { FileItem } from '../../../../utils/Bridge'
+import type { FileItem } from '../../../../types/File.types'
 import Request from './../../../../utils/Request'
 import LocaleUtil from './../../../../utils/LocaleUtil'
 // 内库使用-end

@@ -38,8 +38,6 @@
     height: 100%;
     background: var(--lyrixi-progress-fill-color);
     border-radius: calc(var(--lyrixi-progress-track-width) / 2);
-    transition: width var(--lyrixi-progress-animation-duration, 0.3s)
-      var(--lyrixi-progress-animation-timing, ease);
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -47,5 +45,12 @@
     color: #fff;
     white-space: nowrap;
     overflow: hidden;
+  }
+
+  &.lyrixi-animated {
+    .lyrixi-progress-bar-fill {
+      transition: width var(--lyrixi-progress-animation-duration, 0.3s)
+        var(--lyrixi-progress-animation-timing, ease);
+    }
   }
 }

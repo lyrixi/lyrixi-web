@@ -1,6 +1,8 @@
 import type { L } from '../../../Map.leaflet.types'
-import type { MapPoint, MapPointCheckHandler } from '../../../types'
-
+import type { MapPointCheckHandler } from '../../../types'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 // 公共点击leaflet点
 function markerClickLeaflet({
   layerGroup,

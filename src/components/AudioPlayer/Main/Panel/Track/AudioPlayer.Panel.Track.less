@@ -1,0 +1,116 @@
+.lyrixi-audioplayer-panel-track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+
+.lyrixi-audioplayer-panel-track-inner {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: center;
+  margin-left: 50%;
+  will-change: transform;
+}
+
+.lyrixi-audioplayer-panel-waves {
+  display: flex;
+  align-items: center;
+  height: 180px;
+  flex-shrink: 0;
+
+  // 渐变波形, 由近及远
+  --audioplayer-wave-color-active: #ffc3a3;
+  --audioplayer-wave-color-near: #e3b8ee;
+  --audioplayer-wave-color-middle: #a2b4ff;
+  --audioplayer-wave-color-distant: #7cc4f9;
+  --audioplayer-wave-color-inactive: #d1d1d1;
+
+  .lyrixi-audioplayer-panel-wave.lyrixi-audioplayer-panel-wave-color-distant {
+    background-color: var(--audioplayer-wave-color-distant);
+  }
+  .lyrixi-audioplayer-panel-wave.lyrixi-audioplayer-panel-wave-color-active {
+    background-color: var(--audioplayer-wave-color-active);
+  }
+  .lyrixi-audioplayer-panel-wave.lyrixi-audioplayer-panel-wave-color-near {
+    background-color: var(--audioplayer-wave-color-near);
+  }
+  .lyrixi-audioplayer-panel-wave.lyrixi-audioplayer-panel-wave-color-middle {
+    background-color: var(--audioplayer-wave-color-middle);
+  }
+}
+
+.lyrixi-audioplayer-panel-wave {
+  flex: none;
+  width: 2px;
+  margin-right: 4px;
+  border-radius: 2px;
+  background-color: #c5c6ca;
+}
+.lyrixi-audioplayer-panel-wave:last-child {
+  margin-right: 0;
+}
+
+.lyrixi-audioplayer-panel-pointer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 2px;
+  height: 180px;
+  margin-top: -26px;
+  transform: translateX(-50%) translateY(-50%);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffbd9a 0%, #f4cbe8 48%, #7cc4f9 100%);
+  box-shadow: 0 0 12px rgba(124, 196, 249, 45%);
+  pointer-events: none;
+}
+
+.lyrixi-audioplayer-panel-pointer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background-color: #ffbd9a;
+}
+
+.lyrixi-audioplayer-panel-pointer::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background-color: #7cc4f9;
+}
+
+.lyrixi-audioplayer-panel-ticks {
+  display: flex;
+  height: 18px;
+  margin-top: 8px;
+  transform: translateX(-30px);
+}
+
+.lyrixi-audioplayer-panel-tick {
+  flex: none;
+  width: 60px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  color: #a8a8a8;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lyrixi-audioplayer-panel-tick.lyrixi-active {
+  color: #1a1c1f;
+}

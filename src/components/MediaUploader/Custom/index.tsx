@@ -4,7 +4,7 @@ import _uploadItem from '../utils/uploadItem'
 import type { MediaHandle, MediaUploaderCommonProps } from '../types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import Bridge from './../../../utils/Bridge'
 import Device from './../../../utils/Device'
 import Toast from './../../Toast'

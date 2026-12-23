@@ -1,0 +1,83 @@
+.lyrixi-audiorecorder-float {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: rgba(26, 28, 31, 0.8);
+  box-shadow: 0 10px 30px rgba(20, 23, 20, 0.25);
+}
+
+.lyrixi-audiorecorder-float-expand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lyrixi-audiorecorder-float-wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 21px;
+  height: 14px;
+}
+
+.lyrixi-audiorecorder-float-wave-bar {
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: white;
+  transform-origin: center center;
+}
+
+@keyframes lyrixi-audiorecorder-float-rhythm {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+.lyrixi-audiorecorder-float-wave-animated {
+  animation: lyrixi-audiorecorder-float-rhythm 0.9s ease-in-out infinite;
+}
+
+.lyrixi-audiorecorder-float-time {
+  font-family: Roboto, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 22.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.lyrixi-audiorecorder-float-stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.lyrixi-audiorecorder-float-stop:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lyrixi-audiorecorder-float-stop-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 2.5px;
+  background: #fc484a;
+}

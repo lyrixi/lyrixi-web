@@ -10,7 +10,6 @@ import type {
   BridgeLarkGetLocationSuccessResponse,
   BridgeLarkScanCodeSuccessResponse
 } from './Bridge.Lark.types'
-import type { MapPointType } from '../../../components/Map/types/Map.common.types'
 import type {
   BridgeConfigParams,
   BridgeGetLocationParams,
@@ -24,6 +23,7 @@ import type {
 } from '../types'
 
 // 内库使用-start
+import type { MapPointType } from '../../../types/Map.types'
 import GeoUtil from './../../GeoUtil'
 import Clipboard from './../../Clipboard'
 import LocaleUtil from './../../LocaleUtil'
@@ -216,10 +216,10 @@ let Bridge = {
   previewMedia: function (params?: BridgePreviewMediaParams) {
     const { index, sources, onSuccess, onError, onCancel } = params || {}
     type LarkPreviewSource = BridgePreviewMediaSource & {
-      localFile?: { tempFileUrl?: string }
+      localFile?: { fileUrl?: string }
     }
     const srcList = (sources || []) as LarkPreviewSource[]
-    let urls = srcList.map((item) => item?.localFile?.tempFileUrl || item?.fileUrl)
+    let urls = srcList.map((item) => item?.localFile?.fileUrl || item?.fileUrl)
     let current = index !== undefined ? srcList[index] : undefined
 
     // 预览视频

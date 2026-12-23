@@ -3,7 +3,7 @@ import getRemainCount from './../../utils/getRemainCount'
 import type { MediaChooseUtilParams } from './Media.utils.choose.types'
 
 // 内库使用-start
-import type { FileItem } from './../../../../utils/Bridge'
+import type { FileItem } from '../../../../types/File.types'
 import ValidatorUtil from './../../../../utils/ValidatorUtil'
 import LocaleUtil from './../../../../utils/LocaleUtil'
 import Toast from './../../../Toast'

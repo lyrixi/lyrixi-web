@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import React, { type SVGProps } from 'react'
 
 import { Flex, Icon, LocaleUtil, Toast } from 'lyrixi-web'
 

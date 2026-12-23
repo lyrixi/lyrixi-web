@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react'
 
+// 内库使用-start
+import type { MapPoint } from '../../../types/Map.types'
+// 内库使用-end
+
 import type {
-  MapPoint,
   MarkerIcons,
   GetAddressFn,
   GetLocationFn,

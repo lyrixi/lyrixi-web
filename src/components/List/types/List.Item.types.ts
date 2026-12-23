@@ -19,7 +19,11 @@ export interface ListItemProps {
   align?: ListViewItem['align']
   /** 项后分隔；传入（含 `null`）时关闭默认底边线，为真值时在项后渲染该节点 */
   divider?: ReactNode | null
+  titleStyle?: ListViewItem['titleStyle']
+  descriptionStyle?: ListViewItem['descriptionStyle']
   // Elements
+  leftRender?: ListViewItem['leftRender']
+  rightRender?: ListViewItem['rightRender']
   iconUrl?: ListViewItem['iconUrl']
   iconSvg?: ListViewItem['iconSvg']
   iconRender?: ListViewItem['iconRender']

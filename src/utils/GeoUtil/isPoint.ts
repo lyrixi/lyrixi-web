@@ -1,6 +1,5 @@
-import type { MapPoint } from '../../components/Map/types/Map.common.types'
-
 // 内库使用-start
+import type { MapPoint } from '../../types/Map.types'
 import ValidatorUtil from '../ValidatorUtil'
 // 内库使用-end
 

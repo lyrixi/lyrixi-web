@@ -1,4 +1,11 @@
-import React, { useImperativeHandle, forwardRef, useRef, type Ref } from 'react'
+import React, {
+  useImperativeHandle,
+  forwardRef,
+  useRef,
+  useState,
+  useEffect,
+  type Ref
+} from 'react'
 
 import type { ProgressBarProps, ProgressBarRef } from './../types'
 
@@ -15,13 +22,18 @@ const ProgressBar = forwardRef<ProgressBarRef, ProgressBarProps>(
     {
       // Value & Display Value
       id,
-      percent = 0,
+      percent: externalPercent = 0,
+      // Status
+      animated,
+      // Style
+      color,
       className,
       style
     },
     ref: Ref<ProgressBarRef>
   ) => {
     const rootRef = useRef<HTMLDivElement | null>(null)
+    const [percent, setPercent] = useState(0)
 
     // Expose
     useImperativeHandle(ref, () => {
@@ -32,20 +44,31 @@ const ProgressBar = forwardRef<ProgressBarRef, ProgressBarProps>(
       }
     })
 
-    // 确保percent在0-100范围内
-    const availablePercent = Math.max(0, Math.min(100, Number(percent) || 0))
+    // Sync external percent
+    useEffect(() => {
+      setTimeout(() => {
+        setPercent(Math.max(0, Math.min(100, Number(externalPercent) || 0)))
+      }, 0)
+    }, [externalPercent])
 
     return (
       <div
         id={id}
-        style={style}
-        className={DOMUtil.classNames('lyrixi-progress-bar', className)}
+        style={{
+          ...(style && typeof style === 'object' ? style : {}),
+          ...(color ? { '--lyrixi-progress-fill-color': color } : {})
+        }}
+        className={DOMUtil.classNames(
+          'lyrixi-progress-bar',
+          animated ? 'lyrixi-animated' : '',
+          className
+        )}
         ref={rootRef}
       >
         <div
           className="lyrixi-progress-bar-fill"
           style={{
-            width: `${availablePercent}%`
+            width: `${percent}%`
           }}
         />
       </div>

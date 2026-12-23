@@ -47,6 +47,8 @@ const ListMainPagination = forwardRef<ListPaginationMainRef, ListPaginationMainP
       className,
       itemStyle,
       itemClassName,
+      titleStyle,
+      descriptionStyle,
       itemLayout,
       checkboxVariant,
       checkboxPlacement,
@@ -169,6 +171,8 @@ const ListMainPagination = forwardRef<ListPaginationMainRef, ListPaginationMainP
         virtual={virtual}
         itemStyle={itemStyle}
         itemClassName={itemClassName}
+        titleStyle={titleStyle}
+        descriptionStyle={descriptionStyle}
         itemLayout={itemLayout}
         checkboxVariant={checkboxVariant}
         checkboxPlacement={checkboxPlacement}

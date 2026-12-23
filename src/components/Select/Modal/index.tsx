@@ -5,16 +5,14 @@ import type { SelectItem, SelectMainRef, SelectModalProps, SelectModalRef } from
 
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
-import DropdownModal from './../../../components/Modal/DropdownModal'
-import NavBarOk from './../../../components/Modal/NavBarModal/NavBar/Ok'
-import NavBarCancel from './../../../components/Modal/NavBarModal/NavBar/Cancel'
+import NavBarModal from './../../../components/Modal/NavBarModal'
 import type { ListProps, ListItem } from './../../List'
 import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start
 import { DOMUtil, Modal } from 'lyrixi-web'
-const DropdownModal = Modal.DropdownModal
+const NavBarModal = Modal.NavBarModal
 测试使用-end */
 
 const Modal = forwardRef<SelectModalRef, SelectModalProps>(
@@ -40,6 +38,7 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
       // Modal
       // Modal: Status
       maskClosable,
+      safeArea,
 
       // Main: Style
       itemStyle,
@@ -50,10 +49,6 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
       modalClassName,
       maskStyle,
       maskClassName,
-      offset,
-      left,
-      right,
-      referenceElement,
 
       // Main: Elements
       headerRender,
@@ -63,6 +58,8 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
       portal,
       title,
       cancel,
+
+      // Modal: Status
       cancelVisible,
 
       // Events
@@ -75,7 +72,6 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
     const [currentValue, setCurrentValue] = useState<SelectItem | SelectItem[] | null | undefined>(
       value
     )
-
     const modalRef = useRef<ModalRef | null>(null)
     const mainRef = useRef<SelectMainRef | null>(null)
 
@@ -91,17 +87,6 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
         ...(mainRef.current ?? {})
       } as SelectModalRef
     })
-
-    useEffect(() => {
-      if (!open) return
-      const referenceEl =
-        typeof referenceElement === 'function' ? referenceElement() : referenceElement
-      const modalEl = modalRef.current?.modalElement
-      if (!referenceEl || !modalEl) return
-      const { width } = referenceEl.getBoundingClientRect()
-      modalEl.style.width = `${width}px`
-      modalEl.style.minWidth = `${width}px`
-    }, [open, referenceElement, list])
 
     async function handleConfirm() {
       let next: SelectItem | SelectItem[] | null | undefined = currentValue
@@ -135,10 +120,6 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
       }
     }
 
-    function handleCancelClick() {
-      onClose?.()
-    }
-
     function renderHeader() {
       if (typeof headerRender === 'function') {
         return headerRender({
@@ -147,49 +128,30 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
           list: list
         })
       }
-      if (title) {
-        return <div className="lyrixi-select-modal-title">{title}</div>
-      }
       return null
     }
 
-    function renderFooter() {
-      if (!multiple) return null
-      return (
-        <div className="lyrixi-select-modal-footer">
-          {cancelVisible !== false ? (
-            <NavBarCancel onClick={handleCancelClick}>{cancel}</NavBarCancel>
-          ) : null}
-          <NavBarOk
-            onClick={() => {
-              void handleConfirm()
-            }}
-          />
-        </div>
-      )
-    }
-
-    const headerNode = renderHeader()
-    const footerNode = renderFooter()
-
     return (
-      <DropdownModal
+      <NavBarModal
         id={id}
         ref={modalRef}
         open={open}
         maskClosable={maskClosable}
+        safeArea={safeArea}
         modalStyle={modalStyle}
         modalClassName={DOMUtil.classNames('lyrixi-modal-select', modalClassName)}
         maskStyle={maskStyle}
-        maskClassName={DOMUtil.classNames('lyrixi-mask-select-dropdown', maskClassName)}
+        maskClassName={maskClassName}
         portal={portal}
-        offset={offset ?? { top: 4 }}
-        left={left}
-        right={right}
-        referenceElement={referenceElement}
+        title={title}
+        okVisible={multiple}
+        cancel={cancel}
+        cancelVisible={cancelVisible}
         onClose={onClose}
+        onOk={handleConfirm}
       >
-        {headerNode}
+        {renderHeader()}
+
         <Main
           ref={mainRef}
           multiple={multiple}
@@ -205,8 +167,7 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
           checkboxPlacement={checkboxPlacement}
           onChange={handleChange}
         />
-        {footerNode}
-      </DropdownModal>
+      </NavBarModal>
     )
   }
 )

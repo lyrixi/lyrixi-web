@@ -1,4 +1,8 @@
-import type { MapPoint, QueryNearbyResult } from './Map.common.types'
+// 内库使用-start
+import type { MapPoint } from '../../../types/Map.types'
+// 内库使用-end
+
+import type { QueryNearbyResult } from './Map.common.types'
 import getTabs from '../adapter/LeafletRenderer/NearbyControl/utils/getTabs'
 
 export interface MapNearbyControlProps {

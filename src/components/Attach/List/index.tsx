@@ -5,7 +5,7 @@ import Item from './../Item'
 import type { AttachListProps } from './../types'
 
 // 内库使用-start
-import type { FileItem } from '../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import Media from './../../Media'
 // 内库使用-end
 

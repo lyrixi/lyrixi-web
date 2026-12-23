@@ -40,7 +40,10 @@ const EntityList = forwardRef<ListAsyncRef, ListAsyncProps>(
       className,
       itemStyle,
       itemClassName,
+      titleStyle,
+      descriptionStyle,
       itemLayout,
+      itemAlign,
       checkboxVariant,
       checkboxPlacement,
 
@@ -126,7 +129,10 @@ const EntityList = forwardRef<ListAsyncRef, ListAsyncProps>(
             // Style
             itemStyle={itemStyle}
             itemClassName={itemClassName}
+            titleStyle={titleStyle}
+            descriptionStyle={descriptionStyle}
             itemLayout={itemLayout}
+            itemAlign={itemAlign}
             checkboxVariant={checkboxVariant}
             checkboxPlacement={checkboxPlacement}
             // Elements

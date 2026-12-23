@@ -56,6 +56,8 @@ const Modal = forwardRef<ListPaginationModalRef, ListPaginationModalProps>(
       maskClassName,
       itemStyle,
       itemClassName,
+      titleStyle,
+      descriptionStyle,
       itemLayout,
       checkboxVariant,
       checkboxPlacement,
@@ -189,6 +191,8 @@ const Modal = forwardRef<ListPaginationModalRef, ListPaginationModalProps>(
             appendRender={appendRender}
             itemStyle={itemStyle}
             itemClassName={itemClassName}
+            titleStyle={titleStyle}
+            descriptionStyle={descriptionStyle}
             itemLayout={itemLayout}
             checkboxVariant={checkboxVariant}
             checkboxPlacement={checkboxPlacement}

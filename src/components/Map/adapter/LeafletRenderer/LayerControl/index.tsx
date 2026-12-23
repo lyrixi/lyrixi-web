@@ -32,7 +32,7 @@ const LayerControl = forwardRef<MapLayerControlRef, MapLayerControlProps>(
   ) => {
     const rootRef = useRef<HTMLDivElement>(null)
     const mapContainerContext = useContext(MapContainerContext)
-    const [mapLayerType, setMapLayerType] = useState<MapLayerType>('')
+    const [mapLayerType, setMapLayerType] = useState<MapLayerType | null>(null)
 
     useEffect(() => {
       if (!mapLayerType) {
@@ -40,6 +40,7 @@ const LayerControl = forwardRef<MapLayerControlRef, MapLayerControlProps>(
       }
       mapContainerContext?.setMapLayerType(mapLayerType)
       onChange?.(mapLayerType)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [mapLayerType])
 
     function handleToggle() {

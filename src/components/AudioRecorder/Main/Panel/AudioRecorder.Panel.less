@@ -1,0 +1,31 @@
+@import './Timer/AudioRecorder.Panel.Timer.less';
+@import './Track/AudioRecorder.Panel.Track.less';
+@import './Track/Waves/AudioRecorder.Panel.Track.Waves.less';
+@import './Track/Pointer/AudioRecorder.Panel.Track.Pointer.less';
+@import './Track/Ticks/AudioRecorder.Panel.Track.Ticks.less';
+@import './Transcript/AudioRecorder.Panel.Transcript.less';
+@import './ViewTypes/AudioRecorder.Panel.ViewTypes.less';
+@import './Controls/AudioRecorder.Panel.Controls.less';
+@import './Controls/CollapseButton/AudioRecorder.Panel.Controls.CollapseButton.less';
+@import './Controls/StopButton/AudioRecorder.Panel.Controls.StopButton.less';
+@import './Controls/PlayButton/AudioRecorder.Panel.Controls.PlayButton.less';
+@import './Countdown/AudioRecorder.Panel.Countdown.less';
+
+.lyrixi-audiorecorder-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #1a1c1f;
+  padding-bottom: calc(20px + var(--lyrixi-safe-area-inset-bottom));
+  background-image: linear-gradient(
+      180deg,
+      rgba(1, 118, 251, 0.05) 0%,
+      rgba(1, 118, 251, 0) 35.956%
+    ),
+    linear-gradient(90deg, #fff 0%, #fff 100%);
+}

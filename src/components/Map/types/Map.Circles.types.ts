@@ -1,4 +1,8 @@
-import type { MapPoint, MapPointCheckHandler } from './Map.common.types'
+// 内库使用-start
+import type { MapPoint } from '../../../types/Map.types'
+// 内库使用-end
+
+import type { MapPointCheckHandler } from './Map.common.types'
 
 export interface MapCirclesRef {}
 

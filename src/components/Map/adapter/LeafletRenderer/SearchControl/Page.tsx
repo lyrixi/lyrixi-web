@@ -1,13 +1,15 @@
 import React, { useContext, useState } from 'react'
 import queryNearby from '../../../utils/queryNearby'
 import MapContainerContext from '../MapContainer/MapContainerContext'
-import type { MapPointType } from '../../../types'
+
 import type { MapSearchControlPageActiveListComponent } from './Map.SearchControl.Page.ActiveList.types'
 import type {
   MapSearchControlPageProps,
   MapSearchControlSearchQueryNearbyResult
 } from './Map.SearchControl.Page.types'
+
 // 内库使用-start
+import type { MapPointType } from '../../../../../types/Map.types'
 import LocaleUtil from './../../../../../utils/LocaleUtil'
 import Loading from './../../../../Loading'
 import SearchActive from './../../../../ToolBar/SearchActive'

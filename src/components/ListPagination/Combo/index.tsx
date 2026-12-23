@@ -72,6 +72,8 @@ const Combo = forwardRef<ListPaginationComboRef, ListPaginationComboProps>(
       checkboxPlacement,
       itemStyle,
       itemClassName,
+      titleStyle,
+      descriptionStyle,
       itemLayout,
       loadingModalStyle,
       loadingModalClassName,
@@ -195,6 +197,8 @@ const Combo = forwardRef<ListPaginationComboRef, ListPaginationComboProps>(
           maskClassName={maskClassName}
           itemStyle={itemStyle}
           itemClassName={itemClassName}
+          titleStyle={titleStyle}
+          descriptionStyle={descriptionStyle}
           itemLayout={itemLayout}
           checkboxVariant={checkboxVariant}
           checkboxPlacement={checkboxPlacement}

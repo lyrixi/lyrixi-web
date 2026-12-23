@@ -2,8 +2,11 @@ import pointsToMapPoints from '../../pointsToMapPoints'
 import MapProvider from '../../../components/Provider/MapProvider'
 import bmapWebServiceJsonp from './bmapWebServiceJsonp'
 
-import type { QueryNearbyParams, QueryNearbyResult, MapPoint } from '../../../types'
+import type { QueryNearbyParams, QueryNearbyResult } from '../../../types'
 import type { BmapPlaceSearchResponse } from './queryNearby.internal.types'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import LocaleUtil from '../../../../../utils/LocaleUtil'

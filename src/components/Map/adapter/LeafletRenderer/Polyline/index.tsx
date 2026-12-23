@@ -2,10 +2,13 @@ import React, { useContext, useRef, useEffect, forwardRef, useImperativeHandle }
 import type { L } from '../../../Map.leaflet.types'
 import filterPoints from './../../../utils/filterPoints'
 import addPolyline from './addPolyline'
-import type { MapPoint, MapPolylineProps, MapPolylineRef } from '../../../types'
+import type { MapPolylineProps, MapPolylineRef } from '../../../types'
 import type { LineStyleParams } from './addPolyline.types'
 import clearPolyline from './clearPolyline'
 import MapContainerContext from '../MapContainer/MapContainerContext'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import ValidatorUtil from './../../../../../utils/ValidatorUtil'

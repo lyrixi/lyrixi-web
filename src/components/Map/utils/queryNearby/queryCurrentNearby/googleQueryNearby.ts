@@ -1,7 +1,10 @@
 import pointsToMapPoints from '../../pointsToMapPoints'
 
-import type { MapPointType, QueryNearbyParams, QueryNearbyResult } from '../../../types'
+import type { QueryNearbyParams, QueryNearbyResult } from '../../../types'
 import type { GooglePlacesApi, GooglePlaceLatLngCallable } from './queryNearby.internal.types'
+// 内库使用-start
+import type { MapPointType } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import LocaleUtil from '../../../../../utils/LocaleUtil'

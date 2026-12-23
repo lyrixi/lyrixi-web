@@ -131,7 +131,7 @@ function CodeLoginPage({ onSwitchLoginType }: CodeLoginPageProps) {
               border: 0
             }}
           >
-            <Form.Field name="code" span={'auto'} validator={codeValidator()}>
+            <Form.Field name="code" validator={codeValidator()}>
               <Input.Number
                 style={{ paddingLeft: 12 }}
                 placeholder={locale('请输入验证码') as string}

@@ -6,7 +6,10 @@ export interface ProgressBarProps {
   // Value & Display Value
   id?: string
   percent?: number
+  // Status
+  animated?: boolean
   // Style
+  color?: string
   className?: string
   style?: ProgressBarStyle
 }

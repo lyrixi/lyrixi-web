@@ -1,6 +1,8 @@
 // GeoUtil 统一使用地图通用坐标点 MapPoint（{ longitude, latitude }）
-// 直接引用 Map.common.types，避免与 Map/types 入口互相依赖，也不在此重复导出 MapPoint
-import type { MapPoint } from '../../../components/Map/types/Map.common.types'
+// 直接引用 src/types/Map.types，避免与 Map/types 入口互相依赖，也不在此重复导出 MapPoint
+// 内库使用-start
+import type { MapPoint } from '../../../types/Map.types'
+// 内库使用-end
 
 // 线段，由起点和终点两个坐标点组成
 export type Line = [MapPoint, MapPoint]

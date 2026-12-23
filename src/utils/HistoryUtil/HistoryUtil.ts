@@ -2,8 +2,11 @@ import type { HistoryUtilBackHandler } from './types'
 
 const HistoryUtil = {
   urlParameter: undefined as string | undefined,
-  // 此方法将会自动调用
-  back: () => {
+  handlePopState: (event: PopStateEvent) => {
+    HistoryUtil.back(event.state as Record<string, unknown> | undefined)
+  },
+  // 此方法将会自动调用, params为传递给onBack的参数
+  back: (params?: Record<string, unknown>) => {
     // 如果未返回, 则调用返回
     setTimeout(() => {
       if (
@@ -15,11 +18,11 @@ const HistoryUtil = {
     }, 100)
 
     // Remove handler
-    window.removeEventListener('popstate', HistoryUtil.back, false)
+    window.removeEventListener('popstate', HistoryUtil.handlePopState, false)
 
     // Trigger onBack
     if (HistoryUtil.onBack) {
-      HistoryUtil.onBack()
+      HistoryUtil.onBack(params)
     }
   },
   onBack: null as HistoryUtilBackHandler,
@@ -51,8 +54,8 @@ const HistoryUtil = {
     }
 
     // Add handler
-    window.removeEventListener('popstate', HistoryUtil.back, false)
-    window.addEventListener('popstate', HistoryUtil.back, false)
+    window.removeEventListener('popstate', HistoryUtil.handlePopState, false)
+    window.addEventListener('popstate', HistoryUtil.handlePopState, false)
   }
 }
 

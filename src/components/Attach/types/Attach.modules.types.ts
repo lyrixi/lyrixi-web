@@ -5,11 +5,11 @@ import Button from '../Choose/Button'
 import Uploading from '../Uploading'
 
 // 内库使用-start
-import Media from '../../Media'
+import validateListStatus from '../../Media/utils/validateListStatus'
 // 内库使用-end
 
 export type AttachComponents = typeof Attach & {
-  validateListStatus: typeof Media.validateListStatus
+  validateListStatus: typeof validateListStatus
   supportTypes: typeof supportTypes
   List: typeof List
   Button: typeof Button

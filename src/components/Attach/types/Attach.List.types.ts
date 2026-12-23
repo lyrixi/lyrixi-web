@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 // 内库使用-start
-import type { FileItem } from '../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 // 内库使用-end
 
 export interface AttachListProps {

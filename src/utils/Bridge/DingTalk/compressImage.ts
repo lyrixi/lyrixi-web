@@ -1,7 +1,7 @@
 // https://open.dingtalk.com/document/isvapp/jsapi-compress-image
-// 压缩图片, file: {filePath: '', fileName: '', fileType: ''}
+// 压缩图片, file: { file: '', fileName: '', fileType: '' }
 function compressImage(file: {
-  filePath?: string
+  file?: string
   fileName?: string
   fileType?: string
   [key: string]: unknown
@@ -13,11 +13,11 @@ function compressImage(file: {
       return
     }
     run({
-      filePaths: [file.filePath],
+      filePaths: [file.file],
       compressLevel: 2,
       onSuccess: (res: { filePaths?: string[] }) => {
         const { filePaths } = res
-        file.filePath = filePaths?.[0] || file.filePath
+        file.file = filePaths?.[0] || file.file
         resolve(file)
       },
       onError: () => {

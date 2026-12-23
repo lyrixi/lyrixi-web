@@ -2,7 +2,7 @@ import React from 'react'
 
 import type { ComponentType, SVGProps } from 'react'
 
-import { Page, Card, MenuGrid, Icon, Badge, Icons, LocaleUtil, Toast } from 'lyrixi-web'
+import { Page, Card, MenuGrid, Icon, Badge, Icons, LocaleUtil } from 'lyrixi-web'
 
 type MenuGridDemoItem = {
   id: string

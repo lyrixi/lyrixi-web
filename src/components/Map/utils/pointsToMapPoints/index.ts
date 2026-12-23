@@ -1,5 +1,7 @@
-import type { MapPoint, MapType } from '../../types'
-
+import type { MapType } from '../../types'
+// 内库使用-start
+import type { MapPoint } from '../../../../types/Map.types'
+// 内库使用-end
 // 内库使用-start
 import GeoUtil from './../../../../utils/GeoUtil'
 // 内库使用-end

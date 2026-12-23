@@ -2,7 +2,8 @@ import type { CSSProperties, ReactNode, Dispatch, SetStateAction, SyntheticEvent
 
 // 内库使用-start
 import type { AttachProps } from './../../Attach'
-import type { BridgeChooseMediaParams, FileItem } from './../../../utils/Bridge'
+import type { BridgeChooseMediaParams } from './../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 // 内库使用-end
 
 export type MediaSourceType = 'album' | 'camera'

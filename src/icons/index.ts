@@ -4,6 +4,7 @@ import { ReactComponent as ArrowLeft } from './arrow-left.svg'
 import { ReactComponent as ArrowRight } from './arrow-right.svg'
 import { ReactComponent as ArrowUp } from './arrow-up.svg'
 import { ReactComponent as AvatarFill } from './avatar-fill.svg'
+import { ReactComponent as AudioMinimize } from './audio-minimize.svg'
 import { ReactComponent as Barcode } from './barcode.svg'
 import { ReactComponent as CircleCloseFill } from './circle-close-fill.svg'
 import { ReactComponent as CircleClose } from './circle-close.svg'
@@ -40,6 +41,9 @@ import { ReactComponent as ImageZoomin } from './image-zoomin.svg'
 import { ReactComponent as ImageZoomout } from './image-zoomout.svg'
 import { ReactComponent as KeyboardDelete } from './keyboard-delete.svg'
 import { ReactComponent as Location } from './location.svg'
+import { ReactComponent as MapLayerRoadmap } from './map-layer-roadmap.svg'
+import { ReactComponent as MapLayerSatellite } from './map-layer-satellite.svg'
+import { ReactComponent as MapZoomUpdate } from './map-zoom-update.svg'
 import { ReactComponent as Minus } from './minus.svg'
 import { ReactComponent as Navigation } from './navigation.svg'
 import { ReactComponent as Ok } from './ok.svg'
@@ -55,9 +59,11 @@ import { ReactComponent as StarFill } from './star-fill.svg'
 import { ReactComponent as ThreeDots } from './three-dots.svg'
 import { ReactComponent as TransferDrop } from './transfer-drop.svg'
 import { ReactComponent as Trash } from './trash.svg'
+import { ReactComponent as TriangleRight } from './triangle-right.svg'
 import { ReactComponent as TriangleUpFill } from './triangle-up-fill.svg'
 import { ReactComponent as Undo } from './undo.svg'
 import { ReactComponent as Update } from './update.svg'
+import { ReactComponent as Upload } from './upload.svg'
 import { ReactComponent as VideoFill } from './video-fill.svg'
 import { ReactComponent as Video } from './video.svg'
 
@@ -68,6 +74,7 @@ const Icons = {
   ArrowRight,
   ArrowUp,
   AvatarFill,
+  AudioMinimize,
   Barcode,
   CircleCloseFill,
   CircleClose,
@@ -104,6 +111,9 @@ const Icons = {
   ImageZoomout,
   KeyboardDelete,
   Location,
+  MapLayerRoadmap,
+  MapLayerSatellite,
+  MapZoomUpdate,
   Minus,
   Navigation,
   Ok,
@@ -119,9 +129,11 @@ const Icons = {
   ThreeDots,
   TransferDrop,
   Trash,
+  TriangleRight,
   TriangleUpFill,
   Undo,
   Update,
+  Upload,
   VideoFill,
   Video
 }

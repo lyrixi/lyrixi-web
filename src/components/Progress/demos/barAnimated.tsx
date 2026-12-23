@@ -14,14 +14,17 @@ const AnimatedBarDemo = () => {
         <Divider>Duration</Divider>
         <Card style={{ padding: '10px 12px' }}>
           <Progress.Bar
+            animated
             percent={percent}
             style={{ '--lyrixi-progress-animation-duration': '0.1s' }}
           />
           <Progress.Bar
+            animated
             percent={percent}
             style={{ '--lyrixi-progress-animation-duration': '1s', margin: '12px 0' }}
           />
           <Progress.Bar
+            animated
             percent={percent}
             style={{ '--lyrixi-progress-animation-duration': '2s' }}
           />
@@ -30,6 +33,7 @@ const AnimatedBarDemo = () => {
         <Divider>Timing</Divider>
         <Card style={{ padding: '10px 12px' }}>
           <Progress.Bar
+            animated
             percent={percent}
             style={{
               '--lyrixi-progress-animation-duration': '1s',
@@ -37,6 +41,7 @@ const AnimatedBarDemo = () => {
             }}
           />
           <Progress.Bar
+            animated
             percent={percent}
             style={{
               '--lyrixi-progress-animation-duration': '1s',
@@ -45,6 +50,7 @@ const AnimatedBarDemo = () => {
             }}
           />
           <Progress.Bar
+            animated
             percent={percent}
             style={{
               '--lyrixi-progress-animation-duration': '1s',

@@ -1,5 +1,7 @@
 import transformPoint from './transformPoint'
-import type { MapPoint } from '../../components/Map/types/Map.common.types'
+// 内库使用-start
+import type { MapPoint } from '../../types/Map.types'
+// 内库使用-end
 
 /**
  * 坐标转换（批量）

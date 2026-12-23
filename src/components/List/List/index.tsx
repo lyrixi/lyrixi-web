@@ -32,6 +32,8 @@ const List = forwardRef<ListRef, ListProps>(
       className,
       itemStyle,
       itemClassName,
+      titleStyle,
+      descriptionStyle,
       itemLayout,
       itemAlign,
       imageFit,
@@ -105,12 +107,14 @@ const List = forwardRef<ListRef, ListProps>(
           disabled={item.disabled}
           checkable={item.checkable ?? checkable}
           style={{ ...itemStyle, ...item.style }}
-          className={itemClassName}
+          className={DOMUtil.classNames(itemClassName, item.className)}
           layout={itemLayout}
           align={item.align ?? itemAlign}
           divider={divider}
           checkboxVariant={checkboxVariant}
           checkboxPlacement={checkboxPlacement}
+          leftRender={item.leftRender}
+          rightRender={item.rightRender}
           iconUrl={item.iconUrl}
           iconSvg={item.iconSvg}
           iconRender={item.iconRender}
@@ -123,7 +127,9 @@ const List = forwardRef<ListRef, ListProps>(
           avatarRender={item.avatarRender}
           avatarFit={item.avatarFit || avatarFit}
           title={item.title ?? item.name}
+          titleStyle={{ ...titleStyle, ...item.titleStyle }}
           description={item.description}
+          descriptionStyle={{ ...descriptionStyle, ...item.descriptionStyle }}
           note={item.note}
           content={item.content}
           actionRender={item.actionRender}

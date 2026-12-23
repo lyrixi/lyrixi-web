@@ -1,4 +1,4 @@
-export type HistoryUtilBackHandler = (() => void) | null | undefined
+export type HistoryUtilBackHandler = ((params?: Record<string, unknown>) => void) | null | undefined
 
 export interface HistoryUtilNavigateParams {
   onBack?: () => void

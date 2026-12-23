@@ -5,7 +5,8 @@ import type { AttachFileIconType } from './getAttachFileIconSvg'
 import type { AttachItemProps } from './Attach.Item.types'
 
 // 内库使用-start
-import type { FileItem } from '../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
+import AssetUtil from './../../../utils/AssetUtil'
 import DOMUtil from './../../../utils/DOMUtil'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import Clipboard from './../../../utils/Clipboard'
@@ -118,7 +119,7 @@ const Item = ({
       />
       {/* 文件名称 */}
       <div className="lyrixi-attach-item-main">
-        <div className="lyrixi-attach-item-title">{item.fileName || item.fileUrl}</div>
+        <div className="lyrixi-attach-item-title">{AssetUtil.getFileDisplayName(item)}</div>
         {/* 重新上传 */}
         {onReUpload && (
           <div

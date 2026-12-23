@@ -1,5 +1,3 @@
-// 与Attach.showLoading共用
-
 // 内库使用-start
 import Loading from './../../../Loading'
 // 内库使用-end
@@ -8,7 +6,14 @@ import Loading from './../../../Loading'
 import { Loading } from 'lyrixi-web'
 测试使用-end */
 
-// 显隐Loading
+const itemStatusClassNames = [
+  'lyrixi-choose',
+  'lyrixi-uploading',
+  'lyrixi-error',
+  'lyrixi-success'
+] as const
+
+// 显隐Loading, 与Attach.showLoading共用
 function showLoading(
   element: Element | null | undefined,
   { content, index }: { content?: string; index?: number } = {}
@@ -23,7 +28,9 @@ function showLoading(
   let itemElement =
     typeof index === 'number' ? element.querySelector(`[data-index="${index}"]`) : null
   if (itemElement) {
-    itemElement.classList.remove('lyrixi-error')
+    for (const className of itemStatusClassNames) {
+      itemElement.classList.remove(className)
+    }
     itemElement.classList.add('lyrixi-uploading')
   }
 

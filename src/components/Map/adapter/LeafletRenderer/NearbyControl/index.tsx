@@ -7,13 +7,11 @@ import Toggle from './Toggle'
 import Tabs from './Tabs'
 import Main from './Main'
 
-import type {
-  MapNearbyControlProps,
-  MapNearbyControlRef,
-  MapNearbyTabItem,
-  MapPointType
-} from '../../../types'
+import type { MapNearbyControlProps, MapNearbyControlRef, MapNearbyTabItem } from '../../../types'
 import type { CardRef } from '../../../../Card'
+// 内库使用-start
+import type { MapPointType } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import Card from '../../../../Card'

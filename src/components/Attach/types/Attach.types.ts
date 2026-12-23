@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode, SyntheticEvent } from 'react'
 
 // 内库使用-start
-import type { FileItem } from '../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import type { ModalProps } from '../../Modal'
 // 内库使用-end
 

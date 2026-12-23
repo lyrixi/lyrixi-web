@@ -2,7 +2,9 @@ import CacheKeyPrefix from './CacheKeyPrefix'
 import setLocationCache from './setLocationCache'
 
 import type { LocCacheData, LocationStorageCache } from './getCacheLocation.internal.types'
-import type { MapPointType } from '../../../types'
+// 内库使用-start
+import type { MapPointType } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import Storage from './../../../../../utils/Storage'

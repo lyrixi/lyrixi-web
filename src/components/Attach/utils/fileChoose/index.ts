@@ -5,7 +5,8 @@ import convertBytes from './../../utils/convertBytes'
 import type { FileChooseParams } from './Attach.utils.fileChoose.types'
 
 // 内库使用-start
-import type { FileItem } from '../../../../utils/Bridge'
+import type { FileItem } from '../../../../types/File.types'
+import AssetUtil from './../../../../utils/AssetUtil'
 import ValidatorUtil from './../../../../utils/ValidatorUtil'
 import LocaleUtil from './../../../../utils/LocaleUtil'
 import Toast from './../../../Toast'
@@ -70,14 +71,7 @@ async function fileChoose(params: FileChooseParams) {
   const fileName = fileData.name || file.value
   const fileURL = URL.createObjectURL(fileData)
   const fileSize = fileData.size
-  let fileType: string
-  if (fileData.type?.includes?.('image')) {
-    fileType = 'image'
-  } else if (fileData.type?.includes?.('video')) {
-    fileType = 'video'
-  } else {
-    fileType = 'file'
-  }
+  const fileType = AssetUtil.getFileType(fileData.type, fileName)
 
   if (maxSize && !validateMaxSize(fileSize, maxSize)) {
     Toast.open({
@@ -129,7 +123,7 @@ async function fileChoose(params: FileChooseParams) {
         fileName,
         fileSize,
         fileType,
-        filePath: fileData,
+        file: fileData,
         fileUrl: fileURL,
         status: 'choose'
       }

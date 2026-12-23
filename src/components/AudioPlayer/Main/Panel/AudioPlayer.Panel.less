@@ -1,0 +1,31 @@
+@import './Timer/AudioPlayer.Panel.Timer.less';
+@import './Track/AudioPlayer.Panel.Track.less';
+@import './Transcript/AudioPlayer.Panel.Transcript.less';
+@import './ViewTypes/AudioPlayer.Panel.ViewTypes.less';
+@import './Controls/AudioPlayer.Panel.Controls.less';
+@import './Controls/Progress/AudioPlayer.Panel.Controls.Progress.less';
+@import './Controls/PlayButton/AudioPlayer.Panel.Controls.PlayButton.less';
+@import './Controls/SkipButton/AudioPlayer.Panel.Controls.SkipButton.less';
+@import './Controls/RateButton/AudioPlayer.Panel.Controls.RateButton.less';
+@import './RenameModal/AudioPlayer.Panel.RenameModal.less';
+
+.lyrixi-audioplayer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #1a1c1f;
+  padding-bottom: calc(40px + var(--lyrixi-safe-area-inset-bottom));
+  background-image: linear-gradient(180deg, rgba(1, 118, 251, 5%) 0%, rgba(1, 118, 251, 0%) 35.956%),
+    linear-gradient(90deg, #fff 0%, #fff 100%);
+}
+
+// 子组件禁用时，不允许操作
+.lyrixi-audioplayer-panel .lyrixi-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

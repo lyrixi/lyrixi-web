@@ -1,6 +1,7 @@
 import CacheKeyPrefix from './CacheKeyPrefix'
-
-import type { MapPointType } from '../../../types'
+// 内库使用-start
+import type { MapPointType } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import Storage from './../../../../../utils/Storage'

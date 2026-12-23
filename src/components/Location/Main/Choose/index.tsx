@@ -2,10 +2,13 @@ import React, { forwardRef } from 'react'
 
 import type { LocationMainChooseProps } from './Location.Main.Choose.types'
 import type { LocationValue } from '../../types/Location.common.types'
+// 内库使用-start
+import type { MapPoint } from '../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import Map from './../../../Map'
-import type { MapContainerAPI, MapPoint } from './../../../Map'
+import type { MapContainerAPI } from './../../../Map'
 // 内库使用-end
 
 /* 测试使用-start

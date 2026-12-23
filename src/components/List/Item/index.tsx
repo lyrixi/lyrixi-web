@@ -29,8 +29,12 @@ const Item = ({
   layout,
   align,
   divider,
+  titleStyle,
+  descriptionStyle,
 
   // Elements
+  leftRender,
+  rightRender,
   iconUrl,
   iconSvg,
   iconRender,
@@ -52,7 +56,8 @@ const Item = ({
   checkboxPlacement,
 
   // Events
-  onChange
+  onChange,
+  ...props
 }: ListItemProps) => {
   function handleClick(
     e: MouseEvent<HTMLDivElement> | undefined,
@@ -246,6 +251,7 @@ const Item = ({
   function renderItem() {
     return (
       <div
+        {...props}
         id={id}
         style={style}
         className={DOMUtil.classNames(
@@ -263,6 +269,9 @@ const Item = ({
         {/* Left Checkbox */}
         {checkboxPlacement !== 'right' && renderCheckbox()}
 
+        {/* Left */}
+        {leftRender && leftRender?.({ ...(_raw || {}), checked })}
+
         {/* Main */}
         <div className="lyrixi-list-item-main">
           {/* Meta */}
@@ -279,9 +288,13 @@ const Item = ({
             {renderAvatar()}
 
             <div className="lyrixi-list-item-meta-content">
-              <div className="lyrixi-list-item-meta-title">{title}</div>
+              <div className="lyrixi-list-item-meta-title" style={titleStyle}>
+                {title}
+              </div>
               {description && (
-                <div className="lyrixi-list-item-meta-description">{description}</div>
+                <div className="lyrixi-list-item-meta-description" style={descriptionStyle}>
+                  {description}
+                </div>
               )}
             </div>
 
@@ -294,6 +307,9 @@ const Item = ({
           {/* Action */}
           {actionRender && <div className="lyrixi-list-item-action">{renderAction()}</div>}
         </div>
+
+        {/* Right */}
+        {rightRender && rightRender?.({ ...(_raw || {}), checked })}
 
         {/* Right Checkbox */}
         {checkboxPlacement === 'right' && renderCheckbox()}

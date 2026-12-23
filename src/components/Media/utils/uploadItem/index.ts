@@ -3,7 +3,7 @@
 // 内库使用-start
 import LocaleUtil from './../../../../utils/LocaleUtil'
 import Toast from './../../../Toast'
-import type { FileItem } from './../../../../utils/Bridge'
+import type { FileItem } from '../../../../types/File.types'
 // 内库使用-end
 
 /* 测试使用-start

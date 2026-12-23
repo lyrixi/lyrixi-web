@@ -342,7 +342,7 @@ Bridge.scanCode({
 - `sourceType` (`Array<String>`, 可选) - 图片来源，`['camera', 'album']`，默认为 `['camera', 'album']`
 - `mediaType` (`Array<String>`, 可选) - 媒体类型，`['image', 'video', 'mix']`，默认为 `['image']`
 - `maxDuration` (Number, 可选) - 视频最大时长，单位秒，默认为 10
-- `onSuccess` (Function) - 成功回调，返回 `{ status: 'success', code?, message?, data: { localFiles: Array<{ fileUrl, filePath, fileType, fileThumbnail? }> } }`
+- `onSuccess` (Function) - 成功回调，返回 `{ status: 'success', code?, message?, data: { localFiles: Array<{ fileUrl, file, fileType, fileThumbnail? }> } }`
 - `onError` (Function, 可选) - 失败回调
 - `onCancel` (Function, 可选) - 取消回调
 
@@ -369,7 +369,7 @@ Bridge.chooseMedia({
 
 **参数：**
 
-- `localFile` (Object, 必填) - 需要上传的本地文件对象，常见字段 `{ filePath: String | File | Blob, fileType: String }`（各端字段略有差异，允许扩展）
+- `localFile` (Object, 必填) - 需要上传的本地文件对象，常见字段 `{ file: String | File | Blob, fileType: String }`（各端字段略有差异，允许扩展）
 - `getUploadUrl` (Function, 必填) - 获取上传地址，`function({ platform: String }) => String | { saveMediaUrl: String, getMediaUrl: String } | Promise<...>`
 - `formatHeaders` (Function, 可选) - 格式化请求头，`function(headers, { platform: String }) => Object`
 - `formatPayload` (Function, 可选) - 格式化表单数据，`function(payload, { platform: String }) => Object`
@@ -383,7 +383,7 @@ Bridge.chooseMedia({
 ```javascript
 Bridge.uploadFile({
   localFile: {
-    filePath: '/path/to/file',
+    file: '/path/to/file',
     fileType: 'image'
   },
   getUploadUrl: ({ platform }) => {

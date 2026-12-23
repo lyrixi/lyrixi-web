@@ -20,7 +20,10 @@ export default function List({
   checkable,
   itemStyle,
   itemClassName,
+  titleStyle,
+  descriptionStyle,
   itemLayout,
+  itemAlign,
   checkboxVariant,
   checkboxPlacement,
   itemRender,
@@ -36,7 +39,10 @@ export default function List({
       checkable={checkable}
       itemStyle={itemStyle}
       itemClassName={itemClassName}
+      titleStyle={titleStyle}
+      descriptionStyle={descriptionStyle}
       itemLayout={itemLayout}
+      itemAlign={itemAlign}
       checkboxVariant={checkboxVariant}
       checkboxPlacement={checkboxPlacement}
       itemRender={itemRender}

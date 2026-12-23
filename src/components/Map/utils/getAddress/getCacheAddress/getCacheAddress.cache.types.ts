@@ -1,4 +1,6 @@
-import type { MapPointType } from '../../../types'
+// 内库使用-start
+import type { MapPointType } from '../../../../../types/Map.types'
+// 内库使用-end
 
 export interface GetCacheAddressParams {
   extendCacheDuration?: boolean

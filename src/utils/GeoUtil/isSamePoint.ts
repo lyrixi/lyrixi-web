@@ -1,7 +1,9 @@
 import isPoint from './isPoint'
 import transformPoint from './transformPoint'
 import getDistance from './getDistance'
-import type { MapPoint } from '../../components/Map/types/Map.common.types'
+// 内库使用-start
+import type { MapPoint } from '../../types/Map.types'
+// 内库使用-end
 
 function toWgs84(point: MapPoint, type?: string): MapPoint | null {
   if (!isPoint(point)) {

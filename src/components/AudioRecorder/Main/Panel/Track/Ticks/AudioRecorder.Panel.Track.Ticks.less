@@ -1,0 +1,35 @@
+.lyrixi-audiorecorder-panel-ticks {
+  position: relative;
+  width: 100%;
+  height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.lyrixi-audiorecorder-panel-tick {
+  font-size: 12px;
+  line-height: 18px;
+  height: 18px;
+  color: #a8a8a8;
+  display: inline-block;
+  width: 60px;
+  text-align: center;
+}
+
+.lyrixi-audiorecorder-panel-ticks-trash {
+  display: inline-block;
+  height: 18px;
+  width: 0px;
+}
+
+.lyrixi-audiorecorder-panel-ticks-inner {
+  // 用于刻度移动
+  --lyrixi-tick-shift-left: 0;
+  white-space: nowrap;
+  transition: transform 1s linear;
+  transform: translateX(calc(50% - 30px - var(--lyrixi-tick-shift-left, 0) * 60px));
+}
+
+.lyrixi-audiorecorder-panel-tick.lyrixi-active {
+  color: #1a1c1f;
+}

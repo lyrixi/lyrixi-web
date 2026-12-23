@@ -1,7 +1,9 @@
 import pointsToMapPoints from '../../pointsToMapPoints'
 
-import type { GetAddressResult, MapPoint } from '../../../types'
-
+import type { GetAddressResult } from '../../../types'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 // 内库使用-start
 import LocaleUtil from '../../../../../utils/LocaleUtil'
 import GeoUtil from '../../../../../utils/GeoUtil'

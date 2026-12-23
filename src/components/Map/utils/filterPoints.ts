@@ -1,7 +1,8 @@
-import type { MapPoint } from '../types'
-
 // 内库使用-start
 import GeoUtil from './../../../utils/GeoUtil'
+// 内库使用-start
+import type { MapPoint } from '../../../types/Map.types'
+// 内库使用-end
 // 内库使用-end
 
 // 过滤不合法的坐标点

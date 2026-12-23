@@ -8,7 +8,7 @@ import DateUtil from '../../../utils/DateUtil'
 import { DateUtil } from 'lyrixi-web'
 测试使用-end */
 
-// 当前日期是否选中, 空:未选中 数组:[selected:选中 selected-start:开始 selected-end:结束]
+// 当前日期是否选中, 空:未选中 数组:[lyrixi-active:选中 lyrixi-active-start:开始 lyrixi-active-end:结束]
 function isSelectedDate(
   date: Date,
   selected: CalendarValue,
@@ -22,13 +22,13 @@ function isSelectedDate(
       const vs = DateUtil.compare(date, start, 'date') ?? 0
       const ve = DateUtil.compare(date, end, 'date') ?? 0
       if (vs >= 0 && ve <= 0) {
-        isSelected.push('lyrixi-selected')
+        isSelected.push('lyrixi-active')
       }
       if (vs === 0) {
-        isSelected.push('lyrixi-selected-start')
+        isSelected.push('lyrixi-active-start')
       }
       if (ve === 0) {
-        isSelected.push('lyrixi-selected-end')
+        isSelected.push('lyrixi-active-end')
       }
       if (isSelected.length) {
         return isSelected
@@ -41,7 +41,7 @@ function isSelectedDate(
         (selectedDate) => selectedDate && DateUtil.compare(date, selectedDate, 'date') === 0
       )
     ) {
-      return ['lyrixi-selected']
+      return ['lyrixi-active']
     }
     return null
   }
@@ -51,7 +51,7 @@ function isSelectedDate(
   }
 
   if (DateUtil.compare(date, selected, 'date') === 0) {
-    return ['lyrixi-selected']
+    return ['lyrixi-active']
   }
 
   return null

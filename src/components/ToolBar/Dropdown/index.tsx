@@ -13,14 +13,14 @@ import type { ToolBarComboRef } from './../types/ToolBar.common.types'
 import type { ToolBarDropdownProps, ToolBarDropdownRef } from './../types'
 
 // 内库使用-start
-import IdUtil from './../../../utils/IdUtil'
+import MathUtil from './../../../utils/MathUtil'
 import DOMUtil from './../../../utils/DOMUtil'
 import DropdownModal from './../../Modal/DropdownModal'
 import Icons from '../../../icons'
 // 内库使用-end
 
 /* 测试使用-start
-import { IdUtil, DOMUtil, Modal } from 'lyrixi-web'
+import { MathUtil, DOMUtil, Modal } from 'lyrixi-web'
 const DropdownModal = Modal.DropdownModal
 测试使用-end */
 
@@ -72,7 +72,7 @@ const Dropdown = forwardRef<ToolBarDropdownRef, ToolBarDropdownProps>(
     const comboRef = useRef<ToolBarComboRef | null>(null)
 
     // 唯一id，用于关闭时排除其他dropdown
-    const idRef = useRef<string>(IdUtil.randomUUID())
+    const idRef = useRef<string>(MathUtil.randomUUID())
 
     // 注册当前实例到全局集合
     useEffect(() => {

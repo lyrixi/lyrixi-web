@@ -1,10 +1,13 @@
 import type { L } from '../../../Map.leaflet.types'
 import pointsToMapPoints from './../../../utils/pointsToMapPoints'
-import type { MapPoint } from '../../../types'
+
 import type { AddMarkersIconParams, AddMarkersLayersParams } from './addMarkers.types'
 import createMarkerDivIcon from './createMarkerDivIcon'
 import markerClickLeaflet from './markerClickLeaflet'
 import markerClickCanvas from './markerClickCanvas'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import GeoUtil from './../../../../../utils/GeoUtil'

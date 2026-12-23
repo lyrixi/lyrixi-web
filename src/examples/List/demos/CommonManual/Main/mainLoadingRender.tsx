@@ -8,7 +8,7 @@ const LoadingView = Loading as unknown as FC<Record<string, unknown>>
 const mainLoadingRender = ({ action }: { action?: string }) => {
   // 初始化和重试显示骨架
   if (action === 'load' || action === 'retry') {
-    return <Skeleton.List listLength={1} divider="line" animated={false} />
+    return <Skeleton.List listLength={1} dividerType="line" animated={false} />
   }
   // 重新加载显示转圈
   if (action === 'reload') {

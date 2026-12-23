@@ -34,7 +34,10 @@ const VirtualList = forwardRef<ListRef, ListAsyncProps>(
       // Style
       itemStyle,
       itemClassName,
+      titleStyle,
+      descriptionStyle,
       itemLayout,
+      itemAlign,
       checkboxVariant,
       checkboxPlacement,
       // Elements
@@ -78,7 +81,10 @@ const VirtualList = forwardRef<ListRef, ListAsyncProps>(
         }}
         itemStyle={itemStyle}
         itemClassName={itemClassName}
+        titleStyle={titleStyle}
+        descriptionStyle={descriptionStyle}
         itemLayout={itemLayout}
+        itemAlign={itemAlign}
         checkboxVariant={checkboxVariant}
         checkboxPlacement={checkboxPlacement}
         // Elements

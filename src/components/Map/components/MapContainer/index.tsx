@@ -2,8 +2,10 @@ import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 
 import LeafletMapContainer from './../../adapter/LeafletRenderer/MapContainer'
 
-import type { MapContainerAPI, MapContainerProps, MapPoint, MapLayerType } from '../../types'
-
+import type { MapContainerAPI, MapContainerProps, MapLayerType } from '../../types'
+// 内库使用-start
+import type { MapPoint } from '../../../../types/Map.types'
+// 内库使用-end
 // 地图容器: 仅定义标准化 API, 功能实现透传到 adapter/LeafletRenderer/MapContainer
 const MapContainer = forwardRef<MapContainerAPI | null, MapContainerProps>(
   (

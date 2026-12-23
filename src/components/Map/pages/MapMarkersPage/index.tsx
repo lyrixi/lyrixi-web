@@ -6,7 +6,6 @@ import Markers from './../../components/Markers'
 import Circles from './../../components/Circles'
 import Polyline from './../../components/Polyline'
 import type {
-  MapPoint,
   MapCirclesRef,
   MapContainerAPI,
   MapMarkersPageRef,
@@ -15,7 +14,9 @@ import type {
   MapPolylineRef,
   MapZoomControlRef
 } from '../../types'
-
+// 内库使用-start
+import type { MapPoint } from '../../../../types/Map.types'
+// 内库使用-end
 // 地图标注
 const MapMarkersPage = forwardRef<MapMarkersPageRef, MapMarkersPageProps>(
   (

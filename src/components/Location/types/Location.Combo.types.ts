@@ -1,7 +1,10 @@
 import type { CSSProperties } from 'react'
 
-import type { GetAddressFn, GetLocationFn, MapPointType } from '../../Map'
+import type { GetAddressFn, GetLocationFn } from '../../Map'
 import type { LocationValue } from './Location.common.types'
+// 内库使用-start
+import type { MapPointType } from '../../../types/Map.types'
+// 内库使用-end
 
 export interface LocationComboProps {
   // Value & Display Value

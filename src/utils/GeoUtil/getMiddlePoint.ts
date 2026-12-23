@@ -1,4 +1,6 @@
-import type { MapPoint } from '../../components/Map/types/Map.common.types'
+// 内库使用-start
+import type { MapPoint } from '../../types/Map.types'
+// 内库使用-end
 
 /**
  * 获取两个坐标间的中心点

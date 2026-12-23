@@ -1,5 +1,7 @@
-import type { GetLocationResult, MapPointType } from '../../../types'
-
+import type { GetLocationResult } from '../../../types'
+// 内库使用-start
+import type { MapPointType } from '../../../../../types/Map.types'
+// 内库使用-end
 export interface GetCacheLocationParams {
   timeout?: number
   extendCacheDuration?: boolean

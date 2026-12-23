@@ -1,0 +1,64 @@
+@import './Image/Image.less';
+
+.lyrixi-imageannotation {
+  --lyrixi-imageannotation-stroke: #089927;
+}
+
+// 可编辑时由组件接管触摸/指针手势，避免页面滚动、缩放手势抢占
+.lyrixi-imageannotation.lyrixi-imageannotation-editable .lyrixi-imageannotation-wrapper {
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+// 与图片相同大小，覆盖在图片上
+.lyrixi-imageannotation-svg {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.lyrixi-imageannotation-svg.lyrixi-imageannotation-svg-editable {
+  touch-action: none;
+  pointer-events: auto;
+}
+
+// 未闭合绘制：折线，无填充，不响应点击（仅通过顶点 bullet 交互）
+.lyrixi-imageannotation-svg-polyline {
+  fill: none;
+  stroke: var(--lyrixi-imageannotation-stroke);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+// 绘制矩形/多边形
+.lyrixi-imageannotation-svg-polygon {
+  fill: transparent;
+  stroke: var(--lyrixi-imageannotation-stroke);
+  stroke-width: 2;
+
+  &.lyrixi-editing {
+    fill: rgba(255, 255, 255, 0.5);
+    stroke-width: 3;
+    stroke-dasharray: 5, 5;
+    cursor: pointer;
+  }
+}
+
+// 多边形Bullets可拖动点
+.lyrixi-imageannotation-svg-bullet {
+  display: block;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+  fill: rgba(255, 255, 255, 0.7);
+  stroke: #666;
+  stroke-width: 1;
+  stroke-dasharray: 1, 1;
+}
+
+// 起始点 bullet
+.lyrixi-imageannotation-svg-bullet-start {
+  fill: var(--lyrixi-color-primary);
+  // stroke-dasharray: none;
+}

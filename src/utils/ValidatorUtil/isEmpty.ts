@@ -7,6 +7,10 @@ function isEmpty(value: unknown): boolean {
   if (value instanceof Date) {
     return isNaN(value.getTime())
   }
+  // File / Blob 无自有可枚举 key，lodash 会误判为空；以 size 为准
+  if (typeof Blob !== 'undefined' && value instanceof Blob) {
+    return value.size === 0
+  }
   return _isEmpty(value)
 }
 

@@ -3,8 +3,10 @@ import googleQueryNearby from './googleQueryNearby'
 import pointsToWgs84 from '../../pointsToWgs84'
 import getMapType from '../../getMapType'
 
-import type { MapPoint, QueryNearbyParams, QueryNearbyResult } from '../../../types'
-
+import type { QueryNearbyParams, QueryNearbyResult } from '../../../types'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 // 内库使用-start
 import LocaleUtil from '../../../../../utils/LocaleUtil'
 // 内库使用-end

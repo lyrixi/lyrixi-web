@@ -2,9 +2,9 @@ import React, { forwardRef, useRef, useImperativeHandle, useMemo } from 'react'
 
 import type { AttachUploaderBrowserProps } from './AttachUploader.Browser.types'
 import type { AttachRef } from './../../Attach'
-import type { FileItem } from '../../../utils/Bridge'
 
 // 内库使用-start
+import type { FileItem } from '../../../types/File.types'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import Toast from './../../Toast'
 import Attach from './../../Attach'
@@ -107,8 +107,8 @@ const Browser = forwardRef<AttachRef, AttachUploaderBrowserProps>(
     }
 
     async function handleFileOrNative(fileItems: FileItem[]): Promise<unknown> {
-      const arg = fileItems[0]
-      if (!arg) return
+      const sourceFile = fileItems[0]
+      if (!sourceFile) return
       if (typeof onBeforeChoose === 'function') {
         const isOk = await onBeforeChoose()
         if (isOk === false) {
@@ -118,10 +118,17 @@ const Browser = forwardRef<AttachRef, AttachUploaderBrowserProps>(
       return [
         {
           status: 'choose',
-          localFile: { ...arg },
-          fileSize: arg.fileSize,
-          fileUrl: arg.fileUrl,
-          fileName: arg.fileName
+          localFile: {
+            file: sourceFile.file,
+            fileSize: sourceFile.fileSize,
+            fileUrl: sourceFile.fileUrl,
+            fileName: sourceFile.fileName,
+            fileType: sourceFile.fileType
+          },
+          fileSize: sourceFile.fileSize,
+          fileUrl: sourceFile.fileUrl,
+          fileName: sourceFile.fileName,
+          filePath: sourceFile.file
         } as unknown as FileItem
       ]
     }

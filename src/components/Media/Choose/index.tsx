@@ -4,7 +4,7 @@ import Uploading from './../Uploading'
 import type { MediaChooseProps } from './Media.Choose.types'
 
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import DOMUtil from './../../../utils/DOMUtil'
 import Icon from '../../Icon'
 import Icons from '../../../icons'

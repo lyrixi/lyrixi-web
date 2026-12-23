@@ -1,7 +1,9 @@
 import uploadItem from './../uploadItem'
 
+import type { FileItem } from '../../../../types/File.types'
+
 // 内库使用-start
-import type { BridgeUploadFileParams, FileItem } from './../../../../utils/Bridge'
+import type { BridgeUploadFileParams } from './../../../../utils/Bridge'
 import ValidatorUtil from './../../../../utils/ValidatorUtil'
 import Toast from './../../../Toast'
 import Device from './../../../../utils/Device'

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 // 内库使用-start
 import type { BridgeUploadFileParams } from '../../../utils/Bridge'
 import type { AttachProps } from './../../Attach'
-import type { FileItem } from './../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import type { ModalProps } from '../../Modal'
 // 内库使用-end
 

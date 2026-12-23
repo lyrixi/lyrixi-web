@@ -1,0 +1,55 @@
+.lyrixi-audiorecorder-panel-waves {
+  display: flex;
+  position: relative;
+  height: 180px;
+}
+.lyrixi-audiorecorder-panel-waves-left,
+.lyrixi-audiorecorder-panel-waves-right {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  white-space: nowrap;
+}
+.lyrixi-audiorecorder-panel-wave {
+  flex: none;
+  width: 2px;
+  border-radius: 2px;
+  background-color: #a8a8a8;
+  height: 4px;
+}
+.lyrixi-audiorecorder-panel-waves-right .lyrixi-audiorecorder-panel-wave {
+  margin-right: 4px;
+}
+.lyrixi-audiorecorder-panel-waves-left {
+  justify-content: flex-end;
+
+  // 渐变波形, 由近及远
+  --audiorecorder-wave-color-active: #ffc3a3;
+  --audiorecorder-wave-color-near: #e3b8ee;
+  --audiorecorder-wave-color-middle: #a2b4ff;
+  --audiorecorder-wave-color-distant: #7cc4f9;
+  --audiorecorder-wave-color-inactive: #d1d1d1;
+
+  .lyrixi-audiorecorder-panel-wave {
+    background-color: var(--audiorecorder-wave-color-distant);
+  }
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(1) {
+    background-color: var(--audiorecorder-wave-color-active);
+  }
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(2),
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(3),
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(4) {
+    background-color: var(--audiorecorder-wave-color-near);
+  }
+
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(5),
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(6),
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(7),
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(8),
+  .lyrixi-audiorecorder-panel-wave:nth-last-child(9) {
+    background-color: var(--audiorecorder-wave-color-middle);
+  }
+}
+.lyrixi-audiorecorder-panel-waves-left .lyrixi-audiorecorder-panel-wave {
+  margin-left: 4px;
+}

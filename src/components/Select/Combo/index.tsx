@@ -5,13 +5,12 @@ import type { SelectComboProps, SelectComboRef, SelectItem, SelectModalRef } fro
 
 // 内库使用-start
 import Input from './../../Input'
-import DOMUtil from './../../../utils/DOMUtil'
 import type { InputSelectRef, InputSelectProps } from './../../Input'
 import type { ListProps } from './../../List'
 // 内库使用-end
 
 /* 测试使用-start
-import { Input, DOMUtil } from 'lyrixi-web'
+import { Input } from 'lyrixi-web'
 测试使用-end */
 
 const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
@@ -53,6 +52,9 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
       // Combo
       // Combo: Value & Display Value
       checkable,
+      // Modal
+      // Modal: Status
+      safeArea,
       // Modal: Style
       modalStyle,
       modalClassName,
@@ -89,9 +91,6 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
     const comboRef = useRef<InputSelectRef | null>(null)
     const modalRef = useRef<SelectModalRef | null>(null)
 
-    const resolvedMode = mode ?? (multiple ? 'tags' : undefined)
-    const resolvedAutoSize = autoSize ?? (multiple ? true : undefined)
-
     useImperativeHandle(ref, () => {
       return {
         ...(comboRef.current ?? {}),
@@ -102,7 +101,6 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
     })
 
     async function handleOpen() {
-      if (disabled || readOnly) return
       if (typeof onBeforeOpen === 'function') {
         const goOn = await onBeforeOpen()
         if (goOn === false) return
@@ -114,11 +112,9 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
       setOpen(false)
     }
 
-    function handleModalChange(newValue: SelectItem | SelectItem[] | null) {
+    function handleChange(newValue: SelectItem | SelectItem[] | null) {
       onChange?.(newValue, undefined)
-      if (!multiple) {
-        setOpen(false)
-      }
+      setOpen(false)
     }
 
     const handleInputChange: InputSelectProps['onChange'] = (value, options) => {
@@ -136,18 +132,14 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
           value={value}
           placeholder={placeholder}
           formatter={formatter}
-          autoSize={resolvedAutoSize}
+          autoSize={autoSize}
           separator={separator}
-          mode={resolvedMode}
+          mode={mode}
           readOnly={readOnly}
           disabled={disabled}
           allowClear={allowClear}
           style={style}
-          className={DOMUtil.classNames(
-            'lyrixi-select-combo',
-            open ? 'lyrixi-select-combo-open' : '',
-            className
-          )}
+          className={className}
           leftIconRender={leftIconRender}
           leftIconSvg={leftIconSvg}
           rightIconRender={rightIconRender}
@@ -163,8 +155,9 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
           formatViewItem={formatViewItem}
           open={open}
           maskClosable={maskClosable}
+          safeArea={safeArea}
           multiple={multiple}
-          checkable={checkable ?? false}
+          checkable={checkable}
           modalStyle={modalStyle}
           modalClassName={modalClassName}
           maskStyle={maskStyle}
@@ -175,14 +168,13 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
           checkboxVariant={checkboxVariant}
           checkboxPlacement={checkboxPlacement}
           portal={portal}
-          referenceElement={() => comboRef.current?.element ?? null}
           title={title}
           cancel={cancel}
           cancelVisible={cancelVisible}
           headerRender={headerRender}
           itemRender={itemRender}
           onOk={onOk}
-          onChange={handleModalChange}
+          onChange={handleChange}
           onClose={handleClose}
         />
       </>

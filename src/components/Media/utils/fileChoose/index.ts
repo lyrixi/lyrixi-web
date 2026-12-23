@@ -4,9 +4,10 @@ import compressImage from './compressImage'
 import type { MediaFileChooseParams } from './Media.utils.fileChoose.types'
 
 // 内库使用-start
-import type { FileItem } from './../../../../utils/Bridge'
+import type { FileItem } from '../../../../types/File.types'
 import ValidatorUtil from './../../../../utils/ValidatorUtil'
 import LocaleUtil from './../../../../utils/LocaleUtil'
+import AssetUtil from './../../../../utils/AssetUtil'
 import Toast from './../../../Toast'
 // 内库使用-end
 
@@ -63,14 +64,8 @@ async function fileChoose(params: MediaFileChooseParams) {
   }
 
   let fileData = file.files[0]
-  let fileType: string = fileData.type
-  if (fileType?.includes?.('image')) {
-    fileType = 'image'
-  } else if (fileType?.includes?.('video')) {
-    fileType = 'video'
-  } else {
-    fileType = 'file'
-  }
+  const fileName = fileData.name || file.value
+  const fileType = AssetUtil.getFileType(fileData.type, fileName)
 
   if (fileType !== 'video' && (sizeType || []).includes('compressed')) {
     try {
@@ -88,12 +83,12 @@ async function fileChoose(params: MediaFileChooseParams) {
     const fileURL = URL.createObjectURL(fileData)
     const r = await onFileChange([
       {
-        fileName: fileData?.name || file.value,
+        fileName,
         fileSize: fileData?.size,
         fileType: fileType,
         fileUrl: fileURL,
         fileThumbnail: fileURL,
-        filePath: fileData,
+        file: fileData,
         status: 'choose'
       }
     ])

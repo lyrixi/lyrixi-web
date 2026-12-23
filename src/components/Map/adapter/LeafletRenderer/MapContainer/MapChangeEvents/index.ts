@@ -1,15 +1,12 @@
 import type { L } from '../../../../Map.leaflet.types'
 
-import type {
-  MapPoint,
-  MapChangeAction,
-  MapChangeActionType,
-  MapChangeEvent
-} from '../../../../types'
-
+import type { MapChangeAction, MapChangeActionType, MapChangeEvent } from '../../../../types'
 import getCenter from '../getCenter'
 
 import type { MapChangeEventsHandlers } from './MapChangeEvents.types'
+// 内库使用-start
+import type { MapPoint } from '../../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import GeoUtil from './../../../../../../utils/GeoUtil'

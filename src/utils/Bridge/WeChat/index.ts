@@ -16,6 +16,7 @@ import type {
   BridgeWechatUploadImageSuccessResponse
 } from './Bridge.WeChat.types'
 import type { ErrorResult, SuccessResult } from '../../../types'
+
 import type {
   BridgeChooseMediaParams,
   // BridgeChooseMediaResultData,
@@ -32,11 +33,11 @@ import type {
   BridgePreviewMediaSource,
   BridgeScanCodeParams,
   BridgeShareParams,
-  BridgeUploadFileParams,
-  BridgeUploadLocalFile
+  BridgeUploadFileParams
 } from '../types'
 
 // 内库使用-start
+import type { LocalFile } from '../../../types/File.types'
 import LocaleUtil from './../../LocaleUtil'
 import Clipboard from './../../Clipboard'
 import Device from './../../Device'
@@ -337,7 +338,7 @@ let Bridge = {
         let localFile = {
           fileThumbnail: preview,
           fileUrl: localId,
-          filePath: localId,
+          file: localId,
           fileType: 'image'
         }
         localFiles.push(localFile)
@@ -378,12 +379,12 @@ let Bridge = {
     //       localFiles: [
     //         {
     //           fileUrl: '111',
-    //           filePath: '111',
+    //           file: '111',
     //           fileType: 'image'
     //         },
     //         {
     //           fileUrl: '222',
-    //           filePath: '222',
+    //           file: '222',
     //           fileType: 'image'
     //         }
     //       ]
@@ -401,7 +402,7 @@ let Bridge = {
       onSuccess,
       onError
     } = params || {}
-    const localFile = rawLocalFile as BridgeUploadLocalFile | undefined
+    const localFile = rawLocalFile as LocalFile | undefined
     if (Device.device === 'pc') {
       let message = `WeChat ${LocaleUtil.locale(
         'uploadImage仅可在移动端微信或APP中使用',
@@ -424,20 +425,20 @@ let Bridge = {
     }
 
     console.log('调用微信uploadImage:', {
-      localId: localFile?.filePath
+      localId: localFile?.file
     })
 
     const wx = (window.top ?? window).wx
     if (!wx?.uploadImage) return
     wx.uploadImage({
-      localId: localFile?.filePath,
+      localId: localFile?.file as string | undefined,
       isShowProgressTips: 0,
       success: async function (res: BridgeWechatUploadImageSuccessResponse) {
         let serverId = res.serverId
         if (!localFile) return
         let payload: Record<string, unknown> = {
           serverId: serverId,
-          filePath: localFile.filePath,
+          filePath: localFile.file,
           fileType: localFile.fileType
         }
         if (typeof formatPayload === 'function') {
@@ -492,13 +493,13 @@ let Bridge = {
       return
     }
     type WeChatPreviewSource = BridgePreviewMediaSource & {
-      localFile?: { tempFileUrl?: string }
+      localFile?: { fileUrl?: string }
       fileName?: string
       fileSize?: number
       filePath?: string
     }
     const srcList = (sources || []) as WeChatPreviewSource[]
-    let urls = srcList.map((item) => item?.localFile?.tempFileUrl || item?.fileUrl)
+    let urls = srcList.map((item) => item?.localFile?.fileUrl || item?.fileUrl)
     let current = index !== undefined ? srcList[index] : undefined
 
     // 预览视频

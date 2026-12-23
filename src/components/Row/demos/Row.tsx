@@ -1,5 +1,5 @@
 import React from 'react'
-import { Page, Card, Row } from 'lyrixi-web'
+import { Page, Row, Card } from 'lyrixi-web'
 
 export default function RowDemo() {
   return (
@@ -14,6 +14,9 @@ export default function RowDemo() {
                 className="lyrixi-color-white"
                 style={{
                   backgroundColor: 'var(--lyrixi-color-primary)'
+                  // padding: 'var(--lyrixi-space-m)',
+                  // border: '1px solid white',
+                  // boxSizing: 'border-box'
                 }}
               >
                 Name:
@@ -23,6 +26,9 @@ export default function RowDemo() {
                 className="lyrixi-color-white"
                 style={{
                   backgroundColor: 'var(--lyrixi-color-primary)'
+                  // padding: 'var(--lyrixi-space-m)',
+                  // border: '1px solid white',
+                  // boxSizing: 'border-box'
                 }}
               >
                 Morpheus
@@ -32,6 +38,9 @@ export default function RowDemo() {
                 className="lyrixi-color-white"
                 style={{
                   backgroundColor: 'var(--lyrixi-color-primary)'
+                  // padding: 'var(--lyrixi-space-m)',
+                  // border: '1px solid white',
+                  // boxSizing: 'border-box'
                 }}
               >
                 Age:
@@ -41,6 +50,9 @@ export default function RowDemo() {
                 className="lyrixi-color-white"
                 style={{
                   backgroundColor: 'var(--lyrixi-color-primary)'
+                  // padding: 'var(--lyrixi-space-m)',
+                  // border: '1px solid white',
+                  // boxSizing: 'border-box'
                 }}
               >
                 Twenty-eight

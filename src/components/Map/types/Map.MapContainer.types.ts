@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-import type { MapPoint, MapPointType } from './Map.common.types'
+// 内库使用-start
+import type { MapPoint, MapPointType } from '../../../types/Map.types'
+// 内库使用-end
 
 export type MapChangeAction = 'pan' | 'zoom'
 

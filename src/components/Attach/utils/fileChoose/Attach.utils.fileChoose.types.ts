@@ -1,7 +1,7 @@
 import type { AttachProps } from '../../types/Attach.types'
 
 // 内库使用-start
-import type { FileItem } from '../../../../utils/Bridge/types/index'
+import type { FileItem } from '../../../../types/File.types'
 // 内库使用-end
 
 export interface FileChooseParams {

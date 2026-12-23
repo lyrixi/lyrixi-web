@@ -28,7 +28,7 @@ import PreviewToolbar from './PreviewToolbar'
 import type { MediaProps, MediaPreviewMainProps, MediaPreviewMainRef } from './../types'
 import type { MediaFileChooseParams } from '../utils/fileChoose/Media.utils.fileChoose.types'
 // 内库使用-start
-import type { FileItem } from './../../../utils/Bridge'
+import type { FileItem } from '../../../types/File.types'
 import LocaleUtil from './../../../utils/LocaleUtil'
 import DOMUtil from './../../../utils/DOMUtil'
 import Device from './../../../utils/Device'
@@ -46,12 +46,12 @@ function toToastString(s: string | import('react').ReactNode): string {
 }
 
 function itemMediaUrl(item: FileItem): string {
-  const raw = item?.localFile?.tempFileUrl ?? item?.fileUrl
+  const raw = item?.localFile?.fileUrl ?? item?.fileUrl
   return raw === null || raw === undefined || raw === '' ? '' : String(raw)
 }
 
 function itemPosterUrl(item: FileItem): string {
-  const raw = item?.localFile?.tempFileThumbnail ?? item?.fileThumbnail
+  const raw = item?.localFile?.fileThumbnail ?? item?.fileThumbnail
   return raw === null || raw === undefined || raw === '' ? '' : String(raw)
 }
 
@@ -342,7 +342,7 @@ const PreviewMain = forwardRef<MediaPreviewMainRef, MediaPreviewMainProps>(
         {Array.isArray(list) &&
           list
             .filter((item) => {
-              return item?.localFile?.tempFileUrl || item?.fileUrl || false
+              return item?.localFile?.fileUrl || item?.fileUrl || false
             })
             .map((item, index) => {
               return (

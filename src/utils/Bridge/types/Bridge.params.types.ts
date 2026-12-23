@@ -1,5 +1,9 @@
 import type { ErrorResult, SuccessResult } from '../../../types'
-import type { MapPointType } from '../../../components/Map/types/Map.common.types'
+
+// 内库使用-start
+import type { MapPointType } from '../../../types/Map.types'
+// 内库使用-end
+
 import type {
   MediaCompressConfig,
   MediaSizeType,
@@ -16,6 +20,7 @@ import type {
   BridgeErrorCallback,
   BridgeSuccessCallback
 } from './Bridge.callbacks.types'
+import type { LocalFile, FileItem, FileType } from '../../../types/File.types'
 
 // {@link Bridge.load}
 export type BridgeLoadParams = {
@@ -131,41 +136,13 @@ export type BridgeChooseMediaParams = {
   onCancel?: BridgeCancelCallback
 }
 
-// 本地上传中间态，字段可能未齐
-export interface LocalFile {
-  fileSize?: number
-  fileUrl?: string
-  fileType?: string
-  tempFileThumbnail?: string
-  [key: string]: unknown
-}
-
-// 文件/媒体列表单项基础类型，Attach 与 Media 共用
-export interface FileItem {
-  status?: string
-  fileName?: string
-  fileUrl?: string
-  fileType?: string
-  localFile?: LocalFile
-  fileSize?: number
-  filePath?: File | string
-  className?: string
-  fileThumbnail?: string
-  message?: string
-  reloadKey?: unknown
-  [key: string]: unknown
-}
-
-// {@link Bridge.uploadFile} 本地文件描述（各端字段略有差异，允许扩展）
-export type BridgeUploadLocalFile = LocalFile
-
 /**
  * {@link Bridge.uploadFile}
  * 各平台 / 业务层入参差异大（如 MediaUploader 的 getUploadUrl 会带 uploadItem），
  * 格式化回调在类型上记为 `unknown`，避免与各端逆变签名冲突；具体形态见 `Bridge.uploadFile` JSDoc。
  */
 export type BridgeUploadFileParams = {
-  localFile?: BridgeUploadLocalFile | unknown
+  localFile?: LocalFile | unknown
   /** `(options) => url`，options 因业务扩展（如含 uploadItem） */
   getUploadUrl?: (options: {
     platform: string
@@ -197,7 +174,7 @@ export type BridgeUploadFileParams = {
 // {@link Bridge.previewMedia} 单条资源
 export type BridgePreviewMediaSource = {
   fileUrl?: string
-  fileType?: string
+  fileType?: FileType
   poster?: string
 } & Record<string, unknown>
 

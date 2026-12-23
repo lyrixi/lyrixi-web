@@ -56,6 +56,8 @@ export type ListViewItem = {
   className?: string
   /** meta 区交叉轴对齐；`start` 时图标/图片/头像与标题顶对齐 */
   align?: 'start' | 'center' | 'end'
+  leftRender?: (item: ListItem & { checked?: boolean }) => ReactNode
+  rightRender?: (item: ListItem & { checked?: boolean }) => ReactNode
   iconUrl?: string
   iconSvg?: ComponentType<SVGProps<SVGSVGElement>>
   iconRender?: (item: ListItem & { checked?: boolean }) => ReactNode
@@ -71,7 +73,11 @@ export type ListViewItem = {
   avatarFit?: string
   title?: ReactNode
   name?: ReactNode
+  /** 标题样式；优先于 List 的 `titleStyle` */
+  titleStyle?: CSSProperties
   description?: ReactNode
+  /** 描述样式；优先于 List 的 `descriptionStyle` */
+  descriptionStyle?: CSSProperties
   note?: ReactNode
   content?: ReactNode
   actionRender?: (item: ListItem & { checked?: boolean }) => ReactNode
@@ -108,6 +114,10 @@ export interface ListProps {
   className?: string
   itemStyle?: CSSProperties
   itemClassName?: string
+  /** 列表项标题样式，透传为 List.Item 的 `titleStyle`；行级 `formatViewItem` 返回的 `titleStyle` 优先 */
+  titleStyle?: CSSProperties
+  /** 列表项描述样式，透传为 List.Item 的 `descriptionStyle`；行级 `formatViewItem` 返回的 `descriptionStyle` 优先 */
+  descriptionStyle?: CSSProperties
   imageFit?: ListViewItem['imageFit']
   avatarFit?: ListViewItem['avatarFit']
   // Elements

@@ -1,0 +1,24 @@
+.lyrixi-audioplayer-panel-transcript {
+  position: relative;
+  z-index: 1;
+  margin-top: 16px;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px;
+}
+
+.lyrixi-audioplayer-panel-transcript .lyrixi-list-item {
+  margin: 0;
+  &.lyrixi-active .lyrixi-list-item-meta-description {
+    color: var(--lyrixi-color-primary);
+  }
+}
+
+.lyrixi-audioplayer-panel-transcript .lyrixi-list-item-meta-title {
+  color: var(--lyrixi-color-tertiary);
+}
+
+.lyrixi-audioplayer-panel-transcript .lyrixi-list-item-meta-description {
+  color: var(--lyrixi-color-default);
+}

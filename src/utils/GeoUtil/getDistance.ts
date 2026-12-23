@@ -1,5 +1,7 @@
 import isPoint from './isPoint'
-import type { MapPoint } from '../../components/Map/types/Map.common.types'
+// 内库使用-start
+import type { MapPoint } from '../../types/Map.types'
+// 内库使用-end
 
 /**
  * 获得两个点之间的距离

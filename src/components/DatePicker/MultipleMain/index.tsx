@@ -73,6 +73,7 @@ const MultipleMain = forwardRef<Record<string, unknown> | null, DatePickerMultip
         {Array.isArray(tabs) && tabs.length ? (
           <>
             <TabBar.Tabs
+              block
               className="lyrixi-picker-tabs"
               separator={separator}
               descriptionPlacement="top"

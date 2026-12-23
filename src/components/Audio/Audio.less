@@ -1,0 +1,21 @@
+@import 'Item/Audio.Item.less';
+@import 'Choose/RecordChoose.less';
+@import 'Uploading/UploadUploading.less';
+
+.lyrixi-audio {
+  position: relative;
+  flex: 1;
+}
+
+.lyrixi-audio.lyrixi-uploading {
+  .lyrixi-audio-upload,
+  .lyrixi-audio-reload,
+  .lyrixi-audio-delete,
+  .lyrixi-audio-choose-button {
+    opacity: 0.6;
+  }
+
+  .lyrixi-audio-choose .lyrixi-audio-uploading {
+    display: block;
+  }
+}

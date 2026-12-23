@@ -16,9 +16,10 @@ import clearMarkers from './clearMarkers'
 import MapContainerContext from '../MapContainer/MapContainerContext'
 import MapProviderContext from '../../../components/Provider/MapProviderContext'
 
-import type { MapMarkersRef, MapMarkersProps, MapPoint } from '../../../types'
+import type { MapMarkersRef, MapMarkersProps } from '../../../types'
 
 // 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
 import ValidatorUtil from './../../../../../utils/ValidatorUtil'
 // 内库使用-end
 

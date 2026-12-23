@@ -1,6 +1,8 @@
 import isLineIntersect from './isLineIntersect'
 import polygonToLines from './polygonToLines'
-import type { MapPoint } from '../../components/Map/types/Map.common.types'
+// 内库使用-start
+import type { MapPoint } from '../../types/Map.types'
+// 内库使用-end
 
 /**
  * 判断是否是一个合法的多边形, 具体为多边形, 且不允许交叉, 或者五角星等不规则的多边形

@@ -1,7 +1,10 @@
 import type { L } from '../../../Map.leaflet.types'
 import pointsToMapPoints from './../../../utils/pointsToMapPoints'
-import type { MapPoint } from '../../../types'
+
 import type { CreateLeafletMapParams } from './createMap.types'
+// 内库使用-start
+import type { MapPoint } from '../../../../../types/Map.types'
+// 内库使用-end
 
 // 内库使用-start
 import GeoUtil from './../../../../../utils/GeoUtil'

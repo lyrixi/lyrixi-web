@@ -9,7 +9,7 @@ import Row from './../Row'
 // 内库使用-end
 
 /* 测试使用-start
-import { DOMUtil, Row } from 'lyrixi-mobile'
+import { DOMUtil, Row } from 'lyrixi-web'
 测试使用-end */
 
 const MenuGrid = forwardRef<MenuGridRef, MenuGridProps>(

@@ -1,3 +1,7 @@
+// 内库使用-start
+import type { MapPoint, MapPointType } from '../../../types/Map.types'
+// 内库使用-end
+
 export interface MapMarkerIcon {
   // 显示文字
   text?: string
@@ -38,25 +42,6 @@ export interface MapMarkerIcon {
 export interface MarkerIcons {
   centerMarkerIcon?: MapMarkerIcon
   markerIcon?: MapMarkerIcon
-}
-
-// 坐标系类型
-export type MapPointType = 'wgs84' | 'gcj02' | 'bd09'
-
-// 地图通用坐标点（与 createLeafletMap / panTo / Marker 等一致）
-export interface MapPoint {
-  // 业务自定义点 id
-  id?: string | number
-  latitude?: number
-  longitude?: number
-  type?: MapPointType
-  address?: string
-  name?: string
-  // 定位时返回的精度
-  accuracy?: number
-  // Marker 绘制时使用
-  markerIcon?: MapMarkerIcon | null
-  [key: string]: unknown
 }
 
 // Markers / Circles 等点选中回调（挂在控件上，不挂在 MapPoint 上）

@@ -28,12 +28,11 @@ import type {
   MapChangeEvent,
   MapChoosePageProps,
   MapChoosePageRef,
-  MapPoint,
   MapContainerAPI,
   QueryNearbyResult
 } from '../../types'
-
 // 内库使用-start
+import type { MapPoint } from '../../../../types/Map.types'
 import Toast from './../../../Toast'
 import Loading from './../../../Loading'
 import LocaleUtil from './../../../../utils/LocaleUtil'

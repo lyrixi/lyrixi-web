@@ -63,7 +63,10 @@ const ListAsync = forwardRef<ListAsyncRef, ListAsyncProps>(
       className,
       itemStyle,
       itemClassName,
+      titleStyle,
+      descriptionStyle,
       itemLayout,
+      itemAlign,
       checkboxVariant,
       checkboxPlacement,
 
@@ -191,7 +194,10 @@ const ListAsync = forwardRef<ListAsyncRef, ListAsyncProps>(
         className={DOMUtil.classNames('lyrixi-list-main', className)}
         itemStyle={itemStyle}
         itemClassName={itemClassName}
+        titleStyle={titleStyle}
+        descriptionStyle={descriptionStyle}
         itemLayout={itemLayout}
+        itemAlign={itemAlign}
         checkboxVariant={checkboxVariant}
         checkboxPlacement={checkboxPlacement}
         // Elements

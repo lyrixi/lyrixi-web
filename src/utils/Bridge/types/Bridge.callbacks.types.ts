@@ -1,5 +1,9 @@
 import type { CancelResult, ErrorResult, SuccessResult } from '../../../types'
-import type { MapPointType } from '../../../components/Map/types/Map.common.types'
+
+// 内库使用-start
+import type { MapPointType } from '../../../types/Map.types'
+import type { FileItem } from '../../../types/File.types'
+// 内库使用-end
 
 /** 微信 JSSDK `scanQRCode` 返回的 `resultStr` 前缀码制类型 */
 export enum BridgeScanCodeType {
@@ -40,17 +44,9 @@ export type BridgeScanCodeResultData = {
   type?: BridgeScanCodeType
 }
 
-// {@link Bridge.chooseMedia} 单条本地媒体（微信 chooseImage 映射后的项）
-export type BridgeChooseMediaLocalFile = {
-  fileThumbnail?: string
-  fileUrl?: string
-  filePath?: string
-  fileType?: string
-} & Record<string, unknown>
-
 // {@link Bridge.chooseMedia} 成功时 `data`
 export type BridgeChooseMediaResultData = {
-  localFiles: BridgeChooseMediaLocalFile[]
+  localFiles: FileItem[]
 }
 
 // {@link Bridge.detectFace} 成功时 `data`
