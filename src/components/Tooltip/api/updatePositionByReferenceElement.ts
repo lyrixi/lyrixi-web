@@ -18,18 +18,13 @@ function updatePositionByReferenceElement(
     right,
     offset
   } = params
-  // 无参考元素，则默认左上对齐
-  if (!referenceElement) {
-    current.style.left = '0px'
-    current.style.top = '0px'
-  }
   // 自动计算位置
   let position =
     referenceElement && parentElement
       ? getRelativePosition({ targetElement: referenceElement, parentElement, animation })
       : getPositionByReferenceElement({ referenceElement: referenceElement || null, animation })
 
-  if (!position) return
+  if (!position) return null
 
   // 自定义位置
   if (![undefined, null].includes(bottom as null)) {
@@ -60,6 +55,13 @@ function updatePositionByReferenceElement(
   // 右侧弹出
   else if (typeof position.right === 'number') {
     current.style.right = parseInt(String(position.right + (offset?.right || 0))) + 'px'
+  }
+
+  return {
+    top: current.style.top,
+    bottom: current.style.bottom,
+    left: current.style.left,
+    right: current.style.right
   }
 }
 

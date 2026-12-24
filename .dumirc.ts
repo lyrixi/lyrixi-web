@@ -14,6 +14,14 @@ export default defineConfig({
   base: '/lyrixi-web/',
   styles: [
     `
+    .dumi-default-doc-layout{
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: auto;
+    }
     .dumi-default-header-left { width: initial; }
     .dumi-default-header-content,
     .dumi-default-doc-layout > main {
@@ -31,8 +39,7 @@ export default defineConfig({
         { title: '工具', link: '/utils' }
       ]
     },
-    footer:
-      '<div class="homepage-copyright">Lyrixi Web — PC 管理后台组件库</div>'
+    footer: '<div class="homepage-copyright">Lyrixi Web — PC 管理后台组件库</div>'
   },
   resolve: {
     docDirs: ['src-docs'],

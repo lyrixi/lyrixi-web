@@ -56,22 +56,22 @@ const DropdownModal = forwardRef<ModalDropdownModalRef, ModalDropdownModalProps>
 
     // 5. internal helpers
     function updateModalPosition() {
-      const maskElement = modalRef?.current?.maskElement
+      const modalElement = modalRef?.current?.modalElement
 
       const referenceElement =
         typeof externalReferenceElement === 'function'
           ? externalReferenceElement()
           : externalReferenceElement
 
-      if (!referenceElement || !maskElement) return
+      if (!referenceElement || !modalElement) return
       const topUnset = maskStyle?.top === undefined || maskStyle?.top === null
       const bottomUnset = maskStyle?.bottom === undefined || maskStyle?.bottom === null
-      if (open && referenceElement && maskElement && topUnset && bottomUnset) {
+      if (open && referenceElement && modalElement && topUnset && bottomUnset) {
         const parentEl =
           portal !== null && typeof portal === 'object' && portal instanceof HTMLElement
             ? portal
             : null
-        updatePositionByReferenceElement(maskElement, {
+        updatePositionByReferenceElement(modalElement, {
           referenceElement: referenceElement,
           parentElement: parentEl,
           animation: animation,
