@@ -26,7 +26,7 @@ const DropdownModal = forwardRef<ModalDropdownModalRef, ModalDropdownModalProps>
       // Style
       safeArea,
       offset,
-      left,
+      left = 0,
       right,
       modalStyle,
       modalClassName,
@@ -52,8 +52,7 @@ const DropdownModal = forwardRef<ModalDropdownModalRef, ModalDropdownModalProps>
 
     // 4. derived values / memo
     const animation = getAnimation(left, right)
-    const mergedDropdownSide =
-      (left !== undefined && left !== null) || (right !== undefined && right !== null)
+    const isSide = animation === 'slideDown' ? false : true
 
     // 5. internal helpers
     function updateModalPosition() {
@@ -109,7 +108,7 @@ const DropdownModal = forwardRef<ModalDropdownModalRef, ModalDropdownModalProps>
         maskClosable={maskClosable}
         maskClassName={DOMUtil.classNames(
           maskClassName,
-          mergedDropdownSide ? 'lyrixi-mask-dropdown-side' : 'lyrixi-mask-dropdown-center'
+          isSide ? 'lyrixi-mask-dropdown-side' : 'lyrixi-mask-dropdown-center'
         )}
         maskStyle={{
           ...maskStyle,
@@ -119,7 +118,7 @@ const DropdownModal = forwardRef<ModalDropdownModalRef, ModalDropdownModalProps>
         modalStyle={modalStyle}
         modalClassName={DOMUtil.classNames(
           modalClassName,
-          mergedDropdownSide ? 'lyrixi-modal-dropdown-side' : 'lyrixi-modal-dropdown-center'
+          isSide ? 'lyrixi-modal-dropdown-side' : 'lyrixi-modal-dropdown-center'
         )}
         // Events
         onClose={onClose}
