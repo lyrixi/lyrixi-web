@@ -177,6 +177,7 @@ const ActionSheetCombo = forwardRef<ActionSheetComboRef, ActionSheetComboProps>(
           allowClear={allowClear}
           // Modal: Elements
           portal={portal}
+          referenceElement={comboRef.current?.element}
           title={title}
           cancel={cancel}
           cancelVisible={cancelVisible}

@@ -14,7 +14,7 @@ export function formatChooseItem(
   if (result.status !== 'success' || !result.data) {
     return null
   }
-  const { blob, mimeType, duration } = result.data
+  const { blob, mimeType, duration, startAt, endAt } = result.data
   const fileAlias = options?.fileAlias ?? options?.fileName ?? createFileName()
   const objectUrl = URL.createObjectURL(blob)
   const fileExtension = AssetUtil.getFileExtensionByMimeType(mimeType)
@@ -26,6 +26,8 @@ export function formatChooseItem(
     fileName,
     fileUrl: objectUrl,
     duration,
+    startAt,
+    endAt,
     transcript: options?.transcript,
     localFile: {
       fileUrl: objectUrl,

@@ -35,8 +35,10 @@ class AudioRecorderUtil {
   private recorderBlobs: Blob[] = []
   // 计时器
   private timer: ReturnType<typeof setInterval> | null = null
-  // 启动时间
+  // 启动时间（用于时长累计，暂停后 resume 会重置）
   private startTime = 0
+  // 录音开始时间戳（首次 start 写入，resume 不重置）
+  private startAt = 0
   // 累计时长
   private duration = 0
 
@@ -97,6 +99,7 @@ class AudioRecorderUtil {
 
     // 启动计时器
     this.startTime = Date.now()
+    this.startAt = this.startTime
     this.startTimer()
     this.setStatus('recording')
     await this.speechRecognizer?.start()
@@ -167,6 +170,8 @@ class AudioRecorderUtil {
 
     const duration = this.getDuration()
     const mimeType = this.recorder.mimeType
+    const startAt = this.startAt
+    const endAt = Date.now()
 
     // 停止计时器
     this.stopTimer()
@@ -187,6 +192,7 @@ class AudioRecorderUtil {
     this.recorderBlobs = []
     this.duration = 0
     this.startTime = 0
+    this.startAt = 0
     this.setStatus('idle')
 
     return {
@@ -194,7 +200,9 @@ class AudioRecorderUtil {
       data: {
         mimeType,
         blob,
-        duration
+        duration,
+        startAt,
+        endAt
       }
     }
   }

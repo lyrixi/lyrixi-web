@@ -72,6 +72,7 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
       // Modal
       // Modal: Elements
       portal,
+      referenceElement: externalReferenceElement,
       title,
       cancel,
       // Modal: Status
@@ -168,6 +169,7 @@ const SelectCombo = forwardRef<SelectComboRef, SelectComboProps>(
           checkboxVariant={checkboxVariant}
           checkboxPlacement={checkboxPlacement}
           portal={portal}
+          referenceElement={externalReferenceElement ?? comboRef.current?.element}
           title={title}
           cancel={cancel}
           cancelVisible={cancelVisible}

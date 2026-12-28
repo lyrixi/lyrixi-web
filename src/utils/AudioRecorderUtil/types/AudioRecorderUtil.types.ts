@@ -15,6 +15,10 @@ export type AudioRecorderResultData = {
   blob: Blob
   mimeType: string
   duration: number
+  // 录音开始时间（时间戳，毫秒）
+  startAt: number
+  // 录音结束时间（时间戳，毫秒）
+  endAt: number
 }
 
 // `stop()` 返回的录音结果

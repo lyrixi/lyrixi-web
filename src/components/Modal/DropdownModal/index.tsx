@@ -5,12 +5,13 @@ import getAnimation from './getAnimation'
 import type { ModalDropdownModalProps, ModalDropdownModalRef, ModalRef } from '../types'
 
 // 内库使用-start
+import MathUtil from './../../../utils/MathUtil'
 import DOMUtil from './../../../utils/DOMUtil'
 import updatePositionByReferenceElement from './../../Tooltip/api/updatePositionByReferenceElement'
 // 内库使用-end
 
 /* 测试使用-start
-import { DOMUtil, Tooltip } from 'lyrixi-web'
+import { MathUtil, DOMUtil, Tooltip } from 'lyrixi-web'
 测试使用-end */
 
 // DropdownModal
@@ -55,13 +56,15 @@ const DropdownModal = forwardRef<ModalDropdownModalRef, ModalDropdownModalProps>
     const isSide = animation === 'slideDown' ? false : true
 
     // 5. internal helpers
+    function getReferenceElement() {
+      return typeof externalReferenceElement === 'function'
+        ? externalReferenceElement()
+        : externalReferenceElement
+    }
+
     function updateModalPosition() {
       const modalElement = modalRef?.current?.modalElement
-
-      const referenceElement =
-        typeof externalReferenceElement === 'function'
-          ? externalReferenceElement()
-          : externalReferenceElement
+      const referenceElement = getReferenceElement()
 
       if (!referenceElement || !modalElement) return
       const topUnset = maskStyle?.top === undefined || maskStyle?.top === null
@@ -79,6 +82,14 @@ const DropdownModal = forwardRef<ModalDropdownModalRef, ModalDropdownModalProps>
           left: maskStyle?.left,
           right: maskStyle?.right
         })
+      }
+
+      // 更新宽度: 默认和referenceElement一样宽，可以被modalStyle覆盖
+      let modalWidth = modalStyle?.width ? modalStyle?.width : referenceElement.clientWidth
+      if (modalWidth) {
+        modalElement.style.width = MathUtil.isNumber(modalWidth)
+          ? modalWidth + 'px'
+          : String(modalWidth)
       }
     }
 

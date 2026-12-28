@@ -8,8 +8,9 @@ const list: ListItem[] = [
 ]
 
 export default function ActionSheetApiDemo() {
-  const handleOpen = () => {
+  const handleOpen = (e: React.MouseEvent<HTMLDivElement>) => {
     ActionSheet.open({
+      referenceElement: e.currentTarget,
       list,
       title: 'Title',
       onChange: (value) => {
@@ -21,8 +22,9 @@ export default function ActionSheetApiDemo() {
     })
   }
 
-  const handleOpenWithCancel = () => {
+  const handleOpenWithCancel = (e) => {
     ActionSheet.open({
+      referenceElement: e.currentTarget,
       list,
       title: 'With Cancel',
       cancelVisible: true,
@@ -39,14 +41,17 @@ export default function ActionSheetApiDemo() {
     ActionSheet.close()
   }
 
-  const handleOpenMultiple = () => {
+  const handleOpenMultiple = (e) => {
+    const referenceElement = e.nativeEvent.target as HTMLElement
     ActionSheet.open({
+      referenceElement: referenceElement,
       list,
       title: 'First ActionSheet'
     })
 
     window.setTimeout(() => {
       ActionSheet.open({
+        referenceElement: referenceElement,
         list,
         title: 'Second ActionSheet'
       })

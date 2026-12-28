@@ -6,7 +6,7 @@ import type { ListItem } from './../../List'
 
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
-import Modal from './../../Modal/Modal'
+import Modal from './../../Modal'
 import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
@@ -41,6 +41,7 @@ const ActionSheetModal = forwardRef<ModalRef, ActionSheetModalProps>(
 
       // Elements
       portal,
+      referenceElement,
       title,
       cancel,
       cancelVisible,
@@ -67,20 +68,19 @@ const ActionSheetModal = forwardRef<ModalRef, ActionSheetModalProps>(
     }
 
     return (
-      <Modal
+      <Modal.DropdownModal
         id={id}
         ref={ref}
-        // Status
         open={open}
         maskClosable={maskClosable}
-        // Style
         portal={portal}
         safeArea={safeArea}
-        animation="slideUp"
         modalStyle={modalStyle}
         modalClassName={DOMUtil.classNames('lyrixi-modal-actionsheet', modalClassName)}
         maskStyle={maskStyle}
         maskClassName={maskClassName}
+        left={referenceElement ? 0 : undefined}
+        referenceElement={referenceElement}
         onClose={onClose}
       >
         <Main
@@ -98,7 +98,7 @@ const ActionSheetModal = forwardRef<ModalRef, ActionSheetModalProps>(
           onCancel={onCancel}
           onClose={onClose}
         />
-      </Modal>
+      </Modal.DropdownModal>
     )
   }
 )

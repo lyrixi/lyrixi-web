@@ -18,6 +18,11 @@ function updatePositionByReferenceElement(
     right,
     offset
   } = params
+  // 无参考元素，则默认左上对齐
+  if (!referenceElement) {
+    current.style.left = '0px'
+    current.style.top = '0px'
+  }
   // 自动计算位置
   let position =
     referenceElement && parentElement

@@ -52,6 +52,10 @@ export interface FileItem {
   message?: string
   // 音频时长（毫秒）
   duration?: number
+  // 录音开始时间（时间戳，毫秒）
+  startAt?: number
+  // 录音结束时间（时间戳，毫秒）
+  endAt?: number
   // 语音识别分段（录音列表、AudioPlayer）
   transcript?: TranscriptItem[]
   // 图片加载失败, 可以更新此属性的值重新加载图片
