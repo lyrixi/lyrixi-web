@@ -1,5 +1,10 @@
 # Web 弹窗 → DropdownModal 改造清单
 
+> **已废弃（2026-12-28）**  
+> 已放弃「自研 DropdownModal 改造业务弹层」路线，改为基于 antd 薄包装（有同名则包 antd，API 仍用 lyrixi）。  
+> 新策略见：`docs/superpowers/specs/2026-12-28-antd-wrapper-design.md`  
+> 下文仅作历史记录，**不再推进**。
+
 对照 `ActionSheet` 的改造方法：业务弹层壳从 `Modal` / `Modal.NavBarModal` 统一换成 `Modal.DropdownModal`，支持 `referenceElement` 跟随触发节点；无锚点时用样式给默认落点（如 `position: absolute`）。
 
 - 样板：`ActionSheet`（已完成，工作区未提交改动）
