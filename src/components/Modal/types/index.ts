@@ -1,5 +1,6 @@
 export * from './Modal.types'
 export * from './Modal.NavBarModal.types'
 export * from './Modal.DropdownModal.types'
+export * from './Modal.FooterBarModal.types'
 export * from './Modal.FilterModal.types'
 export * from './Modal.modules.types'

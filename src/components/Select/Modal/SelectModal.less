@@ -1,3 +1,31 @@
 .lyrixi-modal-select {
+  // 无 referenceElement 时默认贴底（DropdownModal 不会算位置）
+  position: absolute;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
   height: 70%;
+  max-height: 95%;
+  overflow: hidden;
+  background-color: white;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.lyrixi-modal-select-dropdown {
+  // 有锚点时交给 DropdownModal 定位，取消贴底全宽
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: auto;
+  min-width: 240px;
+  height: auto;
+  max-height: 70vh;
+  border-radius: 8px;
 }

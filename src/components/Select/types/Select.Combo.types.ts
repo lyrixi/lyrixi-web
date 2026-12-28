@@ -20,7 +20,7 @@ export type SelectComboProps = Omit<InputSelectProps, 'value' | 'onChange'> &
     | 'maskStyle'
     | 'maskClassName'
     | 'portal'
-    | 'title'
+    | 'referenceElement'
     | 'cancel'
     | 'cancelVisible'
     | 'headerRender'

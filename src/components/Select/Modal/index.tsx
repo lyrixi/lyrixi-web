@@ -5,14 +5,14 @@ import type { SelectItem, SelectMainRef, SelectModalProps, SelectModalRef } from
 
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
-import NavBarModal from './../../../components/Modal/NavBarModal'
+import FooterBarModal from './../../../components/Modal/FooterBarModal'
 import type { ListProps, ListItem } from './../../List'
 import type { ModalRef } from './../../Modal'
 // 内库使用-end
 
 /* 测试使用-start
 import { DOMUtil, Modal } from 'lyrixi-web'
-const NavBarModal = Modal.NavBarModal
+const FooterBarModal = Modal.FooterBarModal
 测试使用-end */
 
 const Modal = forwardRef<SelectModalRef, SelectModalProps>(
@@ -56,7 +56,7 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
 
       // Modal: Elements
       portal,
-      title,
+      referenceElement,
       cancel,
 
       // Modal: Status
@@ -88,7 +88,7 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
       } as SelectModalRef
     })
 
-    async function handleConfirm() {
+    async function handleOk() {
       let next: SelectItem | SelectItem[] | null | undefined = currentValue
       if (typeof onOk === 'function') {
         const goOn = await onOk(currentValue ?? null)
@@ -102,7 +102,6 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
         }
       }
       onChange?.(next ?? null, undefined)
-      onClose?.()
     }
 
     function handleChange(
@@ -132,23 +131,28 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
     }
 
     return (
-      <NavBarModal
+      <FooterBarModal
         id={id}
         ref={modalRef}
         open={open}
         maskClosable={maskClosable}
         safeArea={safeArea}
         modalStyle={modalStyle}
-        modalClassName={DOMUtil.classNames('lyrixi-modal-select', modalClassName)}
+        modalClassName={DOMUtil.classNames(
+          'lyrixi-modal-select',
+          referenceElement ? 'lyrixi-modal-select-dropdown' : '',
+          modalClassName
+        )}
         maskStyle={maskStyle}
         maskClassName={maskClassName}
         portal={portal}
-        title={title}
+        left={referenceElement ? 0 : undefined}
+        referenceElement={referenceElement}
         okVisible={multiple}
         cancel={cancel}
         cancelVisible={cancelVisible}
+        onOk={handleOk}
         onClose={onClose}
-        onOk={handleConfirm}
       >
         {renderHeader()}
 
@@ -167,7 +171,7 @@ const Modal = forwardRef<SelectModalRef, SelectModalProps>(
           checkboxPlacement={checkboxPlacement}
           onChange={handleChange}
         />
-      </NavBarModal>
+      </FooterBarModal>
     )
   }
 )

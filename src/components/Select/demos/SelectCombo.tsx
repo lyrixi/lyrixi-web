@@ -41,7 +41,6 @@ const SelectCombo = () => {
           <Card.Header>Single Select</Card.Header>
           <Card.Main>
             <Select.Combo
-              title="Select"
               portal={document.body}
               placeholder="Single Select"
               allowClear
@@ -59,7 +58,6 @@ const SelectCombo = () => {
           <Card.Header>Multiple Select</Card.Header>
           <Card.Main>
             <Select.Combo
-              title="Select"
               placeholder="Multiple Select"
               multiple
               allowClear
@@ -77,7 +75,6 @@ const SelectCombo = () => {
           <Card.Header>Multiple Select separator</Card.Header>
           <Card.Main>
             <Select.Combo
-              title="Select"
               placeholder="Multiple Select"
               multiple
               separator="|"
@@ -96,7 +93,6 @@ const SelectCombo = () => {
           <Card.Header>Single tags</Card.Header>
           <Card.Main>
             <Select.Combo
-              title="Select"
               placeholder="Single tags Select"
               mode={'tags'}
               // disabled
@@ -115,7 +111,6 @@ const SelectCombo = () => {
           <Card.Header>Multiple Tags</Card.Header>
           <Card.Main>
             <Select.Combo
-              title="Select"
               placeholder="Multiple Select"
               mode={'tags'}
               multiple
@@ -135,7 +130,6 @@ const SelectCombo = () => {
           <Card.Header>Multiple Tags separator</Card.Header>
           <Card.Main>
             <Select.Combo
-              title="Select"
               placeholder="Multiple Select"
               mode={'tags'}
               separator=","
@@ -156,7 +150,6 @@ const SelectCombo = () => {
           <Card.Header>Custom Checkbox</Card.Header>
           <Card.Main>
             <Select.Combo
-              title="Select"
               placeholder="Custom Checkbox"
               allowClear
               list={flatList}
@@ -176,7 +169,6 @@ const SelectCombo = () => {
           <Card.Main>
             <Select.Combo
               placeholder="Group"
-              title="Group Select"
               allowClear
               value={singleValue}
               list={groupList}
@@ -192,7 +184,6 @@ const SelectCombo = () => {
           <Card.Header>Modal Style: modalStyle & modalClassName</Card.Header>
           <Card.Main>
             <Select.Combo
-              title="Select"
               placeholder="Single Select"
               allowClear
               list={flatList}
@@ -213,7 +204,6 @@ const SelectCombo = () => {
             <Select.Combo
               placeholder="Search"
               allowClear
-              title="Select"
               headerRender={() => {
                 return (
                   <ToolBar variant="filled">
