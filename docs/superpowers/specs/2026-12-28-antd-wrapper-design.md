@@ -1,40 +1,42 @@
 # lyrixi-web 基于 antd 薄包装设计
 
-日期：2026-12-28  
-状态：待实现（首样板：Button）
+日期：2026-12-28（2026-12-29 增补 App 主题桥）  
+状态：进行中（Button 包装已落地，待 App 主题 + Demo 包 App 后验收主色）
 
 ## 背景
 
 PC 管理后台组件库原先从 `lyrixi-mobile` 迁移，并尝试用自研 `Modal.DropdownModal` 改造业务弹层以适配 Web。该路线成本高、体验难对齐桌面习惯。
 
-决策：**放弃以自研 PC 交互为主线**，改为 **有 antd 同名能力则包一层 antd**；对外仍使用已定好的 lyrixi API；外观以 antd 为准。
+决策：**放弃以自研 PC 交互为主线**，改为 **有 antd 同名能力则包一层 antd**；对外仍使用已定好的 lyrixi API；外观以 antd 为准，**颜色以 lyrixi variables 为唯一色源**。
 
-参考源码：本地 `ant-design` master（版本约 `6.7.5`）。实现时将 `antd` 写入 `dependencies`，版本与该能力对齐（`color` + `variant` 等）。
+参考源码：本地 `ant-design` master（版本约 `6.7.5`）。`antd` 写入 `dependencies`。
 
 ## 目标
 
 1. 同名组件优先用 antd 实现，薄包装，保 lyrixi API。
 2. 无同名组件继续自研；其内部若用到已包装件，必须用包装后的 lyrixi 组件（例：`FooterBar.Button` → lyrixi `Button` → antd `Button`）。
 3. 映射拿不准、成本过高，或 **名字不同但功能相近** 时，必须停下来由维护者决策（含是否合成一个组件），不得擅自砍字段、改语义或自行合并。
-4. 节奏：改完一个 → 人工验收 → 再下一个。首样板：`Button`。
+4. **单色源**：`variables.less` ↔ `VariablesUtil/variablesDefault` / `Theme` 注册主题；禁止再维护第二套 hex。
+5. **App 合成主题根**：lyrixi `App` 内包 antd `ConfigProvider` + antd `App`，把同一套主题同步到 CSS 变量与 antd token。
+6. 节奏：改完一个 → 人工验收 → 再下一个。
 
-## 非目标（本轮）
+## 非目标
 
-- 不为首个 Button 先做全库主题工程；`App` 与 antd `ConfigProvider` 是否合成，动手前单独询问维护者。
-- 不再推进自研 `DropdownModal` 业务弹层改造（相关清单文档已删除）。
-- 不要求一次改完所有组件对 `Button` 的引用细节（除包装实现本身）。
+- 不在 dumi 全局包 `App`；转某个组件时，再改该组件 Demo 显式包 `<App>`（让调用方知道要包）。
+- 不再推进自研 `DropdownModal` 业务弹层改造（相关清单已删除）。
+- 不要求一次改完所有组件对已包装件的引用细节。
 
 ## 总策略
 
-| 规则     | 说明                                                                                           |
-| -------- | ---------------------------------------------------------------------------------------------- |
-| 同名优先 | lyrixi 与 antd 有对应组件 → 包 antd，不重写交互/样式内核                                       |
-| 无同名   | 继续自研；内部子件能换 antd / 已包装 lyrixi 的则换                                             |
-| 近义合并 | 名字不同但职责/能力接近 → **先问是否合成**（例：lyrixi `App` ↔ antd `ConfigProvider` / `App`） |
-| API 冻结 | props、ref（如 `{ element }`）、子组件挂载保持现有约定；合并须维护者批准                       |
-| 外观     | 跟 antd；可用少量 less / style 强制兜底 lyrixi 独有视觉能力                                    |
-| 依赖     | `antd` 进入 `dependencies`                                                                     |
-| 决策门禁 | 映射成本过高/不清，或近义是否合并 → 问维护者                                                   |
+| 规则     | 说明                                                                                          |
+| -------- | --------------------------------------------------------------------------------------------- |
+| 同名优先 | lyrixi 与 antd 有对应组件 → 包 antd，不重写交互/样式内核                                      |
+| 无同名   | 继续自研；内部子件能换 antd / 已包装 lyrixi 的则换                                            |
+| 近义合并 | 名字不同但职责接近 → **先问是否合成**；已批准：`App` = 原 App + `ConfigProvider` + antd `App` |
+| API 冻结 | props、ref、子组件挂载保持现有约定；合并须维护者批准                                          |
+| 外观     | 结构/交互跟 antd；**色板跟 lyrixi variables**                                                 |
+| 依赖     | `antd` 进入 `dependencies`                                                                    |
+| 决策门禁 | 映射成本过高/不清，或近义是否合并 → 问维护者                                                  |
 
 ### 包装约定
 
@@ -42,13 +44,54 @@ PC 管理后台组件库原先从 `lyrixi-mobile` 迁移，并尝试用自研 `M
 - 包装层负责：props 映射、ref 适配、子组件挂载、必要时的 less/style 兜底。
 - 删除或停用与 antd 视觉冲突的自研 less 内核；独有能力用补充 less 强制设置。
 
+## App 主题桥（2026-12-29 决策）
+
+### 合成结论
+
+lyrixi `App` **合成** antd `ConfigProvider` 与 antd `App`（主题 + 静态反馈同一棵树）。保留现有 `language` / `preload` / `themeName`、Loading / Result。
+
+### 单色源双通道
+
+| 层     | 角色                                                                   |
+| ------ | ---------------------------------------------------------------------- |
+| 源     | `variables.less` / `variablesDefault` / `Theme.config`                 |
+| 通道 A | `Theme.setTheme` → `:root --lyrixi-*`（自研件）                        |
+| 通道 B | `toAntdToken(variables)` → `ConfigProvider theme.token`（antd 包装件） |
+
+改色只改源；App / 包装层不得另写死第二套色值。
+
+### 首批 token 映射
+
+| lyrixi 变量              | antd `theme.token`        |
+| ------------------------ | ------------------------- |
+| `lyrixi-color-primary`   | `colorPrimary`            |
+| `lyrixi-color-success`   | `colorSuccess`            |
+| `lyrixi-color-warning`   | `colorWarning`            |
+| `lyrixi-color-danger`    | `colorError`              |
+| `lyrixi-color-info`      | `colorInfo`               |
+| `lyrixi-color-default`   | `colorText`               |
+| `lyrixi-color-secondary` | `colorTextSecondary`      |
+| `lyrixi-border-color`    | `colorBorder`             |
+| `lyrixi-bg-default`      | `colorBgLayout`           |
+| `lyrixi-radius-m`        | `borderRadius`（解析 px） |
+| `lyrixi-font-size-m`     | `fontSize`                |
+| `lyrixi-height-m`        | `controlHeight`           |
+
+其余 size / space 首轮可不映；映射不清再问维护者。
+
+### Demo 约定
+
+- 不改 dumi 全局布局。
+- 转某个组件时：该组件 Demo 根包 `<App themeName="default">…</App>`。
+- App 落地后：给 Button Demo 包上 `App`，验收主色为 `#ff9008`（variables primary）。
+
 ## 文档与进度
 
-| 文件              | 动作                                          |
-| ----------------- | --------------------------------------------- |
-| 本文件            | 策略与 Button 样板映射的权威说明              |
-| `组件开发进度.md` | antd 包装进度；Button 为首个进行中项          |
-| `README.md`       | Button 落地后再补依赖 antd 说明（本轮可不改） |
+| 文件              | 动作                                                  |
+| ----------------- | ----------------------------------------------------- |
+| 本文件            | 策略权威说明（含 App 主题桥）                         |
+| `组件开发进度.md` | App + Button 均为进行中，直到主题验收通过             |
+| `README.md`       | 可后续补：依赖 antd、根节点包 App、色板来自 variables |
 
 ## 首样板：Button
 
@@ -56,9 +99,7 @@ PC 管理后台组件库原先从 `lyrixi-mobile` 迁移，并尝试用自研 `M
 
 - 入口不变：`Button` / `Button.Group` / `Button.Text` / `Button.Icon`。
 - 主按钮底层：`antd` 的 `Button`。
-- `Button.Text`：继续轻量文案节点。
-- `Button.Icon`：继续基于现有 `Icon`；可与 antd `icon` 槽或 children 组合，对外 API 不变。
-- `Button.Group`：保留 `list` / `separator` / 统一 `variant|color|size|radius`；内部用 antd `Button` + `Space.Compact`（或等价紧凑布局）。
+- `Button.Group`：保留 `list` / `separator`；内部 `Space.Compact`。
 
 ### 直接映射
 
@@ -71,26 +112,25 @@ PC 管理后台组件库原先从 `lyrixi-mobile` 迁移，并尝试用自研 `M
 
 ### 尺寸 `size`
 
-| lyrixi                     | antd / 兜底                        |
-| -------------------------- | ---------------------------------- |
-| `xs` / `s`                 | `small`                            |
-| `m`（及缺省）              | `medium`                           |
-| `l` / `xl` / `xxl`         | `large`                            |
-| `string` / `number` 自定义 | `style`（如 height / padding）兜底 |
+| lyrixi                     | antd / 兜底                      |
+| -------------------------- | -------------------------------- |
+| `xs` / `s`                 | `small`                          |
+| `m`（及缺省）              | `middle`                         |
+| `l` / `xl` / `xxl`         | `large`                          |
+| `string` / `number` 自定义 | `style`（数值字符串补 `px`）兜底 |
 
-### 扩展色 `color`（决策 A1）
+### 扩展色 `color`
 
-| lyrixi       | antd                  |
-| ------------ | --------------------- |
-| `default`    | `default`             |
-| `primary`    | `primary`             |
-| `danger`     | `danger`              |
-| `info`       | PresetColors `blue`   |
-| `warning`    | PresetColors `orange` |
-| `success`    | PresetColors `green`  |
-| `secondary`  | `default`             |
-| `tertiary`   | `default`             |
-| `quaternary` | `default`             |
+**初版（包装落地时）A1 → 预设色板**（在无 App 主题时可见差异）：
+
+| lyrixi                                  | 初版 antd             |
+| --------------------------------------- | --------------------- |
+| `info`                                  | PresetColors `blue`   |
+| `warning`                               | PresetColors `orange` |
+| `success`                               | PresetColors `green`  |
+| `secondary` / `tertiary` / `quaternary` | `default`             |
+
+**App 主题桥落地后（跟随修正）**：语义色必须走 variables → token（`colorInfo` / `colorWarning` / `colorSuccess` / `colorError` / `colorPrimary`），**不得**再绑死 antd 预设蓝/橙/绿，否则会绕开单色源。具体改法写入 App 实现计划；成本过高则停下来问维护者。
 
 ### 独有字段（决策 B1 + less）
 
@@ -103,26 +143,27 @@ PC 管理后台组件库原先从 `lyrixi-mobile` 迁移，并尝试用自研 `M
 
 ### Ref
 
-继续暴露 `{ element }`。根节点为 antd `<button>`，类型改为 `HTMLButtonElement | null`（不再假装 `HTMLDivElement`）。
+继续暴露 `{ element }`。类型为 `HTMLButtonElement | null`。
 
 ## 验收节奏
 
-1. 本 spec 经维护者确认。
-2. 实现 `Button`（安装 antd、薄包装、A1/B1、Group/Text/Icon、Demo 可跑）。
-3. 告知「Button 已转好」→ 人工验收。
-4. 通过后再转下一个；下一组件映射不清时先问再改。
+1. Button 包装实现（已完成工程侧）→ 待主题。
+2. 实现 App 主题桥 + Button Demo 包 `App` + 语义色跟随修正。
+3. 人工验收主色与语义色跟 variables。
+4. 通过后更新进度；再转下一个组件（其 Demo 同样包 `App`）。
 
-### Button 验收清单
+### Button 验收清单（主题就绪后）
 
-- [ ] `Button` / `Group` / `Text` / `Icon` 文档 Demo 可点通
-- [ ] 视觉为 antd 按钮；`square` / `fontSize` / `radius` / `direction` 兜底生效
-- [ ] 扩展色按 A1 可见差异（info/warning/success；secondary 等为 default）
+- [ ] Demo 包在 `App` 内可点通
+- [ ] `primary` 为 variables 主色（`#ff9008`），而非 antd 默认蓝
+- [ ] info / warning / success / danger 跟 variables 对应色
+- [ ] `square` / `fontSize` / `radius` / `direction` 兜底仍可用
 - [ ] `ref.element` 可拿到根 DOM
 - [ ] 对外 API 未擅自删减字段
 
 ## 后续组件原则
 
-- 有 antd 同名：按本策略薄包装，先出映射表；高成本项问维护者。
+- 有 antd 同名：薄包装；高成本项问维护者。
 - 无同名：自研保留，内部可换已包装件。
-- 名字不同但功能相近：先列出候选与利弊，**询问是否合成**；未批准不得合并。示例：lyrixi `App` 与 antd `ConfigProvider`（及 antd `App`）可考虑合成一个入口组件。
-- 原计划走 DropdownModal 的业务弹层（Select、DatePicker、Cascader 等）：改为评估 antd 对应组件包装，不再自研下拉壳改造。
+- Demo：显式包 lyrixi `App`，不依赖 dumi 全局注入。
+- 原 DropdownModal 业务弹层：改评估 antd 对应组件包装。
