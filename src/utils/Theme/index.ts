@@ -3,11 +3,13 @@ import './initConfig'
 import getTheme from './getTheme'
 import setTheme from './setTheme'
 import config from './config'
+import toAntdToken from './toAntdToken'
 
 const Theme = {
   getTheme,
   setTheme,
-  config
+  config,
+  toAntdToken
 }
 
 export default Theme

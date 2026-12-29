@@ -1,10 +1,10 @@
 import React, { useRef, forwardRef, useImperativeHandle } from 'react'
 
-import { Button as AntButton } from 'antd'
+import { Button as AntButton, theme } from 'antd'
 import type { ButtonProps as AntButtonProps } from 'antd'
 
 import type { ButtonProps, ButtonRef } from './../types'
-import { mapAntColor, mapAntSize, mapExtraStyle } from '../mapProps'
+import getStyle, { mapAntColor } from './getStyle'
 
 // 内库使用-start
 import DOMUtil from './../../../utils/DOMUtil'
@@ -40,9 +40,19 @@ const Button = forwardRef<ButtonRef, ButtonProps>(
     ref
   ) => {
     const rootRef = useRef<HTMLButtonElement>(null)
+    const { token } = theme.useToken()
 
-    const antdSize = mapAntSize(size)
-    const mergedStyle = mapExtraStyle({ size, square, fontSize, radius, style })
+    const { size: antdSize, style: mergedStyle } = getStyle({
+      color,
+      variant,
+      size,
+      square,
+      fontSize,
+      radius,
+      style,
+      token,
+      disabled
+    })
 
     useImperativeHandle(ref, () => {
       return {

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
 
+import { ConfigProvider, App as AntApp } from 'antd'
+
 import type { AppLoadResult, AppProps } from './types'
 import Loading from './Loading'
 import Result from './Result'
@@ -34,6 +36,8 @@ function App({
 }: AppProps) {
   // result: null 加载中；{status: 'error'|'success', message?: string}
   const [result, setResult] = useState<AppLoadResult | null>(null)
+  // setTheme 只写 DOM；把解析后的 vars 放进 state，供 ConfigProvider 刷新 token
+  const [themeVars, setThemeVars] = useState(() => Theme.getTheme())
 
   async function load() {
     setResult(null)
@@ -71,6 +75,7 @@ function App({
 
   useEffect(() => {
     Theme.setTheme(themeName)
+    setThemeVars(Theme.getTheme())
   }, [themeName])
 
   // 未加载完成：全屏转圈
@@ -83,9 +88,15 @@ function App({
     return <Result id={id} result={result} onReload={() => void load()} />
   }
 
-  // 加载成功：正常显示
+  // 加载成功：ConfigProvider + antd App 包裹 children
   // 不能直接返回 children，必须用 <> 包裹，否则会报错
-  return <>{children}</>
+  return (
+    <ConfigProvider theme={{ token: Theme.toAntdToken(themeVars) }}>
+      <AntApp>
+        <>{children}</>
+      </AntApp>
+    </ConfigProvider>
+  )
 }
 
 export default App

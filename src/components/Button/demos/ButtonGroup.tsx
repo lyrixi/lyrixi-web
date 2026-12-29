@@ -1,5 +1,5 @@
 import React from 'react'
-import { Page, Card, Flex, Button, type ButtonItem } from 'lyrixi-web'
+import { App, Page, Card, Flex, Button, type ButtonItem } from 'lyrixi-web'
 
 const list: ButtonItem[] = [
   {
@@ -27,41 +27,43 @@ const list: ButtonItem[] = [
 
 export default function ButtonGroupDemo() {
   return (
-    <Page>
-      <Page.Main>
-        <Card>
-          <Card.Header>Basic</Card.Header>
-          <Card.Main>
-            <Button.Group size="m" list={list} />
-          </Card.Main>
-        </Card>
-        <Card>
-          <Card.Header>Block</Card.Header>
-          <Card.Main>
-            <Button.Group block list={list} />
-          </Card.Main>
-        </Card>
-        <Card>
-          <Card.Header>Size</Card.Header>
-          <Card.Main>
-            <Flex direction="vertical">
-              <Button.Group size="s" list={list} />
+    <App themeName="default">
+      <Page>
+        <Page.Main>
+          <Card>
+            <Card.Header>Basic</Card.Header>
+            <Card.Main>
               <Button.Group size="m" list={list} />
-              <Button.Group size="l" list={list} />
-            </Flex>
-          </Card.Main>
-        </Card>
-        <Card>
-          <Card.Header>Radius</Card.Header>
-          <Card.Main>
-            <Flex direction="vertical">
-              <Button.Group radius="s" list={list} />
-              <Button.Group radius="m" list={list} />
-              <Button.Group radius="l" list={list} />
-            </Flex>
-          </Card.Main>
-        </Card>
-      </Page.Main>
-    </Page>
+            </Card.Main>
+          </Card>
+          <Card>
+            <Card.Header>Block</Card.Header>
+            <Card.Main>
+              <Button.Group block list={list} />
+            </Card.Main>
+          </Card>
+          <Card>
+            <Card.Header>Size</Card.Header>
+            <Card.Main>
+              <Flex direction="vertical">
+                <Button.Group size="s" list={list} />
+                <Button.Group size="m" list={list} />
+                <Button.Group size="l" list={list} />
+              </Flex>
+            </Card.Main>
+          </Card>
+          <Card>
+            <Card.Header>Radius</Card.Header>
+            <Card.Main>
+              <Flex direction="vertical">
+                <Button.Group radius="s" list={list} />
+                <Button.Group radius="m" list={list} />
+                <Button.Group radius="l" list={list} />
+              </Flex>
+            </Card.Main>
+          </Card>
+        </Page.Main>
+      </Page>
+    </App>
   )
 }
