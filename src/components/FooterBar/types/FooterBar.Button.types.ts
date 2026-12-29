@@ -7,7 +7,7 @@ import type { ModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface FooterBarButtonRef {
-  element: HTMLDivElement | null
+  element: HTMLButtonElement | null
 }
 
 export interface FooterBarButtonProps extends Omit<ButtonProps, 'onClick'> {

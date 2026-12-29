@@ -14,14 +14,14 @@ export default defineConfig({
   base: '/lyrixi-web/',
   styles: [
     `
-    .dumi-default-doc-layout{
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      overflow: auto;
-    }
+    // .dumi-default-doc-layout{
+    //   position: absolute;
+    //   top: 0;
+    //   left: 0;
+    //   right: 0;
+    //   bottom: 0;
+    //   overflow: auto;
+    // }
     .dumi-default-header-left { width: initial; }
     .dumi-default-header-content,
     .dumi-default-doc-layout > main {

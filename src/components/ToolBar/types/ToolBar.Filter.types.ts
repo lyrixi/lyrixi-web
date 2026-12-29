@@ -6,7 +6,7 @@ import type { ModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface ToolBarFilterRef {
-  element: HTMLDivElement | null
+  element: HTMLButtonElement | null
   close: () => void
   open: () => void
 }

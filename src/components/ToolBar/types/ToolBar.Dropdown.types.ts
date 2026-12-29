@@ -7,7 +7,7 @@ import type { ModalDropdownModalProps } from '../../Modal'
 // 内库使用-end
 
 export interface ToolBarDropdownRef {
-  element?: HTMLDivElement | null
+  element?: HTMLButtonElement | null
   close: () => void
   open: () => void
 }

@@ -35,5 +35,5 @@ export interface ButtonProps {
 }
 
 export interface ButtonRef {
-  element: HTMLDivElement | null
+  element: HTMLButtonElement | null
 }

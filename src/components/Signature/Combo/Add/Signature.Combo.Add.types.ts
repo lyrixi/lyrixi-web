@@ -16,5 +16,5 @@ export interface SignatureComboAddProps {
 }
 
 export interface SignatureComboAddRef {
-  element: HTMLDivElement | null
+  element: HTMLElement | null
 }

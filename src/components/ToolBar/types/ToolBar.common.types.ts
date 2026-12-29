@@ -6,5 +6,5 @@ import type { ListItem } from '../../List'
 export type ToolBarItem = ListItem
 
 export interface ToolBarComboRef {
-  element: HTMLDivElement | null
+  element: HTMLButtonElement | null
 }

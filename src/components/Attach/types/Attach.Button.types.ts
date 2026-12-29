@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 export interface AttachButtonRef {
-  element: HTMLDivElement | null
+  element: HTMLButtonElement | null
 }
 
 export interface AttachButtonProps {

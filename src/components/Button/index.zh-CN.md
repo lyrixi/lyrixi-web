@@ -9,7 +9,7 @@ toc: content
 
 # Button
 
-按钮组件，用于触发操作。
+按钮组件，用于触发操作。外观跟随 antd Button。
 
 ## Button
 
@@ -46,9 +46,9 @@ toc: content
 
 #### Ref
 
-| 属性    | 说明   | 类型                     |
-| ------- | ------ | ------------------------ |
-| element | 根元素 | `HTMLDivElement \| null` |
+| 属性    | 说明   | 类型                        |
+| ------- | ------ | --------------------------- |
+| element | 根元素 | `HTMLButtonElement \| null` |
 
 ## Button.Group
 

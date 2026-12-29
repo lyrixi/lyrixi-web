@@ -7,5 +7,5 @@ export interface SignatureComboEditProps {
 }
 
 export interface SignatureComboEditRef {
-  element: HTMLDivElement | null
+  element: HTMLElement | null
 }

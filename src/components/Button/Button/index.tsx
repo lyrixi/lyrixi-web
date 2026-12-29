@@ -1,7 +1,18 @@
 import React, { useRef, forwardRef, useImperativeHandle } from 'react'
-import getStyle from './getStyle'
+
+import { Button as AntButton } from 'antd'
+import type { ButtonProps as AntButtonProps } from 'antd'
 
 import type { ButtonProps, ButtonRef } from './../types'
+import { mapAntColor, mapAntSize, mapExtraStyle } from '../mapProps'
+
+// 内库使用-start
+import DOMUtil from './../../../utils/DOMUtil'
+// 内库使用-end
+
+/* 测试使用-start
+import { DOMUtil } from 'lyrixi-web'
+测试使用-end */
 
 const Button = forwardRef<ButtonRef, ButtonProps>(
   (
@@ -28,20 +39,10 @@ const Button = forwardRef<ButtonRef, ButtonProps>(
     },
     ref
   ) => {
-    const rootRef = useRef<HTMLDivElement>(null)
+    const rootRef = useRef<HTMLButtonElement>(null)
 
-    const { style: newStyle, className: newClassName } = getStyle({
-      variant,
-      color,
-      size: size || 'm',
-      square,
-      fontSize,
-      radius,
-      direction,
-      block: block || false,
-      style,
-      className
-    })
+    const antdSize = mapAntSize(size)
+    const mergedStyle = mapExtraStyle({ size, square, fontSize, radius, style })
 
     useImperativeHandle(ref, () => {
       return {
@@ -52,16 +53,25 @@ const Button = forwardRef<ButtonRef, ButtonProps>(
     })
 
     return (
-      <div
+      <AntButton
         ref={rootRef}
         id={id}
-        style={newStyle}
-        className={newClassName}
-        onClick={onClick}
-        {...({ disabled } as { disabled?: boolean })}
+        block={block}
+        disabled={disabled}
+        variant={variant}
+        color={mapAntColor(color) as AntButtonProps['color']}
+        size={antdSize}
+        style={mergedStyle}
+        className={DOMUtil.classNames(
+          'lyrixi-button',
+          direction === 'vertical' && 'lyrixi-button-vertical',
+          square && 'lyrixi-button-square',
+          className
+        )}
+        onClick={onClick as React.MouseEventHandler<HTMLElement>}
       >
         {children}
-      </div>
+      </AntButton>
     )
   }
 )
